@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>👑 مركز تحديثات Bedo VIP الحصري — Early Access Vault</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111114'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4af6a' font-family='sans-serif' font-weight='800' font-size='14'>VIP</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --bg-grad: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212,175,106,0.16), transparent 62%),
+                 radial-gradient(ellipse 55% 35% at 15% 15%, rgba(10,132,255,0.08), transparent 60%);
+      --surface: #111115;
+      --surface-2: #18181f;
+      --surface-3: #22222b;
+      --border: rgba(255,255,255,0.09);
+      --gold: #e2be78;
+      --gold-deep: #c59843;
+      --gold-soft: rgba(212,175,106,0.14);
+      --gold-border: rgba(212,175,106,0.42);
+      --ink: #f5f5f7;
+      --muted: #9898a6;
+      --blue: #0a84ff;
+      --green: #30d158;
+      --green-soft: rgba(48,209,88,0.14);
+      --green-border: rgba(48,209,88,0.42);
+      --red: #ff453a;
+      --red-soft: rgba(255,69,58,0.14);
+      --red-border: rgba(255,69,58,0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--ink);
+      min-height: 100dvh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-family: "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10,10,14,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 780px; margin: 0 auto; height: 56px; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; color: var(--ink); text-decoration: none; }
+    .mark {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #f3d285, #b88732); color: #09090b;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 11px;
+    }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-border);
+      background: var(--gold-soft); color: var(--gold); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 26px 16px 64px; }
+    .hero {
+      text-align: center; margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold);
+      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(22px, 4.5vw, 31px); font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #f3d285 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    }
+    .sub { color: var(--muted); font-size: 14px; max-width: 560px; margin: 0 auto; }
+    .card {
+      background: var(--surface); border: 1px solid var(--gold-border); border-radius: 22px;
+      padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
+      margin-bottom: 18px;
+    }
+    .label { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 8px; display: block; }
+    .inp-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .code-inp {
+      flex: 1 1 220px; height: 48px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.16);
+      background: var(--surface-2); color: #fff; font-family: "Plus Jakarta Sans", monospace;
+      font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0 16px; outline: none; direction: ltr; text-align: center;
+    }
+    .code-inp:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,106,0.18); }
+    .btn-gold {
+      height: 48px; padding: 0 22px; border: none; border-radius: 13px; cursor: pointer;
+      background: linear-gradient(135deg, #f6d58e, #c8973f); color: #09090b;
+      font-family: inherit; font-size: 14.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); }
+    .btn-gold:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .btn-ghost {
+      height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 13px;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .msg {
+      margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none;
+    }
+    .msg.err { display: block; background: var(--red-soft); border: 1px solid var(--red-border); color: #ff8e88; }
+    .msg.ok { display: block; background: var(--green-soft); border: 1px solid var(--green-border); color: #7ef29d; }
+    #vault-panel { display: none; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 580px) { .meta-grid { grid-template-columns: 1fr; } }
+    .meta-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px;
+    }
+    .meta-box span { display: block; font-size: 11.5px; color: var(--muted); }
+    .meta-box b { font-size: 14px; color: var(--ink); font-weight: 700; }
+    .rel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .rel-title { font-size: 19px; font-weight: 800; color: #fff; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .tag {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--gold);
+    }
+    .feat-list { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
+    .feat-list li {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 13px; font-size: 13.5px; color: #e8e8ee;
+    }
+    .dl-box {
+      display: flex; flex-direction: column; gap: 10px;
+      background: linear-gradient(135deg, rgba(212,175,106,0.12), rgba(48,209,88,0.08));
+      border: 1px solid var(--gold-border); border-radius: 16px; padding: 16px;
+    }
+    .dl-btn-big { width: 100%; height: 52px; font-size: 15.5px; }
+    .steps-box {
+      margin-top: 14px; padding: 13px 15px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--green-border);
+      font-size: 13px; color: #d7f7e0;
+    }
+    .warn-lock {
+      margin-top: 12px; padding: 11px 14px; border-radius: 12px;
+      background: rgba(255,196,70,0.08); border: 1px solid rgba(255,196,70,0.28);
+      font-size: 12.5px; color: #f6dc9c;
+    }
+    .foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 22px; }
+    .foot a { color: var(--gold); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="https://bedogaming233.github.io/" target="_blank" rel="noopener">
+        <span class="mark">VIP</span>
+        <span id="t-brand">Bedo Gaming • بوابة VIP الحصرية</span>
+      </a>
+      <button class="lang-btn" id="btn-lang" onclick="toggleLang()">EN</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="pill" id="t-pill">👑 وصول مبكر حصري • بدون إعلانات نهائيًا</div>
+      <h1 id="t-h1">مركز تحديثات Bedo VIP الموحد</h1>
+      <p class="sub" id="t-sub">أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك.</p>
+    </header>
+
+    <section class="card" id="auth-card">
+      <label class="label" for="vip-code" id="t-lbl">🔑 أدخل كود الـ VIP الخاص بك (مثال: BEDO-XXXX-XXXX)</label>
+      <div class="inp-row">
+        <input id="vip-code" class="code-inp" type="text" placeholder="BEDO-XXXX-XXXX" maxlength="32" autocomplete="off" spellcheck="false" />
+        <button class="btn-gold" id="btn-unlock" onclick="unlockVault()">🔓 <span id="t-unlock">تحقق وافتح التحديث</span></button>
+      </div>
+      <div class="msg" id="auth-msg"></div>
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12.5px;color:var(--muted);" id="t-no-code">لسه معندكش كود VIP؟ احصل على كودك الآن بدون إعلانات وتحديثات قبل الجميع:</span>
+        <a class="btn-ghost" href="https://t.me/Bedogaming211" target="_blank" rel="noopener" id="t-buy">💬 اشتراك VIP (@Bedogaming211)</a>
+      </div>
+    </section>
+
+    <section id="vault-panel">
+      <div class="card">
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span id="t-m-status">حالة الاشتراك</span>
+            <b style="color:var(--green);" id="v-status">✓ VIP مُفعّل</b>
+          </div>
+          <div class="meta-box">
+            <span id="t-m-code">الكود المُفعّل</span>
+            <b class="num" id="v-code">—</b>
+          </div>
+          <div class="meta-box">
+            <span id="t-m-exp">الصلاحية</span>
+            <b id="v-exp">—</b>
+          </div>
+        </div>
+
+        <div class="rel-head">
+          <div class="rel-title" id="v-rel-title">—</div>
+          <button class="btn-ghost" onclick="switchCode()" id="t-switch">تغيير الكود</button>
+        </div>
+
+        <div class="tags" id="v-tags"></div>
+        <ul class="feat-list" id="v-feats"></ul>
+
+        <div class="dl-box">
+          <a class="btn-gold dl-btn-big" id="v-dl-link" href="#" rel="noopener">⚡ <span id="t-dl-btn">تحميل التحديث الحصري Build 10 الآن</span></a>
+          <div class="steps-box" id="t-steps">
+            <b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>
+            1. ثبّت ملف <b>Build 10</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائيًا).<br/>
+            2. افتح اللعبة مرة واحدة بالإنترنت — هيصلك <b>التحديث الداخلي لدوري ORA (38 MB) تلقائيًا داخل اللعبة</b>، وبعدها كل تحديث VIP قادم هيصلك تلقائيًا جوه اللعبة من غير تحميل APK جديد!
+          </div>
+          <div class="warn-lock" id="t-lock-warn">
+            🔒 <b>حماية حصرية لأعضاء VIP:</b> هذا الإصدار مقفول برمجيًا ومربوط بأكواد الـ VIP النشطة فقط — لن يعمل على أي جهاز غير مُفعّل بكود VIP أصلي.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span id="t-foot">Bedo Gaming Official • بوابة الدعم المباشر:</span>
+      <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener">@Bedogaming211</a>
+    </footer>
+  </main>
+
+  <script>
+    const API_BASE = (location.hostname.includes('vercel.app') || location.hostname.includes('workers.dev'))
+      ? ''
+      : 'https://bedo-community-api.vercel.app';
+    let lang = localStorage.getItem('bedo_vip_lang') || 'ar';
+    let lastData = null;
+
+    const I18N = {
+      ar: {
+        brand: 'Bedo Gaming • بوابة VIP الحصرية',
+        pill: '👑 وصول مبكر حصري • بدون إعلانات نهائيًا',
+        h1: 'مركز تحديثات Bedo VIP الموحد',
+        sub: 'أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك.',
+        lbl: '🔑 أدخل كود الـ VIP الخاص بك (مثال: BEDO-XXXX-XXXX)',
+        unlock: 'تحقق وافتح التحديث',
+        checking: 'جاري التحقق...',
+        noCode: 'لسه معندكش كود VIP؟ احصل على كودك الآن بدون إعلانات وتحديثات قبل الجميع:',
+        buy: '💬 اشتراك VIP (@Bedogaming211)',
+        mStatus: 'حالة الاشتراك',
+        mCode: 'الكود المُفعّل',
+        mExp: 'الصلاحية',
+        activeTxt: '✓ VIP مُفعّل ونشط',
+        lifetime: 'مدى الحياة ♾️',
+        switchBtn: 'تغيير الكود',
+        dlBtn: 'تحميل التحديث الحصري Build 10 الآن',
+        steps: '<b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>1. ثبّت ملف <b>Build 10</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائيًا).<br/>2. افتح اللعبة مرة واحدة بالإنترنت — هيصلك <b>التحديث الداخلي لدوري ORA (38 MB) تلقائيًا داخل اللعبة</b>، وبعدها كل تحديث VIP قادم هيصلك تلقائيًا جوه اللعبة من غير تحميل APK جديد!',
+        lockWarn: '🔒 <b>حماية حصرية لأعضاء VIP:</b> هذا الإصدار مقفول برمجيًا ومربوط بأكواد الـ VIP النشطة فقط — لن يعمل على أي جهاز غير مُفعّل بكود VIP أصلي.',
+        foot: 'Bedo Gaming Official • بوابة الدعم المباشر:',
+        langBtn: 'EN'
+      },
+      en: {
+        brand: 'Bedo Gaming • Official VIP Portal',
+        pill: '👑 Exclusive Early Access • 100% Ad-Free',
+        h1: 'Bedo VIP Unified Updates Vault',
+        sub: 'Enter your personal VIP code to unlock exclusive Early-Access builds before public release.',
+        lbl: '🔑 Enter your VIP Code (e.g. BEDO-XXXX-XXXX)',
+        unlock: 'Verify & Unlock Update',
+        checking: 'Verifying...',
+        noCode: 'Need a VIP code? Get instant ad-free & early access:',
+        buy: '💬 Subscribe VIP (@Bedogaming211)',
+        mStatus: 'VIP Status',
+        mCode: 'Active Code',
+        mExp: 'Valid Until',
+        activeTxt: '✓ VIP Active',
+        lifetime: 'Lifetime ♾️',
+        switchBtn: 'Change Code',
+        dlBtn: 'Download Exclusive Build 10 Now',
+        steps: '<b>✅ Zero-Data-Loss Install (2 Simple Steps):</b><br/>1. Install <b>Build 10</b> directly over your current game (<b>do NOT uninstall!</b> Your squad & VIP pass stay saved).<br/>2. Open the game online once — the <b>Egyptian ORA League (38 MB) internal OTA</b> downloads automatically inside the game, plus every future VIP update!',
+        lockWarn: '🔒 <b>VIP-Only Protection:</b> This Early-Access build is cryptographically locked to active Bedo VIP codes and will not launch on non-VIP devices.',
+        foot: 'Bedo Gaming Official • Direct VIP Support:',
+        langBtn: 'عربي'
+      }
+    };
+
+    function applyLang() {
+      const t = I18N[lang] || I18N.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('t-brand').textContent = t.brand;
+      document.getElementById('t-pill').textContent = t.pill;
+      document.getElementById('t-h1').textContent = t.h1;
+      document.getElementById('t-sub').textContent = t.sub;
+      document.getElementById('t-lbl').textContent = t.lbl;
+      document.getElementById('t-unlock').textContent = t.unlock;
+      document.getElementById('t-no-code').textContent = t.noCode;
+      document.getElementById('t-buy').textContent = t.buy;
+      document.getElementById('t-m-status').textContent = t.mStatus;
+      document.getElementById('t-m-code').textContent = t.mCode;
+      document.getElementById('t-m-exp').textContent = t.mExp;
+      document.getElementById('t-switch').textContent = t.switchBtn;
+      document.getElementById('t-dl-btn').textContent = t.dlBtn;
+      document.getElementById('t-steps').innerHTML = t.steps;
+      document.getElementById('t-lock-warn').innerHTML = t.lockWarn;
+      document.getElementById('t-foot').textContent = t.foot;
+      document.getElementById('btn-lang').textContent = t.langBtn;
+      if (lastData) renderVault(lastData);
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('bedo_vip_lang', lang); } catch(e){}
+      applyLang();
+    }
+
+    function showMsg(kind, text) {
+      const el = document.getElementById('auth-msg');
+      el.className = 'msg ' + kind;
+      el.textContent = text;
+    }
+
+    function renderVault(data) {
+      lastData = data;
+      const t = I18N[lang] || I18N.ar;
+      const rel = data.release || {};
+      document.getElementById('v-status').textContent = t.activeTxt;
+      document.getElementById('v-code').textContent = data.code || '';
+      if (data.expires_at) {
+        const d = new Date(Number(data.expires_at));
+        document.getElementById('v-exp').textContent = d.toISOString().slice(0, 10);
+      } else {
+        document.getElementById('v-exp').textContent = t.lifetime;
+      }
+      document.getElementById('v-rel-title').textContent = lang === 'ar' ? (rel.title_ar || '') : (rel.title_en || '');
+      const tags = [
+        rel.version_label || 'Build 10',
+        'APK: ' + (rel.apk_size_label || '102 MB'),
+        'OTA: ' + (rel.ota_size_label || '38.4 MB'),
+        lang === 'ar' ? 'بدون فقدان بيانات ✓' : 'Zero Data Loss ✓'
+      ];
+      document.getElementById('v-tags').innerHTML = tags.map(x => '<span class="tag">' + x + '</span>').join('');
+      const feats = lang === 'ar' ? (rel.highlights_ar || []) : (rel.highlights_en || []);
+      document.getElementById('v-feats').innerHTML = feats.map(x => '<li>' + x + '</li>').join('');
+      document.getElementById('v-dl-link').href = rel.apk_url || '#';
+      document.getElementById('auth-card').style.display = 'none';
+      document.getElementById('vault-panel').style.display = 'block';
+    }
+
+    function switchCode() {
+      document.getElementById('vault-panel').style.display = 'none';
+      document.getElementById('auth-card').style.display = 'block';
+      document.getElementById('auth-msg').className = 'msg';
+    }
+
+    async function unlockVault(silentAuto) {
+      const inp = document.getElementById('vip-code');
+      const code = (inp.value || '').trim().toUpperCase();
+      const t = I18N[lang] || I18N.ar;
+      if (code.length < 6) {
+        if (!silentAuto) showMsg('err', lang === 'ar' ? 'اكتب كود الـ VIP بشكل صحيح (مثال: BEDO-XXXX-XXXX)' : 'Please enter a valid VIP code.');
+        return;
+      }
+      const btn = document.getElementById('btn-unlock');
+      btn.disabled = true;
+      document.getElementById('t-unlock').textContent = t.checking;
+      if (!silentAuto) document.getElementById('auth-msg').className = 'msg';
+
+      try {
+        const res = await fetch(API_BASE + '/api/vip/vault', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.vip_active && data.release && data.release.apk_url) {
+          try { localStorage.setItem('bedo_vip_portal_code', data.code || code); } catch(e){}
+          renderVault(data);
+        } else {
+          if (!silentAuto) {
+            showMsg('err', lang === 'ar' ? (data.error_ar || 'الكود غير صحيح أو منتهي الصلاحية.') : (data.error_en || 'Invalid or expired VIP code.'));
+          }
+        }
+      } catch (e) {
+        if (!silentAuto) {
+          showMsg('err', lang === 'ar' ? 'تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول مجددًا.' : 'Connection failed, please retry.');
+        }
+      } finally {
+        btn.disabled = false;
+        document.getElementById('t-unlock').textContent = t.unlock;
+      }
+    }
+
+    document.getElementById('vip-code').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') unlockVault(false);
+    });
+
+    applyLang();
+    try {
+      const saved = localStorage.getItem('bedo_vip_portal_code');
+      if (saved && saved.length >= 6) {
+        document.getElementById('vip-code').value = saved;
+        unlockVault(true);
+      }
+    } catch(e){}
+  </script>
+</body>
+</html>
