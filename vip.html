@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>👑 مركز تحديثات Bedo VIP الحصري — Early Access Vault</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111114'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4af6a' font-family='sans-serif' font-weight='800' font-size='14'>VIP</text></svg>" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#050507" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- ADSTERRA POPUNDER (Website download portal only — 0% in-game ads for VIP!) -->
+  <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <style>
     :root {
       --bg: #050507;
@@ -62,14 +68,12 @@
       padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-border);
       background: var(--gold-soft); color: var(--gold); font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 26px 16px 64px; }
-    .hero {
-      text-align: center; margin-bottom: 22px;
-    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 22px 16px 64px; }
+    .hero { text-align: center; margin-bottom: 18px; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px;
       background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold);
-      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
     }
     h1 {
       font-size: clamp(22px, 4.5vw, 31px); font-weight: 800; letter-spacing: -0.02em;
@@ -99,7 +103,7 @@
       text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-gold:hover { transform: translateY(-1px); }
-    .btn-gold:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .btn-gold:disabled { opacity: 0.72; cursor: wait; transform: none; }
     .btn-ghost {
       height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 13px;
@@ -136,25 +140,57 @@
       background: linear-gradient(135deg, rgba(212,175,106,0.12), rgba(48,209,88,0.08));
       border: 1px solid var(--gold-border); border-radius: 16px; padding: 16px;
     }
-    .dl-btn-big { width: 100%; height: 52px; font-size: 15.5px; }
+    .dl-btn-big { width: 100%; height: 54px; font-size: 15.5px; }
+    .dl-progress-wrap {
+      display: none; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden;
+    }
+    .dl-progress-wrap.on { display: block; }
+    .dl-progress-bar {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #f6d58e, #30d158); transition: width 0.9s linear;
+    }
+    .dl-direct-note {
+      display: none; text-align: center; font-size: 12.5px; color: #7ef29d; padding-top: 2px;
+    }
+    .dl-direct-note.on { display: block; }
+    .dl-direct-note a { color: var(--gold); font-weight: 700; text-decoration: underline; }
     .steps-box {
-      margin-top: 14px; padding: 13px 15px; border-radius: 14px;
+      margin-top: 6px; padding: 13px 15px; border-radius: 14px;
       background: var(--surface-2); border: 1px solid var(--green-border);
       font-size: 13px; color: #d7f7e0;
     }
     .warn-lock {
-      margin-top: 12px; padding: 11px 14px; border-radius: 12px;
+      margin-top: 4px; padding: 11px 14px; border-radius: 12px;
       background: rgba(255,196,70,0.08); border: 1px solid rgba(255,196,70,0.28);
       font-size: 12.5px; color: #f6dc9c;
     }
     .foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 22px; }
     .foot a { color: var(--gold); text-decoration: none; font-weight: 700; }
+
+    /* Luxury Gold-Bordered Website Download Ad Slots (Portal-Only — 0% In-Game Ads!) */
+    .ad-slot {
+      width: 100%; margin: 14px auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      padding: 8px 10px; overflow: hidden; transition: opacity 0.25s ease;
+    }
+    .ad-slot::before {
+      content: attr(data-label); font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--muted); opacity: 0.65; margin-bottom: 4px;
+    }
+    .ad-slot iframe { max-width: 100%; border: 0; display: block; border-radius: 8px; }
+    .ad-slot.banner-top { min-height: 74px; }
+    @media (min-width: 760px) { .ad-slot.banner-top { min-height: 114px; } }
+    .ad-slot.banner-300 { min-height: 274px; margin: 4px auto 8px; background: rgba(17,17,22,0.85); }
+    .ad-slot.native-box { min-height: 78px; padding: 10px; }
+    .ad-slot.ad-pending { min-height: 0 !important; max-height: 0; padding: 0; margin: 0 auto; border-width: 0; opacity: 0; pointer-events: none; }
+    .ad-slot.ad-pending::before { display: none; }
+    .ad-slot.ad-collapsed { display: none !important; }
   </style>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="https://bedogaming233.github.io/" target="_blank" rel="noopener">
+      <a class="brand" href="https://bedogaming.com/" target="_blank" rel="noopener">
         <span class="mark">VIP</span>
         <span id="t-brand">Bedo Gaming • بوابة VIP الحصرية</span>
       </a>
@@ -164,10 +200,13 @@
 
   <main class="wrap">
     <header class="hero">
-      <div class="pill" id="t-pill">👑 وصول مبكر حصري • بدون إعلانات نهائيًا</div>
+      <div class="pill" id="t-pill">👑 وصول مبكر حصري لأعضاء VIP • 0% إعلانات داخل اللعبة</div>
       <h1 id="t-h1">مركز تحديثات Bedo VIP الموحد</h1>
-      <p class="sub" id="t-sub">أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك.</p>
+      <p class="sub" id="t-sub">أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك (بدون أي إعلانات داخل اللعبة).</p>
     </header>
+
+    <!-- WEBSITE-ONLY AD SLOT 1 (TOP BANNER) -->
+    <div class="ad-slot banner-top" id="ad-vip-top" data-label="Sponsored • يدعم سيرفرات Bedo VIP"></div>
 
     <section class="card" id="auth-card">
       <label class="label" for="vip-code" id="t-lbl">🔑 أدخل كود الـ VIP الخاص بك (مثال: BEDO-XXXX-XXXX)</label>
@@ -177,7 +216,7 @@
       </div>
       <div class="msg" id="auth-msg"></div>
       <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span style="font-size:12.5px;color:var(--muted);" id="t-no-code">لسه معندكش كود VIP؟ احصل على كودك الآن بدون إعلانات وتحديثات قبل الجميع:</span>
+        <span style="font-size:12.5px;color:var(--muted);" id="t-no-code">لسه معندكش كود VIP؟ احصل على كودك الآن بدون إعلانات داخل اللعبة وتحديثات قبل الجميع:</span>
         <a class="btn-ghost" href="https://t.me/Bedogaming211" target="_blank" rel="noopener" id="t-buy">💬 اشتراك VIP (@Bedogaming211)</a>
       </div>
     </section>
@@ -208,11 +247,17 @@
         <ul class="feat-list" id="v-feats"></ul>
 
         <div class="dl-box">
-          <a class="btn-gold dl-btn-big" id="v-dl-link" href="#" rel="noopener">⚡ <span id="t-dl-btn">تحميل التحديث الحصري Build 10 الآن</span></a>
+          <!-- WEBSITE-ONLY AD SLOT 2 (300x250 RIGHT DURING DOWNLOAD PREP) -->
+          <div class="ad-slot banner-300" id="ad-vip-dl-300" data-label="Sponsored • دعم سيرفرات التحميل السريع"></div>
+
+          <button type="button" class="btn-gold dl-btn-big" id="v-dl-btn" onclick="startVipDownload()">⚡ <span id="t-dl-btn">تحميل التحديث الحصري Build 21 VIP FULL الآن</span></button>
+          <div class="dl-progress-wrap" id="dl-prog-wrap"><div class="dl-progress-bar" id="dl-prog-bar"></div></div>
+          <div class="dl-direct-note" id="dl-direct-note"></div>
+
           <div class="steps-box" id="t-steps">
             <b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>
-            1. ثبّت ملف <b>Build 10</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائيًا).<br/>
-            2. افتح اللعبة مرة واحدة بالإنترنت — هيصلك <b>التحديث الداخلي لدوري ORA (38 MB) تلقائيًا داخل اللعبة</b>، وبعدها كل تحديث VIP قادم هيصلك تلقائيًا جوه اللعبة من غير تحميل APK جديد!
+            1. ثبّت <b>Build 21 VIP FULL (145.6 MB فقط!)</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائيًا).<br/>
+            2. افتح اللعبة مرة واحدة بالإنترنت — تحميل +3,325 شعار حقيقي للأندية والدوريات + حل الأيدي الطويلة نهائياً + إصلاح خطأ L_KEZT_0003 + زرار وشرح DLC كبير في أول Bedo Hub + V38/V39 بدون أي إعلانات!
           </div>
           <div class="warn-lock" id="t-lock-warn">
             🔒 <b>حماية حصرية لأعضاء VIP:</b> هذا الإصدار مقفول برمجيًا ومربوط بأكواد الـ VIP النشطة فقط — لن يعمل على أي جهاز غير مُفعّل بكود VIP أصلي.
@@ -221,29 +266,106 @@
       </div>
     </section>
 
+    <!-- WEBSITE-ONLY AD SLOT 3 (NATIVE BANNER -> AUTO-FALLBACK) -->
+    <div class="ad-slot native-box ad-pending" id="ad-vip-native" data-label="Sponsored">
+      <script id="vipNativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
+      <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+    </div>
+
     <footer class="foot">
       <span id="t-foot">Bedo Gaming Official • بوابة الدعم المباشر:</span>
       <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener">@Bedogaming211</a>
     </footer>
   </main>
 
+  <!-- ADSTERRA SOCIAL BAR (Website download portal only — 0% in-game ads for VIP!) -->
+  <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
+
+  <!-- SMART ADSTERRA BANNER LOADER (Auto-collapses cleanly if unfilled) -->
+  <script>
+    (function initVipPortalAds() {
+      const UNITS = {
+        b728x90:  { key: '8dd14a56d0b184604838d8fa37be8632', w: 728, h: 90 },
+        b468x60:  { key: '8b0180759a56b656456966784cb6806d', w: 468, h: 60 },
+        b300x250: { key: 'a366400364de720a4182bd803580077b', w: 300, h: 250 },
+        b320x50:  { key: '59de8e1ee54581358c7e3737b343cf8a', w: 320, h: 50 }
+      };
+      const queue = []; let busy = false; const usedKeys = new Set();
+      function runQueue() { if (busy || !queue.length) return; busy = true; queue.shift()().finally(() => { busy = false; runQueue(); }); }
+      function loadUnitInto(slotEl, unit, srcUrl, timeoutMs) {
+        return new Promise((resolve) => {
+          let settled = false, postTimer = null;
+          const finish = (ok) => { if (settled) return; settled = true; clearTimeout(timer); clearTimeout(postTimer); mo.disconnect(); resolve(ok); };
+          const mo = new MutationObserver(() => { if (slotEl.querySelector('iframe')) finish(true); });
+          mo.observe(slotEl, { childList: true, subtree: true });
+          window.atOptions = { key: unit.key, format: 'iframe', height: unit.h, width: unit.w, params: {} };
+          const s = document.createElement('script');
+          s.type = 'text/javascript';
+          s.setAttribute('data-cfasync', 'false');
+          s.src = srcUrl;
+          s.onload = () => { if (slotEl.querySelector('iframe')) return finish(true); postTimer = setTimeout(() => finish(!!slotEl.querySelector('iframe')), 2200); };
+          s.onerror = () => finish(false);
+          const timer = setTimeout(() => finish(!!slotEl.querySelector('iframe')), timeoutMs);
+          slotEl.appendChild(s);
+        });
+      }
+      function enqueueBanner(slotId, unit) {
+        const slotEl = document.getElementById(slotId);
+        if (!slotEl || !unit || usedKeys.has(unit.key)) { if (slotEl) slotEl.classList.add('ad-collapsed'); return; }
+        usedKeys.add(unit.key);
+        queue.push(async () => {
+          slotEl.innerHTML = '';
+          let ok = await loadUnitInto(slotEl, unit, 'https://bauval.org/22/' + unit.key, 5000);
+          if (!ok) { slotEl.innerHTML = ''; ok = await loadUnitInto(slotEl, unit, 'https://www.highperformanceformat.com/' + unit.key + '/invoke.js', 4500); }
+          slotEl.classList.remove('ad-pending', ok ? 'ad-collapsed' : 'ad-ready');
+          slotEl.classList.add(ok ? 'ad-ready' : 'ad-collapsed');
+        });
+        runQueue();
+      }
+      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      enqueueBanner('ad-vip-top', vw >= 760 ? UNITS.b728x90 : UNITS.b320x50);
+      window.__mountVipDlAd = function() {
+        enqueueBanner('ad-vip-dl-300', UNITS.b300x250);
+      };
+      const nativeSlot = document.getElementById('ad-vip-native');
+      const nativeBox = document.getElementById('container-bfb811b971c8b4ed8eb8e2a9111f0e57');
+      const nativeScript = document.getElementById('vipNativeAdScript');
+      let nativeDone = false, obs = null;
+      function onOk() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove('ad-pending', 'ad-collapsed'); nativeSlot.classList.add('ad-ready'); }
+      function onFail() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner('ad-vip-native', vw >= 490 ? UNITS.b468x60 : UNITS.b320x50); }
+      if (nativeBox && nativeSlot) {
+        if (nativeBox.children.length > 0) onOk();
+        else {
+          obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); });
+          obs.observe(nativeBox, { childList: true, subtree: true });
+          if (nativeScript) nativeScript.addEventListener('error', onFail);
+        }
+      }
+      const nt = setTimeout(() => { if (!nativeDone) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 3800);
+    })();
+  </script>
+
   <script>
     const API_BASE = (location.hostname.includes('vercel.app') || location.hostname.includes('workers.dev'))
       ? ''
-      : 'https://bedo-community-api.vercel.app';
+      : (location.hostname.includes('bedogaming.com') ? 'https://api.bedogaming.com' : 'https://api.bedogaming.com');
+    const VIP_PORTAL_SMARTLINK = 'https://abscloud.org/4/d84be4213c9a81c3b1dbe4abd7778a2b';
     let lang = localStorage.getItem('bedo_vip_lang') || 'ar';
     let lastData = null;
+    let currentApkUrl = '';
+    let dlCounting = false;
+    let smartLinkOpened = false;
 
     const I18N = {
       ar: {
         brand: 'Bedo Gaming • بوابة VIP الحصرية',
-        pill: '👑 وصول مبكر حصري • بدون إعلانات نهائيًا',
+        pill: '👑 وصول مبكر حصري لأعضاء VIP • 0% إعلانات داخل اللعبة',
         h1: 'مركز تحديثات Bedo VIP الموحد',
-        sub: 'أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك.',
+        sub: 'أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك (بدون أي إعلانات داخل اللعبة).',
         lbl: '🔑 أدخل كود الـ VIP الخاص بك (مثال: BEDO-XXXX-XXXX)',
         unlock: 'تحقق وافتح التحديث',
         checking: 'جاري التحقق...',
-        noCode: 'لسه معندكش كود VIP؟ احصل على كودك الآن بدون إعلانات وتحديثات قبل الجميع:',
+        noCode: 'لسه معندكش كود VIP؟ احصل على كودك الآن بدون إعلانات داخل اللعبة وتحديثات قبل الجميع:',
         buy: '💬 اشتراك VIP (@Bedogaming211)',
         mStatus: 'حالة الاشتراك',
         mCode: 'الكود المُفعّل',
@@ -251,21 +373,25 @@
         activeTxt: '✓ VIP مُفعّل ونشط',
         lifetime: 'مدى الحياة ♾️',
         switchBtn: 'تغيير الكود',
-        dlBtn: 'تحميل التحديث الحصري Build 10 الآن',
-        steps: '<b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>1. ثبّت ملف <b>Build 10</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائيًا).<br/>2. افتح اللعبة مرة واحدة بالإنترنت — هيصلك <b>التحديث الداخلي لدوري ORA (38 MB) تلقائيًا داخل اللعبة</b>، وبعدها كل تحديث VIP قادم هيصلك تلقائيًا جوه اللعبة من غير تحميل APK جديد!',
+        dlBtn: 'تحميل التحديث الحصري Build 21 VIP FULL الآن',
+        dlPrep: '⏳ جاري تجهيز رابط VIP السريع',
+        dlReady: '⚡ بدأ التحميل المباشر! (اضغط هنا لإعادة التحميل)',
+        dlFallback: 'إذا لم يبدأ التحميل تلقائيًا:',
+        dlFallbackLink: 'اضغط هنا للتحميل المباشر لـ Build 21 VIP FULL',
+        steps: '<b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>1. ثبّت <b>Build 21 VIP FULL (145.6 MB فقط!)</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائيًا).<br/>2. افتح اللعبة مرة واحدة بالإنترنت — تحميل +3,325 شعار حقيقي للأندية والدوريات + حل الأيدي الطويلة نهائياً + إصلاح خطأ L_KEZT_0003 + زرار وشرح DLC كبير في أول Bedo Hub + V38/V39 بدون أي إعلانات!',
         lockWarn: '🔒 <b>حماية حصرية لأعضاء VIP:</b> هذا الإصدار مقفول برمجيًا ومربوط بأكواد الـ VIP النشطة فقط — لن يعمل على أي جهاز غير مُفعّل بكود VIP أصلي.',
         foot: 'Bedo Gaming Official • بوابة الدعم المباشر:',
         langBtn: 'EN'
       },
       en: {
         brand: 'Bedo Gaming • Official VIP Portal',
-        pill: '👑 Exclusive Early Access • 100% Ad-Free',
+        pill: '👑 Exclusive VIP Early Access • 0% In-Game Ads',
         h1: 'Bedo VIP Unified Updates Vault',
-        sub: 'Enter your personal VIP code to unlock exclusive Early-Access builds before public release.',
+        sub: 'Enter your personal VIP code to unlock exclusive Early-Access builds before public release (100% ad-free inside the game).',
         lbl: '🔑 Enter your VIP Code (e.g. BEDO-XXXX-XXXX)',
         unlock: 'Verify & Unlock Update',
         checking: 'Verifying...',
-        noCode: 'Need a VIP code? Get instant ad-free & early access:',
+        noCode: 'Need a VIP code? Get instant ad-free gameplay & early access:',
         buy: '💬 Subscribe VIP (@Bedogaming211)',
         mStatus: 'VIP Status',
         mCode: 'Active Code',
@@ -273,8 +399,12 @@
         activeTxt: '✓ VIP Active',
         lifetime: 'Lifetime ♾️',
         switchBtn: 'Change Code',
-        dlBtn: 'Download Exclusive Build 10 Now',
-        steps: '<b>✅ Zero-Data-Loss Install (2 Simple Steps):</b><br/>1. Install <b>Build 10</b> directly over your current game (<b>do NOT uninstall!</b> Your squad & VIP pass stay saved).<br/>2. Open the game online once — the <b>Egyptian ORA League (38 MB) internal OTA</b> downloads automatically inside the game, plus every future VIP update!',
+        dlBtn: 'Download Exclusive Build 21 VIP FULL Now',
+        dlPrep: '⏳ Preparing Fast VIP Link',
+        dlReady: '⚡ Direct Download Started! (Tap to re-download)',
+        dlFallback: 'Download did not start automatically?',
+        dlFallbackLink: 'Tap here for Direct Build 21 VIP FULL APK',
+        steps: '<b>✅ Zero-Data-Loss Install (2 Simple Steps):</b><br/>1. Install <b>Build 21 VIP FULL (145.6 MB only!)</b> directly over your current game (<b>do NOT uninstall!</b> Your squad & VIP pass stay saved).<br/>2. Open the game online once — syncs +3,325 real club/league emblems + permanently fixes stick-arms & L_KEZT_0003 + Huge front-facing DLC Banner & Guide + V38/V39 with 0% ads!',
         lockWarn: '🔒 <b>VIP-Only Protection:</b> This Early-Access build is cryptographically locked to active Bedo VIP codes and will not launch on non-VIP devices.',
         foot: 'Bedo Gaming Official • Direct VIP Support:',
         langBtn: 'عربي'
@@ -297,7 +427,7 @@
       document.getElementById('t-m-code').textContent = t.mCode;
       document.getElementById('t-m-exp').textContent = t.mExp;
       document.getElementById('t-switch').textContent = t.switchBtn;
-      document.getElementById('t-dl-btn').textContent = t.dlBtn;
+      if (!dlCounting) document.getElementById('t-dl-btn').textContent = t.dlBtn;
       document.getElementById('t-steps').innerHTML = t.steps;
       document.getElementById('t-lock-warn').innerHTML = t.lockWarn;
       document.getElementById('t-foot').textContent = t.foot;
@@ -331,17 +461,62 @@
       }
       document.getElementById('v-rel-title').textContent = lang === 'ar' ? (rel.title_ar || '') : (rel.title_en || '');
       const tags = [
-        rel.version_label || 'Build 10',
-        'APK: ' + (rel.apk_size_label || '102 MB'),
-        'OTA: ' + (rel.ota_size_label || '38.4 MB'),
+        rel.version_label || 'v11.2.0 • VIP Build 21 FULL',
+        'APK: ' + (rel.apk_size_label || '145.6 MB'),
+        'OTA: ' + (rel.ota_size_label || '~347 MB Delta'),
         lang === 'ar' ? 'بدون فقدان بيانات ✓' : 'Zero Data Loss ✓'
       ];
       document.getElementById('v-tags').innerHTML = tags.map(x => '<span class="tag">' + x + '</span>').join('');
       const feats = lang === 'ar' ? (rel.highlights_ar || []) : (rel.highlights_en || []);
       document.getElementById('v-feats').innerHTML = feats.map(x => '<li>' + x + '</li>').join('');
-      document.getElementById('v-dl-link').href = rel.apk_url || '#';
+      currentApkUrl = rel.apk_url || '';
       document.getElementById('auth-card').style.display = 'none';
       document.getElementById('vault-panel').style.display = 'block';
+      if (typeof window.__mountVipDlAd === 'function') window.__mountVipDlAd();
+    }
+
+    function startVipDownload() {
+      if (!currentApkUrl || dlCounting) return;
+      const t = I18N[lang] || I18N.ar;
+      const btn = document.getElementById('v-dl-btn');
+      const txt = document.getElementById('t-dl-btn');
+      const pWrap = document.getElementById('dl-prog-wrap');
+      const pBar = document.getElementById('dl-prog-bar');
+      const note = document.getElementById('dl-direct-note');
+
+      // Open sponsor SmartLink ONCE in a background tab during download prep (website only — 0% in-game ads!)
+      if (!smartLinkOpened) {
+        smartLinkOpened = true;
+        try { window.open(VIP_PORTAL_SMARTLINK, '_blank', 'noopener'); } catch(e){}
+      } else {
+        // Subsequent click triggers immediate direct download without waiting again
+        window.location.href = currentApkUrl;
+        return;
+      }
+
+      dlCounting = true;
+      btn.disabled = true;
+      pWrap.classList.add('on');
+      pBar.style.width = '8%';
+      let sec = 5;
+      const tick = () => {
+        if (sec <= 0) {
+          pBar.style.width = '100%';
+          txt.textContent = t.dlReady;
+          note.innerHTML = t.dlFallback + ' <a href="' + currentApkUrl + '" rel="noopener">' + t.dlFallbackLink + '</a>';
+          note.classList.add('on');
+          btn.disabled = false;
+          dlCounting = false;
+          window.location.href = currentApkUrl;
+          return;
+        }
+        const pct = Math.round(((5 - sec) / 5) * 90) + 10;
+        pBar.style.width = pct + '%';
+        txt.textContent = t.dlPrep + ' (' + sec + (lang === 'ar' ? ' ث' : 's') + ')...';
+        sec--;
+        setTimeout(tick, 1000);
+      };
+      tick();
     }
 
     function switchCode() {

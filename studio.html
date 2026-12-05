@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Bedo Secret Studio — Control Center</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111114'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2330d158' font-family='sans-serif' font-weight='800' font-size='14'>BG</text></svg>" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#050507" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -359,8 +363,12 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_BASE = "https://bedo-community-api.vercel.app";
-    const SITE_ORIGIN = "https://bedogaming233.github.io";
+    const API_BASE = location.hostname.includes("bedogaming.com")
+      ? "https://api.bedogaming.com"
+      : "https://api.bedogaming.com";
+    const SITE_ORIGIN = location.hostname.includes("bedogaming.com")
+      ? "https://bedogaming.com"
+      : "https://bedogaming233.github.io";
     const CAT_AR = { games: "الألعاب", mods: "المودات", apps: "التطبيقات", files: "ملفات حصرية" };
 
     let studioToken = sessionStorage.getItem("bedo_studio_token") || "";
