@@ -262,9 +262,22 @@
       font-size: 13px; font-weight: 700;
     }
     .admin-bar.show { display: flex; }
+    .admin-bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .admin-bar button {
       background: var(--red-soft); color: var(--red); border: 1px solid rgba(255,69,58,0.45);
       border-radius: 999px; padding: 5px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: filter 0.16s ease, transform 0.14s ease;
+    }
+    .admin-bar button:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .admin-bar button.adm-pending-btn {
+      background: rgba(212, 175, 106, 0.18); color: var(--gold-bright); border-color: var(--gold-border);
+    }
+    .admin-bar button.adm-pending-btn.has-items {
+      background: linear-gradient(135deg, #f0c259, #d4942a); color: #161005; border-color: transparent;
+      box-shadow: 0 4px 16px rgba(212, 175, 106, 0.4);
+    }
+    .admin-bar button.adm-mode-btn {
+      background: var(--blue-soft); color: #7cc0ff; border-color: var(--blue-border);
     }
 
     /* ==================== DESKTOP 2-COLUMN ASYMMETRIC SPLIT (72% / 28%) ==================== */
@@ -355,12 +368,12 @@
     }
 
     .ws-search-row {
-      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 210px; max-width: 310px;
+      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 240px; max-width: 455px; flex-wrap: wrap;
     }
     @media (max-width: 860px) {
       .ws-search-row { max-width: 100%; width: 100%; }
     }
-    .ws-search-box { position: relative; flex: 1; min-width: 0; }
+    .ws-search-box { position: relative; flex: 1; min-width: 145px; }
     .ws-search-ico {
       position: absolute; top: 50%; inset-inline-end: 12px; transform: translateY(-50%);
       color: var(--muted); pointer-events: none;
@@ -372,6 +385,19 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .ws-search-inp:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+    .ws-newest-btn {
+      height: 38px; padding: 0 13px; border-radius: 12px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted-2);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .ws-newest-btn:hover { border-color: var(--blue-border); color: var(--ink); background: var(--blue-soft); }
+    .ws-newest-btn.active {
+      background: linear-gradient(135deg, #0a84ff 0%, #0066dc 100%);
+      border-color: rgba(124, 192, 255, 0.55); color: #ffffff;
+      box-shadow: 0 4px 16px rgba(10, 132, 255, 0.4);
+    }
     .ws-sort-sel {
       height: 38px; padding: 0 10px; border-radius: 12px;
       background: var(--surface); border: 1px solid var(--border); color: var(--muted-2);
@@ -419,13 +445,27 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10.6;
-      background: #0b0d12;
+      background: radial-gradient(circle at 50% 35%, #171e2f 0%, #0b0d12 100%);
       overflow: hidden;
     }
     .ws-thumb img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .ws-card-adm-quick {
+      position: absolute; bottom: 9px; inset-inline-end: 9px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ws-card-adm-btn {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(12, 15, 22, 0.88); color: #fff; font-size: 13px; cursor: pointer;
+      display: grid; place-items: center; backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .ws-card-adm-btn:hover { transform: scale(1.08); }
+    .ws-card-adm-btn.del:hover { background: rgba(255, 69, 58, 0.9); border-color: transparent; }
+    .ws-card-adm-btn.edit:hover { background: rgba(10, 132, 255, 0.9); border-color: transparent; }
+    .ws-time-tag { font-size: 10.5px; color: var(--muted); opacity: 0.85; margin-inline-start: auto; white-space: nowrap; }
     .ws-card:hover .ws-thumb img { transform: scale(1.045); }
 
     /* Format Badge (Top Left in RTL = inset-inline-end) */
@@ -653,22 +693,46 @@
     .form-msg.err { display: block; background: var(--red-soft); color: var(--red); }
     .form-msg.ok { display: block; background: var(--green-soft); color: var(--green); }
 
-    /* Dock Community Tabs (Underline Style Matching Mockup 1) */
+    /* Dock Community Tabs (Underline Style + All Latest Tab) */
     .dock-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--border); margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .dock-tab {
       border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 4px 10px;
-      cursor: pointer; position: relative; transition: color 0.2s ease;
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 2px 10px;
+      cursor: pointer; position: relative; transition: color 0.2s ease; white-space: nowrap;
     }
     .dock-tab:hover { color: var(--ink); }
     .dock-tab.active { color: var(--ink); }
     .dock-tab.active::after {
-      content: ""; position: absolute; bottom: -1px; left: 10%; right: 10%; height: 2.5px;
+      content: ""; position: absolute; bottom: -1px; left: 8%; right: 8%; height: 2.5px;
       border-radius: 2px; background: var(--blue);
     }
+    .dock-sort-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 3px; margin-bottom: 11px;
+    }
+    .dock-sort-btn {
+      height: 32px; border-radius: 9px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .dock-sort-btn:hover { color: var(--ink); }
+    .dock-sort-btn.active {
+      background: var(--blue); color: #ffffff;
+      box-shadow: 0 3px 12px rgba(10, 132, 255, 0.35);
+    }
+    .type-tag {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted-2);
+    }
+    .type-tag.idea { color: #7cc0ff; border-color: var(--blue-border); background: var(--blue-soft); }
+    .type-tag.review { color: var(--gold-bright); border-color: var(--gold-border); background: var(--gold-soft); }
+    .type-tag.bug { color: #ff8a80; border-color: rgba(255, 69, 58, 0.38); background: var(--red-soft); }
 
     .dock-feed {
       display: flex; flex-direction: column; gap: 10px;
@@ -903,6 +967,41 @@
       color: #161005; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
     }
+    .btn-report-modal {
+      height: 44px; padding: 0 13px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.18s ease;
+    }
+    .btn-report-modal:hover { border-color: rgba(255, 69, 58, 0.5); color: var(--red); background: var(--red-soft); }
+
+    /* Anti-Selfie / Workshop Rules Warning Banner inside Upload Modal */
+    .up-rules-banner {
+      display: flex; align-items: flex-start; gap: 9px;
+      background: linear-gradient(135deg, rgba(255, 69, 58, 0.12) 0%, rgba(212, 175, 106, 0.1) 100%);
+      border: 1px solid rgba(255, 69, 58, 0.38);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+      font-size: 12px; line-height: 1.55; color: var(--ink);
+    }
+    .up-rules-banner b { color: #ff8a80; }
+    .dz-hint-cat {
+      margin-top: 7px; font-size: 11.5px; font-weight: 600; color: var(--gold-bright);
+    }
+
+    /* Admin Pending Moderation Queue Modal */
+    .pending-list { display: flex; flex-direction: column; gap: 11px; max-height: 66vh; overflow-y: auto; padding-inline-end: 2px; }
+    .pending-card {
+      display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 11px; align-items: start;
+    }
+    @media (max-width: 520px) { .pending-card { grid-template-columns: 1fr; } }
+    .pending-thumb {
+      width: 100%; aspect-ratio: 16 / 11; border-radius: 10px; overflow: hidden;
+      background: #0b0d12; display: grid; place-items: center; border: 1px solid var(--border);
+    }
+    .pending-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pending-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     /* Comments inside Detail Modal */
     .comments-box {
@@ -1136,8 +1235,12 @@
   <main class="wrap">
     <!-- ADMIN ACTIVE BAR -->
     <div class="admin-bar" id="adminBar">
-      <span>وضع المطور (Bedo Gaming) مفعل — يمكنك اعتماد تصميمات للباتش وتوثيق المبدعين والرد الرسمي وحذف السبام</span>
-      <button onclick="logoutAdmin()">خروج</button>
+      <span>🛡️ وضع المطور (Bedo Gaming) مفعل — تحكم كامل بالورشة والمجتمع</span>
+      <div class="admin-bar-actions">
+        <button class="adm-pending-btn" id="admPendingBtn" onclick="openPendingModal()">🛡️ مراجعة المعلّق (<span id="admPendingCnt">0</span>)</button>
+        <button class="adm-mode-btn" id="admModModeBtn" onclick="toggleWorkshopModMode()">🔒 مراجعة الصور: مفعّلة</button>
+        <button onclick="logoutAdmin()">خروج</button>
+      </div>
     </div>
 
     <!-- MAIN 2-COLUMN ASYMMETRIC HUB (RTL: Right 72% Workshop | Left 28% Live Community Dock) -->
@@ -1172,8 +1275,13 @@
               <input class="ws-search-inp" id="wsSearchInp" placeholder="ابحث في الورشة..." oninput="onWsSearchInput()" />
               <svg class="ws-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
+            <button type="button" class="ws-newest-btn" id="wsNewestBtn" onclick="toggleWsNewest()">
+              <span>🕒</span>
+              <span id="t-ws-newest">أحدث المنشورات</span>
+            </button>
             <select class="ws-sort-sel" id="wsSortSel" onchange="onWsSortChange()" aria-label="Sort">
               <option value="latest" id="opt-latest">اختيار بدر والأحدث</option>
+              <option value="newest" id="opt-newest">الأحدث الآن (بدون تثبيت)</option>
               <option value="popular" id="opt-popular">الأكثر تحميلاً</option>
               <option value="liked" id="opt-liked">الأكثر إعجاباً</option>
             </select>
@@ -1246,11 +1354,20 @@
             <div class="form-msg" id="formMsg"></div>
           </div>
 
-          <!-- Community Feed Tabs -->
+          <!-- Community Feed Tabs + Latest Posts Sort Bar -->
           <div class="dock-tabs">
-            <button class="dock-tab active" id="tab-idea" onclick="switchTab('idea')">اقتراحات</button>
+            <button class="dock-tab active" id="tab-all" onclick="switchTab('all')">الكل</button>
+            <button class="dock-tab" id="tab-idea" onclick="switchTab('idea')">اقتراحات</button>
             <button class="dock-tab" id="tab-review" onclick="switchTab('review')">تقييمات</button>
             <button class="dock-tab" id="tab-bug" onclick="switchTab('bug')">مشاكل</button>
+          </div>
+          <div class="dock-sort-bar" role="group" aria-label="Sort Community Posts">
+            <button type="button" class="dock-sort-btn active" id="commSortNewBtn" onclick="setCommSort('newest')">
+              <span>🕒</span><span id="t-comm-newest">أحدث المنشورات</span>
+            </button>
+            <button type="button" class="dock-sort-btn" id="commSortTopBtn" onclick="setCommSort('top')">
+              <span>🔥</span><span id="t-comm-top">الأعلى تصويتاً</span>
+            </button>
           </div>
 
           <!-- Community Posts Stream -->
@@ -1325,13 +1442,19 @@
           <span>♥</span>
           <span id="dmLikeTxt">إعجاب 0</span>
         </button>
+        <button class="btn-report-modal" id="dmReportBtn" onclick="reportCurrentDetail()" title="إبلاغ عن صورة شخصية أو محتوى مخالف">
+          <span>🚩</span>
+          <span id="t-dm-report">إبلاغ</span>
+        </button>
       </div>
 
       <!-- Admin Workshop Controls (Visible Only in Admin Mode) -->
       <div id="dmAdminRow" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding-top:10px;border-top:1px dashed var(--border-strong);">
         <button class="btn-gold-pick" id="dmAdminPickBtn" onclick="adminTogglePick()">🏆 اعتماد للباتش</button>
         <button class="adm-btn green" id="dmAdminVerifyBtn" style="height:40px;padding:0 14px;font-size:12px;" onclick="adminToggleVerify()">✓ توثيق المبدع</button>
-        <button class="adm-btn red" style="height:40px;padding:0 14px;font-size:12px;" onclick="adminDeleteWorkshopItem()">حذف العمل</button>
+        <button class="adm-btn blue" style="height:40px;padding:0 14px;font-size:12px;" onclick="adminEditWorkshopItem()">✏️ تعديل</button>
+        <button class="adm-btn red" style="height:40px;padding:0 14px;font-size:12px;" onclick="adminDeleteWorkshopItem()">🗑 حذف العمل</button>
+        <button class="adm-btn red" style="height:40px;padding:0 14px;font-size:12px;" onclick="adminBanWorkshopUploader()">🚫 حظر الرافع</button>
       </div>
 
       <!-- Comments -->
@@ -1358,6 +1481,22 @@
         <button class="modal-x" onclick="closeUploadModal()" aria-label="Close">✕</button>
       </div>
 
+      <!-- Strict Anti-Personal-Photo / Workshop Rules Banner -->
+      <div class="up-rules-banner" id="t-up-rules">
+        <span style="font-size:16px;line-height:1.2;">🛡️</span>
+        <div><b>ممنوع رفع الصور الشخصية أو السيلفي أو لقطات الشاشة العشوائية!</b> الورشة لملفات وتصاميم اللعبة فقط — قسم <b>أوجه 3D</b> يقبل ملفات 3D فقط (.GLB / .ZIP)، وصور الكروت والأطقم تمر بمراجعة سريعة قبل النشر.</div>
+      </div>
+
+      <!-- 6 Unique Category Pills FIRST so file picker matches category automatically! -->
+      <div class="up-cat-grid" id="upCatGrid">
+        <button type="button" class="up-cat-pill active" data-upcat="face_3d" onclick="setUploadCat('face_3d')">🧊 <span data-i18n-upcat="face_3d">وجه 3D</span></button>
+        <button type="button" class="up-cat-pill" data-upcat="card" onclick="setUploadCat('card')">🃏 <span data-i18n-upcat="card">كارت لاعب</span></button>
+        <button type="button" class="up-cat-pill" data-upcat="kit" onclick="setUploadCat('kit')">👕 <span data-i18n-upcat="kit">طقم</span></button>
+        <button type="button" class="up-cat-pill" data-upcat="emblem" onclick="setUploadCat('emblem')">🛡️ <span data-i18n-upcat="emblem">شعار</span></button>
+        <button type="button" class="up-cat-pill" data-upcat="stadium" onclick="setUploadCat('stadium')">🏟️ <span data-i18n-upcat="stadium">استاد</span></button>
+        <button type="button" class="up-cat-pill" data-upcat="ui" onclick="setUploadCat('ui')">📺 <span data-i18n-upcat="ui">صور وUI</span></button>
+      </div>
+
       <!-- Direct vs External Switch -->
       <div class="mode-switch">
         <button type="button" class="mode-btn active" id="modeDirectBtn" onclick="setUploadMode('direct')">رفع ملف مباشر (حتى 4 MB)</button>
@@ -1367,17 +1506,18 @@
       <!-- Direct File Dropzone -->
       <div id="directFileZone">
         <div class="dropzone" id="wsDropzone" onclick="document.getElementById('wsFileInput').click()">
-          <input type="file" id="wsFileInput" style="display:none" accept=".glb,.gltf,.png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.uasset,.bin,.dds" onchange="onFilePicked(this.files[0])" />
+          <input type="file" id="wsFileInput" style="display:none" accept=".glb,.gltf,.zip,.rar,.uasset,.bin,.dds" onchange="onFilePicked(this.files[0])" />
           <div class="dz-ico">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           </div>
           <div class="dz-title" id="t-dz-title">اسحب ملفك هنا أو اضغط للاختيار</div>
-          <div class="dz-fmts">
+          <div class="dz-fmts" id="dzFmtsRow">
             <span class="dz-fmt">.GLB</span>
-            <span class="dz-fmt">.PNG</span>
-            <span class="dz-fmt">.PSD</span>
             <span class="dz-fmt">.ZIP</span>
+            <span class="dz-fmt">.RAR</span>
+            <span class="dz-fmt">.UASSET</span>
           </div>
+          <div class="dz-hint-cat" id="dzHintCat">قسم أوجه 3D يقبل ملفات 3D فقط — للصور والكروت اختر «كارت لاعب»</div>
           <div class="dz-selected" id="dzSelectedLbl"></div>
         </div>
       </div>
@@ -1386,16 +1526,6 @@
       <div id="externalUrlZone" style="display:none;margin-bottom:12px;">
         <label class="up-lbl" for="upExtUrl" id="t-ext-lbl">رابط التحميل الخارجي (MediaFire / Google Drive / Mega)</label>
         <input class="inp" id="upExtUrl" type="url" dir="ltr" placeholder="https://www.mediafire.com/file/..." />
-      </div>
-
-      <!-- 6 Unique Category Pills (Strict 2x3 Grid) -->
-      <div class="up-cat-grid" id="upCatGrid">
-        <button type="button" class="up-cat-pill active" data-upcat="face_3d" onclick="setUploadCat('face_3d')">🧊 <span data-i18n-upcat="face_3d">وجه 3D</span></button>
-        <button type="button" class="up-cat-pill" data-upcat="kit" onclick="setUploadCat('kit')">👕 <span data-i18n-upcat="kit">طقم</span></button>
-        <button type="button" class="up-cat-pill" data-upcat="card" onclick="setUploadCat('card')">🃏 <span data-i18n-upcat="card">كارت لاعب</span></button>
-        <button type="button" class="up-cat-pill" data-upcat="emblem" onclick="setUploadCat('emblem')">🛡️ <span data-i18n-upcat="emblem">شعار</span></button>
-        <button type="button" class="up-cat-pill" data-upcat="stadium" onclick="setUploadCat('stadium')">🏟️ <span data-i18n-upcat="stadium">استاد</span></button>
-        <button type="button" class="up-cat-pill" data-upcat="ui" onclick="setUploadCat('ui')">📺 <span data-i18n-upcat="ui">صور وUI</span></button>
       </div>
 
       <!-- Title -->
@@ -1431,6 +1561,20 @@
       <div class="form-msg" id="upMsg" style="margin-bottom:10px;"></div>
 
       <button class="btn-publish-gold" id="upPublishBtn" onclick="publishWorkshopItem()">نشر في ورشة المبدعين</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADMIN PENDING MODERATION QUEUE ==================== -->
+  <div class="modal-bg" id="pendingModal" onclick="if(event.target===this)closePendingModal()">
+    <div class="ws-modal" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <h2 class="modal-title">🛡️ مراجعة الأعمال المعلّقة والمُبلّغ عنها</h2>
+          <div class="modal-sub">صور الكروت والأطقم من غير الموثّقين تظهر هنا أولاً — لن تظهر أي صورة شخصية للناس أبداً بدون موافقتك!</div>
+        </div>
+        <button class="modal-x" onclick="closePendingModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="pending-list" id="pendingList"></div>
     </div>
   </div>
 
@@ -1502,6 +1646,8 @@
     let wsSearchTimer = null;
     let wsItems = [];
     let wsViewerLikes = new Set();
+    let wsPendingCount = 0;
+    let wsModMode = "strict";
     let activeDetailItem = null;
     let activeDetailComments = [];
     let modelViewerReadyPromise = null;
@@ -1516,7 +1662,8 @@
     let selectedCoverPreviewUrl = "";
 
     // Community Sidebar State
-    let currentTab = "idea";
+    let currentTab = "all";
+    let commSort = "newest";
     let formType = "idea";
     let selectedStars = 5;
     let allPosts = [];
@@ -1669,15 +1816,21 @@
           category: wsCategory,
           sort: wsSort,
           q: wsQuery,
-          limit: "36"
+          limit: "60"
         });
-        const res = await fetch(`${API_BASE}/api/workshop?${qs.toString()}`, {
-          headers: { "X-Client-Id": getClientId() }
-        });
+        const hdrs = { "X-Client-Id": getClientId() };
+        if (studioToken) hdrs["X-Admin-Token"] = studioToken;
+        else if (adminKey) hdrs["X-Admin-Key"] = adminKey;
+        const res = await fetch(`${API_BASE}/api/workshop?${qs.toString()}`, { headers: hdrs });
         const data = await res.json();
         if (!data.ok) throw new Error("Workshop API error");
         wsItems = data.items || [];
         wsViewerLikes = new Set(data.viewer_likes || []);
+        if (typeof data.pending_count === "number") {
+          wsPendingCount = data.pending_count;
+          wsModMode = data.moderation_mode || "strict";
+          syncAdminModUi();
+        }
         updateCategoryCounts(data.counts || {});
         renderTopCreators(data.top_creators || []);
         renderWorkshopGrid();
@@ -1732,8 +1885,20 @@
       document.querySelectorAll("#wsCatPills .cat-pill").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
       fetchWorkshop();
     }
+    function syncWsSortUi() {
+      const sel = document.getElementById("wsSortSel");
+      if (sel) sel.value = wsSort;
+      const btn = document.getElementById("wsNewestBtn");
+      if (btn) btn.classList.toggle("active", wsSort === "newest");
+    }
+    function toggleWsNewest() {
+      wsSort = wsSort === "newest" ? "latest" : "newest";
+      syncWsSortUi();
+      fetchWorkshop();
+    }
     function onWsSortChange() {
       wsSort = document.getElementById("wsSortSel").value;
+      syncWsSortUi();
       fetchWorkshop();
     }
     function onWsSearchInput() {
@@ -1756,6 +1921,7 @@
         return;
       }
 
+      const isAdm = Boolean(adminKey || studioToken);
       grid.innerHTML = wsItems.map(item => {
         const fmt = categoryBadgeInfo(item);
         const liked = wsViewerLikes.has(item.id);
@@ -1763,6 +1929,11 @@
         const coverHtml = item.cover_url
           ? `<img src="${escapeHtml(item.cover_url)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
           : `<div style="width:100%;height:100%;display:grid;place-items:center;color:var(--muted);font-size:32px;">${fmt.isGlb ? "🧊" : "🎨"}</div>`;
+        const admQuick = isAdm ? `
+          <div class="ws-card-adm-quick" onclick="event.stopPropagation()">
+            <button class="ws-card-adm-btn edit" onclick="adminQuickRename(${item.id})" title="تعديل العنوان">✏️</button>
+            <button class="ws-card-adm-btn del" onclick="adminQuickDelete(${item.id})" title="حذف فوري">🗑</button>
+          </div>` : "";
 
         return `
           <article class="ws-card ${item.is_bedo_pick ? "is-pick" : ""}" onclick="openDetailModal(${item.id})">
@@ -1771,12 +1942,14 @@
               ${item.is_bedo_pick ? `<span class="ws-pick-ribbon">★ ${ar ? "اختيار بدر للباتش" : "Bedo Patch Pick"}</span>` : ""}
               <span class="ws-fmt-pill ${fmt.isGlb ? "glb" : ""}">${fmt.isGlb ? CUBE_SVG : ""}<span>${escapeHtml(fmt.label)}</span></span>
               ${item.glb_preview_url ? `<span class="ws-3d-hint">360° ${ar ? "معاينة حية" : "Live 3D"}</span>` : ""}
+              ${admQuick}
             </div>
             <div class="ws-card-body">
               <h3 class="ws-card-title">${escapeHtml(item.title)}</h3>
               <div class="ws-creator-row">
-                <span dir="ltr">${escapeHtml(handleTxt)}</span>
+                <span dir="ltr" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(handleTxt)}</span>
                 ${item.is_verified_creator ? `<span class="verified-gold" title="Verified Creator">${VERIFIED_SVG}</span>` : ""}
+                <span class="ws-time-tag">${timeAgo(item.created_at)}</span>
               </div>
               <div class="ws-card-foot">
                 <div class="ws-stats">
@@ -2108,6 +2281,165 @@
         showToast("تم حذف التصميم");
       } catch { showToast("خطأ في الاتصال"); }
     }
+    async function adminQuickDelete(id) {
+      if (!confirm("حذف هذا العمل من الورشة نهائياً؟")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/workshop/${id}`, { method: "DELETE", headers: apiHeaders() });
+        if (!res.ok) { showToast("فشل الحذف"); return; }
+        wsItems = wsItems.filter(x => x.id !== id);
+        renderWorkshopGrid();
+        showToast("تم الحذف بنجاح");
+      } catch { showToast("خطأ في الاتصال"); }
+    }
+    async function adminQuickRename(id) {
+      const it = wsItems.find(x => x.id === id);
+      if (!it) return;
+      const newTitle = prompt("تعديل عنوان العمل:", it.title);
+      if (!newTitle || !newTitle.trim() || newTitle.trim() === it.title) return;
+      await adminPatchWorkshop(id, { title: newTitle.trim() }, "تم تحديث العنوان");
+    }
+    async function adminEditWorkshopItem() {
+      if (!activeDetailItem) return;
+      const newTitle = prompt("تعديل العنوان:", activeDetailItem.title);
+      if (newTitle === null) return;
+      const newCat = prompt("القسم (face_3d / card / kit / emblem / stadium / ui):", activeDetailItem.category);
+      const payload = {};
+      if (newTitle.trim()) payload.title = newTitle.trim();
+      if (newCat && newCat.trim()) payload.category = newCat.trim().toLowerCase();
+      if (!Object.keys(payload).length) return;
+      await adminPatchWorkshop(activeDetailItem.id, payload, "تم تحديث بيانات العمل");
+    }
+    async function adminBanWorkshopUploader() {
+      if (!activeDetailItem || !confirm("حذف هذا العمل وحظر جهاز رافعه من النشر نهائياً؟")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/ban-ip`, {
+          method: "POST", headers: apiHeaders(),
+          body: JSON.stringify({ item_id: activeDetailItem.id, reason: "Personal photo / Workshop violation" })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { showToast("تعذر الحظر"); return; }
+        wsItems = wsItems.filter(x => x.id !== activeDetailItem.id);
+        closeDetailModal();
+        renderWorkshopGrid();
+        showToast("تم حذف العمل وحظر الرافع نهائياً");
+      } catch { showToast("خطأ في الاتصال"); }
+    }
+    async function reportCurrentDetail() {
+      if (!activeDetailItem) return;
+      if (!confirm(lang === "ar" ? "هل هذا العمل صورة شخصية أو محتوى مخالف لقوانين الورشة؟ سيتم إرسال بلاغ فوري للإدارة." : "Report this item as off-topic or personal photo?")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/workshop/${activeDetailItem.id}/report`, {
+          method: "POST", headers: apiHeaders(), body: JSON.stringify({ reason: "personal_or_offtopic" })
+        });
+        const data = await res.json();
+        showToast(data.message_ar || "تم استلام بلاغك — شكراً لك!");
+        if (data.auto_hidden) {
+          wsItems = wsItems.filter(x => x.id !== activeDetailItem.id);
+          closeDetailModal();
+          renderWorkshopGrid();
+        }
+      } catch { showToast(lang === "ar" ? "تعذر إرسال البلاغ" : "Report failed"); }
+    }
+
+    /* ==================== ADMIN PENDING MODERATION QUEUE ==================== */
+    function syncAdminModUi() {
+      const cntEl = document.getElementById("admPendingCnt");
+      const pendBtn = document.getElementById("admPendingBtn");
+      const modeBtn = document.getElementById("admModModeBtn");
+      if (cntEl) cntEl.textContent = String(wsPendingCount);
+      if (pendBtn) pendBtn.classList.toggle("has-items", wsPendingCount > 0);
+      if (modeBtn) {
+        modeBtn.textContent = wsModMode === "strict"
+          ? "🔒 مراجعة الصور: مفعّلة"
+          : "🔓 النشر المباشر (فلتر EXIF فقط)";
+      }
+    }
+    async function toggleWorkshopModMode() {
+      const next = wsModMode === "strict" ? "open" : "strict";
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/workshop/settings`, {
+          method: "POST", headers: apiHeaders(), body: JSON.stringify({ image_review: next })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { showToast("فشل تغيير الإعداد"); return; }
+        wsModMode = data.moderation_mode;
+        syncAdminModUi();
+        showToast(wsModMode === "strict"
+          ? "تم تفعيل مراجعة صور غير الموثّقين قبل النشر 🔒"
+          : "تم تفعيل النشر المباشر مع فلتر EXIF 🔓");
+      } catch { showToast("خطأ في الاتصال"); }
+    }
+    async function openPendingModal() {
+      document.getElementById("pendingModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      await loadPendingItems();
+    }
+    function closePendingModal() {
+      document.getElementById("pendingModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    async function loadPendingItems() {
+      const list = document.getElementById("pendingList");
+      list.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);">جاري تحميل قائمة المراجعة...</div>`;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/workshop/pending`, { headers: apiHeaders() });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--red);">تأكد من تسجيل الدخول كمدير.</div>`; return; }
+        const items = data.items || [];
+        wsPendingCount = items.length;
+        wsModMode = data.moderation_mode || wsModMode;
+        syncAdminModUi();
+        if (!items.length) {
+          list.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--green);font-weight:700;">✅ لا توجد أي أعمال معلّقة أو مُبلّغ عنها — الورشة نظيفة 100%!</div>`;
+          return;
+        }
+        list.innerHTML = items.map(it => `
+          <div class="pending-card" id="pend-card-${it.id}">
+            <div class="pending-thumb">
+              ${it.cover_url ? `<img src="${escapeHtml(it.cover_url)}" alt="" />` : `<span style="font-size:26px;">🎨</span>`}
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                <b style="font-size:13.5px;color:var(--ink);">${escapeHtml(it.title)}</b>
+                <span class="st-pill ${it.status === 'pending' ? 'st-planned' : 'st-pin'}">${it.status === 'pending' ? 'بانتظار الموافقة' : `مُبلّغ عنه (${it.reports})`}</span>
+                <span class="type-tag">${escapeHtml(it.category)}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);">بواسطة: <b>${escapeHtml(it.creator_name)}</b> (${escapeHtml(it.creator_handle || "")}) • ${timeAgo(it.created_at)} • ${escapeHtml(it.file_name || it.file_mode)}</div>
+              ${it.description ? `<div style="font-size:12px;color:var(--muted-2);margin-top:4px;">${escapeHtml(it.description)}</div>` : ""}
+              <div class="pending-actions">
+                <button class="adm-btn green" onclick="adminApprovePending(${it.id}, false)">✓ اعتماد ونشر</button>
+                <button class="adm-btn gold" onclick="adminApprovePending(${it.id}, true)">⭐ اعتماد + توثيق المبدع</button>
+                <button class="adm-btn red" onclick="adminDeletePending(${it.id})">🗑 حذف</button>
+                <button class="adm-btn red" onclick="adminBanPending(${it.id})">🚫 حذف وحظر الرافع</button>
+              </div>
+            </div>
+          </div>`).join("");
+      } catch {
+        list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--red);">خطأ في الاتصال بالسيرفر.</div>`;
+      }
+    }
+    async function adminApprovePending(id, verifyCreator) {
+      const payload = { status: "approved" };
+      if (verifyCreator) payload.is_verified_creator = true;
+      const res = await fetch(`${API_BASE}/api/admin/workshop/${id}`, { method: "PATCH", headers: apiHeaders(), body: JSON.stringify(payload) });
+      if (!res.ok) { showToast("فشل الاعتماد"); return; }
+      showToast(verifyCreator ? "تم النشر وتوثيق المبدع ⭐" : "تم اعتماد ونشر العمل ✓");
+      await loadPendingItems();
+      fetchWorkshop();
+    }
+    async function adminDeletePending(id) {
+      const res = await fetch(`${API_BASE}/api/admin/workshop/${id}`, { method: "DELETE", headers: apiHeaders() });
+      if (!res.ok) { showToast("فشل الحذف"); return; }
+      showToast("تم حذف العمل المعلّق");
+      await loadPendingItems();
+    }
+    async function adminBanPending(id) {
+      if (!confirm("حذف العمل وحظر رافعه نهائياً؟")) return;
+      const res = await fetch(`${API_BASE}/api/admin/ban-ip`, { method: "POST", headers: apiHeaders(), body: JSON.stringify({ item_id: id, reason: "Rejected personal photo / spam" }) });
+      if (!res.ok) { showToast("فشل الحظر"); return; }
+      showToast("تم الحذف وحظر الرافع نهائياً 🚫");
+      await loadPendingItems();
+    }
 
     /* ==================== UPLOAD STUDIO MODAL (Mockup 2 Right) ==================== */
     function openUploadModal() {
@@ -2132,9 +2464,120 @@
       document.getElementById("externalUrlZone").style.display = m === "external" ? "block" : "none";
     }
 
+    const UP_CAT_META = {
+      face_3d: {
+        accept: ".glb,.gltf,.zip,.rar,.uasset,.bin,.dds",
+        exts: ["glb", "gltf", "zip", "rar", "uasset", "bin", "dds"],
+        fmts: [".GLB", ".ZIP", ".RAR", ".UASSET"],
+        hintAr: "قسم أوجه 3D يقبل ملفات 3D فقط — للصور والكروت اختر «كارت لاعب»",
+        hintEn: "3D Faces accepts 3D/archive files only — use Player Card for images"
+      },
+      stadium: {
+        accept: ".glb,.gltf,.zip,.rar,.uasset,.bin,.dds,.pak,.cpk",
+        exts: ["glb", "gltf", "zip", "rar", "uasset", "bin", "dds", "pak", "cpk"],
+        fmts: [".GLB", ".ZIP", ".PAK", "رابط خارجي"],
+        hintAr: "قسم الاستادات يقبل ملفات 3D/أرشيف أو رابط خارجي (MediaFire / Drive)",
+        hintEn: "Stadiums require 3D/archive files or an External Link"
+      },
+      card: {
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds"],
+        fmts: [".PNG", ".JPG", ".PSD", ".ZIP"],
+        hintAr: "ارفع كارت لاعب أو باكدج تصميم فقط (ممنوع الصور الشخصية)",
+        hintEn: "Upload football player cards or packs only (no personal photos)"
+      },
+      kit: {
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds"],
+        fmts: [".PNG", ".JPG", ".PSD", ".ZIP"],
+        hintAr: "ارفع أطقم 2K أو ملفات تيكستشر أطقم فقط",
+        hintEn: "Upload 2K football kits or textures only"
+      },
+      emblem: {
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds"],
+        fmts: [".PNG", ".WEBP", ".ZIP"],
+        hintAr: "ارفع شعارات أندية أو بطولات بجودة عالية PNG",
+        hintEn: "Upload HD club or competition crests"
+      },
+      ui: {
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.uasset",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds", "uasset", "bin"],
+        fmts: [".PNG", ".JPG", ".PSD", ".ZIP"],
+        hintAr: "ارفع تصاميم سكوربورد، قوائم، أو كؤوس اللعبة فقط",
+        hintEn: "Upload scoreboard, menu UI, or football graphics only"
+      }
+    };
+
     function setUploadCat(cat) {
       uploadCategory = cat;
       document.querySelectorAll("#upCatGrid .up-cat-pill").forEach(b => b.classList.toggle("active", b.dataset.upcat === cat));
+      const m = UP_CAT_META[cat] || UP_CAT_META.card;
+      const inp = document.getElementById("wsFileInput");
+      if (inp) inp.setAttribute("accept", m.accept);
+      const fmtsRow = document.getElementById("dzFmtsRow");
+      if (fmtsRow) fmtsRow.innerHTML = m.fmts.map(f => `<span class="dz-fmt">${f}</span>`).join("");
+      const hintEl = document.getElementById("dzHintCat");
+      if (hintEl) hintEl.textContent = lang === "ar" ? m.hintAr : m.hintEn;
+      // Clear incompatible selected file if user switched to face_3d or stadium with an image
+      if (selectedUploadFile && !(adminKey || studioToken)) {
+        const ext = (selectedUploadFile.name.split(".").pop() || "").toLowerCase();
+        if (!m.exts.includes(ext)) {
+          selectedUploadFile = null;
+          document.getElementById("dzSelectedLbl").classList.remove("show");
+        }
+      }
+    }
+
+    function isClientGarbageTitle(t) {
+      const s = String(t || "").trim();
+      if (/^\d{4,}$/.test(s)) return true;
+      if (/^snapchat[\s_-]*\d*/i.test(s)) return true;
+      if (/^(img|fb[\s_-]?img|picsart|screenshot|dcim|pxl|vid|wa\d+)[\s_-]/i.test(s)) return true;
+      if (/^file[\s_-]*0{4,}/i.test(s)) return true;
+      if (/^e[\s_-]?art[\s_-]*\d+/i.test(s)) return true;
+      if (/^[0-9a-f]{16,}$/i.test(s.replace(/[\s_-]/g, ""))) return true;
+      if (/^images?\s*\(\d+\)$/i.test(s)) return true;
+      return false;
+    }
+
+    async function detectClientCameraSelfie(file) {
+      const name = String(file.name || "").trim();
+      const badNames = [
+        /^snapchat[-_\s]/i,
+        /^img[-_]\d{8}[-_]wa\d+/i,
+        /^(pxl|mvimg|dcim|cam|camera|vid|retouch|beautyplus|b612|snow|faceapp|selfie)[-_]/i,
+        /^screenshot[-_\s]/i
+      ];
+      for (const re of badNames) {
+        if (re.test(name)) {
+          return lang === "ar"
+            ? "ممنوع رفع الصور الشخصية أو صور سناب شات / واتساب / لقطات الشاشة العشوائية! الورشة لتصاميم وملفات اللعبة فقط."
+            : "Personal camera, Snapchat, WhatsApp, and phone screenshots are blocked.";
+        }
+      }
+      const ext = (name.split(".").pop() || "").toLowerCase();
+      if (ext === "jpg" || ext === "jpeg") {
+        try {
+          const slice = await file.slice(0, 65536).arrayBuffer();
+          const u8 = new Uint8Array(slice);
+          let ascii = "";
+          for (let i = 0; i < u8.length; i++) {
+            const b = u8[i];
+            ascii += (b >= 32 && b <= 126) ? String.fromCharCode(b) : " ";
+          }
+          const lower = ascii.toLowerCase();
+          const hasExif = lower.includes("exif");
+          const isEditor = lower.includes("photoshop") || lower.includes("picsart") || lower.includes("gimp") || lower.includes("canva") || lower.includes("blender");
+          const vendors = ["samsung", "sm-a", "sm-s", "sm-g", "sm-m", "xiaomi", "redmi", "poco", "oppo", "realme", "vivo", "huawei", "honor", "infinix", "tecno", "iphone", "oneplus", "motorola", "pixel", "snapchat", "canon", "nikon"];
+          if (hasExif && !isEditor && vendors.some(v => lower.includes(v))) {
+            return lang === "ar"
+              ? "تم رفض الصورة: هذه صورة كاميرا موبايل شخصية (EXIF). الورشة لملفات وتصاميم كرة القدم فقط!"
+              : "Rejected: smartphone camera photo EXIF detected. Only football game assets allowed.";
+          }
+        } catch {}
+      }
+      return "";
     }
 
     // Drag & Drop handlers
@@ -2177,6 +2620,35 @@
       if (!file) return;
       const msgEl = document.getElementById("upMsg");
       msgEl.className = "form-msg";
+      const isAdm = Boolean(adminKey || studioToken);
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+
+      if (!isAdm) {
+        const selfieErr = await detectClientCameraSelfie(file);
+        if (selfieErr) {
+          msgEl.textContent = selfieErr;
+          msgEl.className = "form-msg err";
+          return;
+        }
+        const meta = UP_CAT_META[uploadCategory] || UP_CAT_META.card;
+        if (!meta.exts.includes(ext)) {
+          if (uploadCategory === "face_3d" && ["png", "jpg", "jpeg", "webp"].includes(ext)) {
+            msgEl.textContent = lang === "ar"
+              ? "قسم «أوجه 3D» يقبل ملفات 3D فقط (.GLB / .ZIP)! لو ده كارت لاعب أو تصميم، اضغط أولاً على قسم «كارت لاعب» أو «صور وUI»."
+              : "3D Faces only accepts .GLB / .ZIP 3D models. Select Player Card or UI for images.";
+            msgEl.className = "form-msg err";
+            return;
+          }
+          if (uploadCategory === "stadium") {
+            msgEl.textContent = lang === "ar"
+              ? "قسم «استاد» يقبل ملفات استادات (.GLB / .ZIP / .PAK) أو رابط خارجي فقط!"
+              : "Stadiums require 3D/archive files or External Link.";
+            msgEl.className = "form-msg err";
+            return;
+          }
+        }
+      }
+
       if (file.size > 4.2 * 1024 * 1024) {
         msgEl.textContent = lang === "ar"
           ? `حجم الملف (${formatBytes(file.size)}) أكبر من 4.2 MB — تم تحويلك لوضع «رابط خارجي (MediaFire / Drive)» لحفظ ملفاتك الكبيرة!`
@@ -2190,18 +2662,33 @@
       lbl.textContent = `✓ ${file.name} (${formatBytes(file.size)})`;
       lbl.classList.add("show");
 
-      const ext = (file.name.split(".").pop() || "").toLowerCase();
       if (ext === "glb" || ext === "gltf") setUploadCat("face_3d");
       if (["png", "jpg", "jpeg", "webp"].includes(ext) && !selectedCoverBlob) {
         onCoverPicked(file);
       }
-      if (!document.getElementById("upTitle").value.trim()) {
-        document.getElementById("upTitle").value = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 80);
+      // Only auto-fill title if filename is clean & descriptive (NEVER auto-fill Snapchat / IMG_ / Picsart / file_0000 / hashes!)
+      const titleInp = document.getElementById("upTitle");
+      if (!titleInp.value.trim()) {
+        const candidate = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 80);
+        if (candidate.length >= 3 && !isClientGarbageTitle(candidate)) {
+          titleInp.value = candidate;
+        } else {
+          titleInp.focus();
+        }
       }
     }
 
     async function onCoverPicked(file) {
       if (!file) return;
+      if (!(adminKey || studioToken)) {
+        const selfieErr = await detectClientCameraSelfie(file);
+        if (selfieErr) {
+          const msgEl = document.getElementById("upMsg");
+          msgEl.textContent = selfieErr;
+          msgEl.className = "form-msg err";
+          return;
+        }
+      }
       try {
         selectedCoverBlob = await compressImageToWebp(file, 800, 560);
         if (selectedCoverPreviewUrl) URL.revokeObjectURL(selectedCoverPreviewUrl);
@@ -2217,6 +2704,7 @@
         "X-Client-Id": getClientId(),
         "X-Filename": encodeURIComponent(filename),
         "X-Purpose": purpose,
+        "X-Category": uploadCategory,
         "Content-Type": "application/octet-stream"
       };
       if (studioToken) headers["X-Admin-Token"] = studioToken;
@@ -2248,6 +2736,10 @@
       msgEl.className = "form-msg";
       if (title.length < 3) {
         msgEl.textContent = lang === "ar" ? "اكتب عنواناً واضحاً للعمل (3 أحرف على الأقل)." : "Enter a title (min 3 chars).";
+        msgEl.className = "form-msg err"; return;
+      }
+      if (!(adminKey || studioToken) && isClientGarbageTitle(title)) {
+        msgEl.textContent = lang === "ar" ? "اكتب اسماً واضحاً ومفهوماً للعمل (مثلاً: كارت أبو تريكة 108 أو وجه 3D زيزو) بدلاً من اسم الملف العشوائي." : "Please type a descriptive title instead of a raw filename.";
         msgEl.className = "form-msg err"; return;
       }
       if (creatorName.length < 2) {
@@ -2328,7 +2820,9 @@
         document.getElementById("coverPickBox").innerHTML = `<span>${lang === "ar" ? "صورة<br />الغلاف" : "Cover<br />Image"}</span>`;
 
         closeUploadModal();
-        showToast(lang === "ar" ? "تم نشر عملك في ورشة المبدعين فوراً!" : "Published to Creator Workshop!");
+        showToast(lang === "ar"
+          ? (data.message_ar || (data.pending ? "تم استلام تصميمك وسيظهر فور المراجعة السريعة!" : "تم نشر عملك في ورشة المبدعين فوراً!"))
+          : (data.message_en || (data.pending ? "Received! Live after quick review." : "Published to Creator Workshop!")));
         wsCategory = "all";
         wsQuery = "";
         document.getElementById("wsSearchInp").value = "";
@@ -2403,7 +2897,7 @@
       const box = document.getElementById("composerBox");
       box.classList.toggle("open");
       if (box.classList.contains("open")) {
-        setFormType(currentTab);
+        setFormType(currentTab === "all" ? "idea" : currentTab);
         const savedName = localStorage.getItem("bedo_user_name");
         const savedDev = localStorage.getItem("bedo_user_device");
         if (savedName && !document.getElementById("inpName").value) document.getElementById("inpName").value = savedName;
@@ -2426,7 +2920,18 @@
     function switchTab(t) {
       currentTab = t;
       offset = 0;
-      ["idea", "review", "bug"].forEach(k => document.getElementById("tab-" + k).classList.toggle("active", k === t));
+      ["all", "idea", "review", "bug"].forEach(k => {
+        const el = document.getElementById("tab-" + k);
+        if (el) el.classList.toggle("active", k === t);
+      });
+      fetchPosts(false);
+    }
+
+    function setCommSort(s) {
+      commSort = s === "top" ? "top" : "newest";
+      offset = 0;
+      document.getElementById("commSortNewBtn")?.classList.toggle("active", commSort === "newest");
+      document.getElementById("commSortTopBtn")?.classList.toggle("active", commSort === "top");
       fetchPosts(false);
     }
 
@@ -2436,7 +2941,7 @@
         feed.innerHTML = [1, 2, 3].map(() => `<div class="post-card"><div class="skel" style="height:13px;width:45%;border-radius:6px;margin-bottom:8px;"></div><div class="skel" style="height:12px;width:90%;border-radius:6px;"></div></div>`).join("");
       }
       try {
-        const qs = new URLSearchParams({ type: currentTab, sort: "top", limit: String(PAGE_SIZE), offset: String(offset) });
+        const qs = new URLSearchParams({ type: currentTab, sort: commSort, limit: String(PAGE_SIZE), offset: String(offset) });
         const res = await fetch(`${API_BASE}/api/posts?${qs.toString()}`, { headers: { "X-Client-Id": getClientId() } });
         const data = await res.json();
         if (!data.ok) throw new Error("API error");
@@ -2466,6 +2971,14 @@
       feed.innerHTML = allPosts.map(p => {
         const voted = viewerVotes.has(p.id);
         let stHtml = "";
+        if (currentTab === "all") {
+          const tMap = {
+            idea: ar ? "💡 اقتراح" : "💡 Idea",
+            review: ar ? "⭐ تقييم" : "⭐ Review",
+            bug: ar ? "🛠️ مشكلة" : "🛠️ Bug"
+          };
+          stHtml += `<span class="type-tag ${escapeHtml(p.type)}">${tMap[p.type] || p.type}</span>`;
+        }
         if (p.pinned) stHtml += `<span class="st-pill st-pin">${ar ? "مثبّت" : "Pinned"}</span>`;
         if (p.status === "done") stHtml += `<span class="st-pill st-done">${ar ? "تم التنفيذ" : "Done"}</span>`;
         else if (p.status === "planned") stHtml += `<span class="st-pill st-planned">${ar ? "الخميس" : "Thu"}</span>`;
@@ -2485,6 +2998,7 @@
               <button class="adm-btn green" onclick="adminSetStatus(${p.id},'done')">تم</button>
               <button class="adm-btn" onclick="adminTogglePin(${p.id},${p.pinned ? 0 : 1})">${p.pinned ? "إلغاء التثبيت" : "تثبيت"}</button>
               <button class="adm-btn red" onclick="adminDelete(${p.id})">حذف</button>
+              <button class="adm-btn red" onclick="adminBanPostAuthor(${p.id})">🚫 حظر</button>
             </div>
             <div class="adm-reply-box" id="adm-box-${p.id}">
               <input class="inp" id="adm-inp-${p.id}" value="${escapeHtml(p.dev_reply || "")}" placeholder="ردك الرسمي..." />
@@ -2574,16 +3088,26 @@
         if (!res.ok) { showToast("كلمة مرور الإدارة غير صحيحة"); return; }
         adminKey = pass; sessionStorage.setItem("bedo_admin_key", pass);
         document.getElementById("adminPassInp").value = "";
-        closeAdminModal(); syncAdminUi(); renderCommFeed();
+        closeAdminModal(); syncAdminUi(); renderCommFeed(); fetchWorkshop();
         showToast("أهلاً يا بدر — تم تفعيل وضع المطور");
       } catch { showToast("خطأ في الاتصال"); }
     }
     function logoutAdmin() {
       adminKey = ""; studioToken = "";
       sessionStorage.removeItem("bedo_admin_key"); sessionStorage.removeItem("bedo_studio_token");
-      syncAdminUi(); renderCommFeed(); showToast("تم الخروج من وضع المطور");
+      syncAdminUi(); renderCommFeed(); renderWorkshopGrid(); showToast("تم الخروج من وضع المطور");
     }
-    function syncAdminUi() { document.getElementById("adminBar").classList.toggle("show", Boolean(adminKey || studioToken)); }
+    function syncAdminUi() {
+      document.getElementById("adminBar").classList.toggle("show", Boolean(adminKey || studioToken));
+      syncAdminModUi();
+    }
+    async function adminBanPostAuthor(id) {
+      if (!confirm("حذف هذه المشاركة وحظر صاحبها من النشر نهائياً؟")) return;
+      const res = await fetch(`${API_BASE}/api/admin/ban-ip`, { method: "POST", headers: apiHeaders(), body: JSON.stringify({ post_id: id, reason: "Community spam" }) });
+      if (!res.ok) { showToast("فشل الحظر"); return; }
+      allPosts = allPosts.filter(x => x.id !== id);
+      renderCommFeed(); showToast("تم الحذف وحظر المستخدم نهائياً 🚫");
+    }
     function toggleAdminReply(id) { document.getElementById(`adm-box-${id}`)?.classList.toggle("open"); }
     async function adminSaveReply(id) { await adminPatch(id, { dev_reply: document.getElementById(`adm-inp-${id}`)?.value || "" }, "تم حفظ الرد الرسمي"); }
     async function adminSetStatus(id, status) { await adminPatch(id, { status }, "تم تحديث الحالة"); }
@@ -2629,9 +3153,14 @@
       setT("t-poll-opt1", ar ? "أوجه لاعبين 3D جديدة" : "New 3D Player Faces");
       setT("t-poll-opt2", ar ? "أطقم 26/27 وشعارات HD" : "26/27 Kits & HD Crests");
       setT("t-quick-compose", ar ? "اكتب اقتراحك أو مشاركتك" : "Write a suggestion or post");
+      setT("tab-all", ar ? "الكل" : "All");
       setT("tab-idea", ar ? "اقتراحات" : "Ideas");
       setT("tab-review", ar ? "تقييمات" : "Reviews");
       setT("tab-bug", ar ? "مشاكل" : "Bugs");
+      setT("t-comm-newest", ar ? "أحدث المنشورات" : "Latest Posts");
+      setT("t-comm-top", ar ? "الأعلى تصويتاً" : "Top Voted");
+      setT("t-ws-newest", ar ? "أحدث المنشورات" : "Latest");
+      setT("t-dm-report", ar ? "إبلاغ" : "Report");
       setT("t-top-creators", ar ? "أفضل المبدعين" : "Top Creators");
       setT("t-up-title", ar ? "ارفع عملك لورشة المبدعين" : "Upload to Creator Workshop");
       setT("t-up-sub", ar ? "أوجه 3D، كروت، أطقم، شعارات، استادات أو صور" : "3D faces, cards, kits, crests, stadiums or UI");
@@ -2640,6 +3169,7 @@
       setT("t-dz-title", ar ? "اسحب ملفك هنا أو اضغط للاختيار" : "Drop your file here or click to browse");
       setT("upPublishBtn", ar ? "نشر في ورشة المبدعين" : "Publish to Workshop");
       setT("opt-latest", ar ? "اختيار بدر والأحدث" : "Bedo Picks & Latest");
+      setT("opt-newest", ar ? "الأحدث الآن (بدون تثبيت)" : "Newest First (Pure)");
       setT("opt-popular", ar ? "الأكثر تحميلاً" : "Most Downloaded");
       setT("opt-liked", ar ? "الأكثر إعجاباً" : "Most Liked");
       setT("t-foot-dl", ar ? "تحميل Bedo Gaming 2027" : "Download Bedo Gaming 2027");
@@ -2688,7 +3218,7 @@
         });
       }
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { closeDetailModal(); closeUploadModal(); closeAdminModal(); }
+        if (e.key === "Escape") { closeDetailModal(); closeUploadModal(); closePendingModal(); closeAdminModal(); }
         if (e.ctrlKey && e.shiftKey && (e.key === "B" || e.key === "b")) { e.preventDefault(); window.location.href = "./studio.html"; }
       });
     })();
@@ -2697,6 +3227,8 @@
     syncThemeIcon();
     syncAdminUi();
     applyLang();
+    setUploadCat("face_3d");
+    syncWsSortUi();
     renderStarsPicker();
     fetchWorkshop();
     fetchThursdayPoll();
