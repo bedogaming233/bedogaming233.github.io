@@ -1499,7 +1499,7 @@
 
       <!-- Direct vs External Switch -->
       <div class="mode-switch">
-        <button type="button" class="mode-btn active" id="modeDirectBtn" onclick="setUploadMode('direct')">رفع ملف مباشر (حتى 4 MB)</button>
+        <button type="button" class="mode-btn active" id="modeDirectBtn" onclick="setUploadMode('direct')">رفع ملف مباشر (حتى 50 MB)</button>
         <button type="button" class="mode-btn" id="modeExternalBtn" onclick="setUploadMode('external')">أو رابط خارجي (MediaFire / Drive)</button>
       </div>
 
@@ -2242,6 +2242,7 @@
         showToast(lang === "ar" ? "خطأ في الاتصال" : "Network error");
       } finally {
         btn.disabled = false;
+        btn.textContent = lang === "ar" ? "نشر في ورشة المبدعين" : "Publish to Workshop";
       }
     }
 
@@ -2466,46 +2467,46 @@
 
     const UP_CAT_META = {
       face_3d: {
-        accept: ".glb,.gltf,.zip,.rar,.uasset,.bin,.dds",
-        exts: ["glb", "gltf", "zip", "rar", "uasset", "bin", "dds"],
-        fmts: [".GLB", ".ZIP", ".RAR", ".UASSET"],
-        hintAr: "قسم أوجه 3D يقبل ملفات 3D فقط — للصور والكروت اختر «كارت لاعب»",
-        hintEn: "3D Faces accepts 3D/archive files only — use Player Card for images"
+        accept: ".glb,.gltf,.zip,.rar,.7z,.uasset,.bin,.dds,.pak,.cpk",
+        exts: ["glb", "gltf", "zip", "rar", "7z", "uasset", "bin", "dds", "pak", "cpk"],
+        fmts: [".GLB", ".ZIP", ".RAR", ".7Z", ".UASSET"],
+        hintAr: "قسم أوجه 3D يقبل ملفات 3D والأرشيف حتى 50 MB — للصور والكروت اختر «كارت لاعب»",
+        hintEn: "3D Faces accepts 3D/archive files up to 50 MB — use Player Card for images"
       },
       stadium: {
-        accept: ".glb,.gltf,.zip,.rar,.uasset,.bin,.dds,.pak,.cpk",
-        exts: ["glb", "gltf", "zip", "rar", "uasset", "bin", "dds", "pak", "cpk"],
-        fmts: [".GLB", ".ZIP", ".PAK", "رابط خارجي"],
-        hintAr: "قسم الاستادات يقبل ملفات 3D/أرشيف أو رابط خارجي (MediaFire / Drive)",
-        hintEn: "Stadiums require 3D/archive files or an External Link"
+        accept: ".glb,.gltf,.zip,.rar,.7z,.uasset,.bin,.dds,.pak,.cpk,.utoc,.ucas",
+        exts: ["glb", "gltf", "zip", "rar", "7z", "uasset", "bin", "dds", "pak", "cpk", "utoc", "ucas"],
+        fmts: [".GLB", ".ZIP", ".PAK", ".CPK", "رابط خارجي"],
+        hintAr: "قسم الاستادات يقبل ملفات حتى 50 MB مباشر، أو رابط خارجي للملفات الأكبر",
+        hintEn: "Stadiums support up to 50 MB direct upload, or External Link for larger packs"
       },
       card: {
-        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar",
-        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds"],
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.7z",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "7z", "dds"],
         fmts: [".PNG", ".JPG", ".PSD", ".ZIP"],
-        hintAr: "ارفع كارت لاعب أو باكدج تصميم فقط (ممنوع الصور الشخصية)",
-        hintEn: "Upload football player cards or packs only (no personal photos)"
+        hintAr: "ارفع كارت لاعب أو باكدج تصميم حتى 50 MB (ممنوع الصور الشخصية)",
+        hintEn: "Upload football player cards or packs up to 50 MB (no personal photos)"
       },
       kit: {
-        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar",
-        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds"],
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.7z,.pak,.cpk",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "7z", "dds", "pak", "cpk"],
         fmts: [".PNG", ".JPG", ".PSD", ".ZIP"],
-        hintAr: "ارفع أطقم 2K أو ملفات تيكستشر أطقم فقط",
-        hintEn: "Upload 2K football kits or textures only"
+        hintAr: "ارفع أطقم 2K أو حزم أطقم حتى 50 MB مباشر",
+        hintEn: "Upload 2K football kits or kit packs up to 50 MB"
       },
       emblem: {
-        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar",
-        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds"],
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.7z",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "7z", "dds"],
         fmts: [".PNG", ".WEBP", ".ZIP"],
-        hintAr: "ارفع شعارات أندية أو بطولات بجودة عالية PNG",
-        hintEn: "Upload HD club or competition crests"
+        hintAr: "ارفع شعارات أندية أو بطولات بجودة عالية PNG حتى 50 MB",
+        hintEn: "Upload HD club or competition crests up to 50 MB"
       },
       ui: {
-        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.uasset",
-        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "dds", "uasset", "bin"],
-        fmts: [".PNG", ".JPG", ".PSD", ".ZIP"],
-        hintAr: "ارفع تصاميم سكوربورد، قوائم، أو كؤوس اللعبة فقط",
-        hintEn: "Upload scoreboard, menu UI, or football graphics only"
+        accept: ".png,.jpg,.jpeg,.webp,.psd,.zip,.rar,.7z,.uasset,.pak,.cpk,.utoc,.ucas",
+        exts: ["png", "jpg", "jpeg", "webp", "psd", "zip", "rar", "7z", "dds", "uasset", "bin", "pak", "cpk", "utoc", "ucas"],
+        fmts: [".PNG", ".PSD", ".ZIP", ".CPK"],
+        hintAr: "ارفع تصاميم سكوربورد، قوائم، أو كؤوس اللعبة حتى 50 MB مباشر",
+        hintEn: "Upload scoreboard, menu UI, or football graphics up to 50 MB"
       }
     };
 
@@ -2649,10 +2650,12 @@
         }
       }
 
-      if (file.size > 4.2 * 1024 * 1024) {
+      const maxDirectBytes = isAdm ? (250 * 1024 * 1024) : (50 * 1024 * 1024);
+      const maxDirectMb = isAdm ? 250 : 50;
+      if (file.size > maxDirectBytes) {
         msgEl.textContent = lang === "ar"
-          ? `حجم الملف (${formatBytes(file.size)}) أكبر من 4.2 MB — تم تحويلك لوضع «رابط خارجي (MediaFire / Drive)» لحفظ ملفاتك الكبيرة!`
-          : `File (${formatBytes(file.size)}) exceeds 4.2 MB — switched to External Link mode!`;
+          ? `حجم الملف (${formatBytes(file.size)}) أكبر من ${maxDirectMb} MB — تم تحويلك لوضع «رابط خارجي (MediaFire / Drive)» لحفظ ملفاتك الضخمة بدون أي حد!`
+          : `File (${formatBytes(file.size)}) exceeds ${maxDirectMb} MB — switched to External Link mode!`;
         msgEl.className = "form-msg err";
         setUploadMode("external");
         return;
@@ -2699,7 +2702,57 @@
       }
     }
 
-    async function uploadBinaryToR2(blobOrFile, filename, purpose) {
+    function putFileDirectToR2(putUrl, blobOrFile, contentType, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("PUT", putUrl, true);
+        xhr.setRequestHeader("Content-Type", contentType || "application/octet-stream");
+        xhr.upload.onprogress = e => {
+          if (e.lengthComputable && typeof onProgress === "function") {
+            onProgress(e.loaded, e.total);
+          }
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) resolve();
+          else reject(new Error(`Direct R2 upload failed (HTTP ${xhr.status})`));
+        };
+        xhr.onerror = () => reject(new Error(lang === "ar" ? "فشل الاتصال المباشر بسيرفر التخزين — تأكد من الإنترنت وحاول مرة أخرى." : "Direct R2 network error."));
+        xhr.send(blobOrFile);
+      });
+    }
+
+    async function uploadBinaryToR2(blobOrFile, filename, purpose, onProgress) {
+      // Fast Direct-to-R2 Presigned PUT for Workshop files (supports up to 50 MB users / 250 MB admin + live progress!)
+      if (purpose === "file") {
+        const preRes = await fetch(`${API_BASE}/api/workshop/presign-upload`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            filename,
+            file_size: blobOrFile.size,
+            category: uploadCategory,
+            purpose: "file"
+          })
+        });
+        const pre = await preRes.json();
+        if (!preRes.ok || !pre.ok) {
+          throw new Error(lang === "ar" ? (pre.error_ar || "فشل تجهيز الرفع المباشر") : (pre.error_en || "Presign failed"));
+        }
+        try {
+          await putFileDirectToR2(pre.put_url, blobOrFile, pre.content_type, onProgress);
+          return {
+            ok: true,
+            r2_key: pre.r2_key,
+            file_name: pre.file_name,
+            file_ext: pre.file_ext,
+            file_size: blobOrFile.size
+          };
+        } catch (directErr) {
+          // Graceful fallback to Worker proxy ONLY if file fits under 4 MB
+          if (blobOrFile.size > 4.0 * 1024 * 1024) throw directErr;
+        }
+      }
+
       const headers = {
         "X-Client-Id": getClientId(),
         "X-Filename": encodeURIComponent(filename),
@@ -2762,7 +2815,13 @@
       try {
         let r2FileKey = "", fileName = "", fileExt = "", fileSize = 0, metaBadge = "";
         if (uploadMode === "direct") {
-          const upRes = await uploadBinaryToR2(selectedUploadFile, selectedUploadFile.name, "file");
+          const upRes = await uploadBinaryToR2(selectedUploadFile, selectedUploadFile.name, "file", (loaded, total) => {
+            const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+            fill.style.width = `${Math.round(8 + pct * 0.67)}%`;
+            btn.textContent = lang === "ar"
+              ? `جاري الرفع ${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})...`
+              : `Uploading ${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})...`;
+          });
           r2FileKey = upRes.r2_key;
           fileName = upRes.file_name;
           fileExt = upRes.file_ext;
@@ -2773,7 +2832,8 @@
         } else {
           metaBadge = lang === "ar" ? "رابط خارجي مباشر" : "External Link";
         }
-        fill.style.width = "58%";
+        fill.style.width = "78%";
+        btn.textContent = lang === "ar" ? "جاري النشر والتحقق..." : "Verifying & publishing...";
 
         let r2CoverKey = "";
         if (selectedCoverBlob) {
@@ -2833,6 +2893,7 @@
         msgEl.className = "form-msg err";
       } finally {
         btn.disabled = false;
+        btn.textContent = lang === "ar" ? "نشر في ورشة المبدعين" : "Publish to Workshop";
         setTimeout(() => { prog.classList.remove("show"); fill.style.width = "0%"; }, 400);
       }
     }
@@ -3164,7 +3225,7 @@
       setT("t-top-creators", ar ? "أفضل المبدعين" : "Top Creators");
       setT("t-up-title", ar ? "ارفع عملك لورشة المبدعين" : "Upload to Creator Workshop");
       setT("t-up-sub", ar ? "أوجه 3D، كروت، أطقم، شعارات، استادات أو صور" : "3D faces, cards, kits, crests, stadiums or UI");
-      setT("modeDirectBtn", ar ? "رفع ملف مباشر (حتى 4 MB)" : "Direct Upload (up to 4 MB)");
+      setT("modeDirectBtn", ar ? "رفع ملف مباشر (حتى 50 MB)" : "Direct Upload (up to 50 MB)");
       setT("modeExternalBtn", ar ? "أو رابط خارجي (MediaFire / Drive)" : "External Link (MediaFire / Drive)");
       setT("t-dz-title", ar ? "اسحب ملفك هنا أو اضغط للاختيار" : "Drop your file here or click to browse");
       setT("upPublishBtn", ar ? "نشر في ورشة المبدعين" : "Publish to Workshop");
