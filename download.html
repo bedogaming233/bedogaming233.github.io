@@ -585,11 +585,11 @@
           probe("https://www.highperformanceformat.com/59de8e1ee54581358c7e3737b343cf8a/invoke.js")
         ]);
         if (!pGoogle && !pAdsterra) {
-          // Confirm the user actually has internet (zero false positive on offline/flaky 4G!)
-          const apiUp = await fetch(`${API_BASE}/api/health`, { cache: "no-store" }).then(r => r.ok).catch(() => false);
+          // Confirm the user actually has internet (zero false positive on offline/flaky 4G, 0 API quota burn!)
+          const apiUp = await fetch(`./fallback_data/catalog.json?t=${Date.now()}`, { cache: "no-store" }).then(r => r.ok).catch(() => false);
           if (apiUp) lockGuard(isBrave ? "brave" : "dns");
         } else if (isBrave && !pAdsterra) {
-          const apiUp = await fetch(`${API_BASE}/api/health`, { cache: "no-store" }).then(r => r.ok).catch(() => false);
+          const apiUp = await fetch(`./fallback_data/catalog.json?t=${Date.now()}`, { cache: "no-store" }).then(r => r.ok).catch(() => false);
           if (apiUp) lockGuard("brave");
         }
       }
@@ -942,6 +942,10 @@
           };
 
           txt.textContent = lang === "ar" ? "جاري توليد رابط Cloudflare R2 المحمي..." : "Generating protected R2 link...";
+          if (fallbackDownloadUrl) {
+            finishDirectUrl(fallbackDownloadUrl, fallbackMirrorUrl, currentItem.downloads);
+            return;
+          }
           fetch(`${API_BASE}/api/catalog/${currentItem.id}/unlock-download`, {
             method: "POST",
             headers: { "Content-Type": "application/json", "X-Client-Id": getClientId() },
@@ -1068,6 +1072,28 @@
 
     async function loadItem() {
       const id = new URLSearchParams(location.search).get("id") || "1";
+      const safeId = String(id).replace(/[^0-9a-zA-Z_-]/g, "");
+      try {
+        if (!new URLSearchParams(location.search).has("live")) {
+          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=1`, { cache: "no-store" });
+          if (fbRes.ok) {
+            const data = await fbRes.json();
+            if (data && data.ok && data.item) {
+              currentItem = data.item;
+              currentItem._fallback = true;
+              fallbackDownloadUrl = data.item.download_url || "";
+              fallbackMirrorUrl = data.item.mirror_url || "";
+              dlChallenge = data.dl_challenge || "";
+              turnstileRequired = false;
+              itemComments = data.comments || [];
+              viewerReacts = new Set();
+              relatedItems = data.related || [];
+              renderItem();
+              return;
+            }
+          }
+        }
+      } catch {}
       try {
         const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}?protected=1`, { headers: { "X-Client-Id": getClientId() } });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1083,25 +1109,7 @@
         relatedItems = data.related || [];
         renderItem();
       } catch {
-        try {
-          const safeId = String(id).replace(/[^0-9a-zA-Z_-]/g, "");
-          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=1`, { cache: "no-store" });
-          if (!fbRes.ok) throw new Error("FB");
-          const data = await fbRes.json();
-          if (!data.ok || !data.item) throw new Error("FB data");
-          currentItem = data.item;
-          currentItem._fallback = true;
-          fallbackDownloadUrl = data.item.download_url || "";
-          fallbackMirrorUrl = data.item.mirror_url || "";
-          dlChallenge = data.dl_challenge || "";
-          turnstileRequired = false;
-          itemComments = data.comments || [];
-          viewerReacts = new Set();
-          relatedItems = data.related || [];
-          renderItem();
-        } catch {
-          document.getElementById("itemRoot").innerHTML = `<div class="box" style="text-align:center;padding:42px 20px;color:var(--muted);">${lang === "ar" ? "الملف المطلوب غير موجود أو تم حذفه." : "Release not found."} <br><br><a class="btn-g" href="./library.html">${lang === "ar" ? "العودة للمكتبة" : "Back to Library"}</a></div>`;
-        }
+        document.getElementById("itemRoot").innerHTML = `<div class="box" style="text-align:center;padding:42px 20px;color:var(--muted);">${lang === "ar" ? "الملف المطلوب غير موجود أو تم حذفه." : "Release not found."} <br><br><a class="btn-g" href="./library.html">${lang === "ar" ? "العودة للمكتبة" : "Back to Library"}</a></div>`;
       }
     }
 

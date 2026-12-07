@@ -612,6 +612,39 @@
 
     async function fetchCatalog() {
       renderSkeletons();
+      const applyItemsData = (all, countsObj, fallbackFlag) => {
+        isFallbackCatalog = fallbackFlag;
+        const cnt = { all: all.length, games: 0, mods: 0, apps: 0, files: 0 };
+        all.forEach(it => { if (cnt[it.category] !== undefined) cnt[it.category]++; });
+        cachedCounts = countsObj || cnt;
+        const q = (searchQ || "").trim().toLowerCase();
+        let filtered = all.filter(it => {
+          if (currentCat !== "all" && it.category !== currentCat) return false;
+          if (!q) return true;
+          const hay = `${it.title_ar || ""} ${it.title_en || ""} ${it.summary_ar || ""} ${it.summary_en || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (currentSort === "popular") {
+          filtered.sort((a, b) => Number(b.downloads || 0) - Number(a.downloads || 0));
+        } else {
+          filtered.sort((a, b) => (Number(b.featured || 0) - Number(a.featured || 0)) || (Number(b.created_at || 0) - Number(a.created_at || 0)));
+        }
+        cachedItems = filtered;
+        updateCatLabels();
+        renderGrid();
+      };
+      try {
+        if (!new URLSearchParams(location.search).has("live")) {
+          const fbRes = await fetch(`./fallback_data/catalog.json?v=1`, { cache: "no-store" });
+          if (fbRes.ok) {
+            const fb = await fbRes.json();
+            if (fb && fb.ok && Array.isArray(fb.items) && fb.items.length) {
+              applyItemsData(fb.items, fb.counts, true);
+              return;
+            }
+          }
+        }
+      } catch {}
       try {
         const qs = new URLSearchParams({ category: currentCat, sort: currentSort, q: searchQ });
         const res = await fetch(`${API_BASE}/api/catalog?${qs.toString()}`);
@@ -624,33 +657,7 @@
         updateCatLabels();
         renderGrid();
       } catch (e) {
-        try {
-          const fbRes = await fetch(`./fallback_data/catalog.json?v=1`, { cache: "no-store" });
-          if (!fbRes.ok) throw new Error("FB");
-          const fb = await fbRes.json();
-          const all = fb.items || [];
-          isFallbackCatalog = true;
-          const cnt = { all: all.length, games: 0, mods: 0, apps: 0, files: 0 };
-          all.forEach(it => { if (cnt[it.category] !== undefined) cnt[it.category]++; });
-          cachedCounts = fb.counts || cnt;
-          const q = (searchQ || "").trim().toLowerCase();
-          let filtered = all.filter(it => {
-            if (currentCat !== "all" && it.category !== currentCat) return false;
-            if (!q) return true;
-            const hay = `${it.title_ar || ""} ${it.title_en || ""} ${it.summary_ar || ""} ${it.summary_en || ""}`.toLowerCase();
-            return hay.includes(q);
-          });
-          if (currentSort === "popular") {
-            filtered.sort((a, b) => Number(b.downloads || 0) - Number(a.downloads || 0));
-          } else {
-            filtered.sort((a, b) => (Number(b.featured || 0) - Number(a.featured || 0)) || (Number(b.created_at || 0) - Number(a.created_at || 0)));
-          }
-          cachedItems = filtered;
-          updateCatLabels();
-          renderGrid();
-        } catch {
-          document.getElementById("catalogGrid").innerHTML = `<div class="empty">${lang === "ar" ? "تعذر تحميل المكتبة حالياً — جرب تحديث الصفحة." : "Could not load library right now."}</div>`;
-        }
+        document.getElementById("catalogGrid").innerHTML = `<div class="empty">${lang === "ar" ? "تعذر تحميل المكتبة حالياً — جرب تحديث الصفحة." : "Could not load library right now."}</div>`;
       }
     }
 

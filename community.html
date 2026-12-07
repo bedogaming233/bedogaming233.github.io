@@ -1808,9 +1808,51 @@
         </div>`).join("");
     }
 
+    function shouldUseLiveCommunityApi() {
+      try {
+        if (adminKey || studioToken) return true;
+        if (new URLSearchParams(location.search).has("live")) return true;
+        if (Number(sessionStorage.getItem("bedo_comm_live_until") || 0) > Date.now()) return true;
+      } catch {}
+      return false;
+    }
+
     async function fetchWorkshop() {
       const grid = document.getElementById("wsGrid");
       grid.innerHTML = renderWsSkeletons();
+      const applyWsData = (data) => {
+        const q = (wsQuery || "").trim().toLowerCase();
+        let list = (data.items || []).filter(it => {
+          if (wsCategory !== "all" && it.category !== wsCategory) return false;
+          if (!q) return true;
+          const hay = `${it.title || ""} ${it.description || ""} ${it.creator_name || ""} ${it.creator_handle || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (wsSort === "newest" || wsSort === "latest") {
+          list.sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+        } else if (wsSort === "downloads") {
+          list.sort((a, b) => Number(b.downloads || 0) - Number(a.downloads || 0));
+        } else {
+          list.sort((a, b) => (Number(b.is_bedo_pick || 0) - Number(a.is_bedo_pick || 0)) || (Number(b.likes || 0) - Number(a.likes || 0)) || (Number(b.downloads || 0) - Number(a.downloads || 0)));
+        }
+        wsItems = list;
+        wsViewerLikes = new Set();
+        updateCategoryCounts(data.counts || {});
+        renderTopCreators(data.top_creators || []);
+        renderWorkshopGrid();
+      };
+      try {
+        if (!shouldUseLiveCommunityApi()) {
+          const fbRes = await fetch(`./fallback_data/workshop.json?v=2`, { cache: "no-store" });
+          if (fbRes.ok) {
+            const fbData = await fbRes.json();
+            if (fbData && fbData.ok && Array.isArray(fbData.items)) {
+              applyWsData(fbData);
+              return;
+            }
+          }
+        }
+      } catch {}
       try {
         const qs = new URLSearchParams({
           category: wsCategory,
@@ -1837,28 +1879,9 @@
         renderWorkshopGrid();
       } catch (e) {
         try {
-          const fbRes = await fetch(`./fallback_data/workshop.json?v=1`, { cache: "no-store" });
+          const fbRes = await fetch(`./fallback_data/workshop.json?v=2`, { cache: "no-store" });
           if (!fbRes.ok) throw new Error("FB");
-          const data = await fbRes.json();
-          const q = (wsQuery || "").trim().toLowerCase();
-          let list = (data.items || []).filter(it => {
-            if (wsCategory !== "all" && it.category !== wsCategory) return false;
-            if (!q) return true;
-            const hay = `${it.title || ""} ${it.description || ""} ${it.creator_name || ""} ${it.creator_handle || ""}`.toLowerCase();
-            return hay.includes(q);
-          });
-          if (wsSort === "newest" || wsSort === "latest") {
-            list.sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
-          } else if (wsSort === "downloads") {
-            list.sort((a, b) => Number(b.downloads || 0) - Number(a.downloads || 0));
-          } else {
-            list.sort((a, b) => (Number(b.is_bedo_pick || 0) - Number(a.is_bedo_pick || 0)) || (Number(b.likes || 0) - Number(a.likes || 0)) || (Number(b.downloads || 0) - Number(a.downloads || 0)));
-          }
-          wsItems = list;
-          wsViewerLikes = new Set();
-          updateCategoryCounts(data.counts || {});
-          renderTopCreators(data.top_creators || []);
-          renderWorkshopGrid();
+          applyWsData(await fbRes.json());
         } catch {
           grid.innerHTML = `
             <div class="empty-state">
@@ -2910,6 +2933,7 @@
         showToast(lang === "ar"
           ? (data.message_ar || (data.pending ? "تم استلام تصميمك وسيظهر فور المراجعة السريعة!" : "تم نشر عملك في ورشة المبدعين فوراً!"))
           : (data.message_en || (data.pending ? "Received! Live after quick review." : "Published to Creator Workshop!")));
+        try { sessionStorage.setItem("bedo_comm_live_until", String(Date.now() + 600000)); } catch {}
         wsCategory = "all";
         wsQuery = "";
         document.getElementById("wsSearchInp").value = "";
@@ -2927,6 +2951,15 @@
 
     /* ==================== LIVE THURSDAY POLL (Real D1) ==================== */
     async function fetchThursdayPoll() {
+      try {
+        if (!shouldUseLiveCommunityApi()) {
+          const fbRes = await fetch(`./fallback_data/poll.json?v=1`, { cache: "no-store" });
+          if (fbRes.ok) {
+            const fbData = await fbRes.json();
+            if (fbData && fbData.ok) { renderThursdayPoll(fbData); return; }
+          }
+        }
+      } catch {}
       try {
         const res = await fetch(`${API_BASE}/api/poll/${THURSDAY_POLL_SLUG}`, { headers: { "X-Client-Id": getClientId() } });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -3035,6 +3068,30 @@
       if (!append) {
         feed.innerHTML = [1, 2, 3].map(() => `<div class="post-card"><div class="skel" style="height:13px;width:45%;border-radius:6px;margin-bottom:8px;"></div><div class="skel" style="height:12px;width:90%;border-radius:6px;"></div></div>`).join("");
       }
+      const applyPostsFb = (data) => {
+        viewerVotes = new Set();
+        const st = data.stats || {};
+        const avg = Number(st.avg_rating || 5).toFixed(1);
+        document.getElementById("ratingPill").textContent = `${avg} ★`;
+        let rows = (data.posts || []).filter(p => currentTab === "all" || p.type === currentTab);
+        if (commSort === "top") {
+          rows.sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
+        } else {
+          rows.sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+        }
+        allPosts = rows;
+        document.getElementById("loadMoreBtn").classList.remove("show");
+        renderCommFeed();
+      };
+      try {
+        if (!append && !shouldUseLiveCommunityApi()) {
+          const fbRes = await fetch(`./fallback_data/posts.json?v=1`, { cache: "no-store" });
+          if (fbRes.ok) {
+            const fbData = await fbRes.json();
+            if (fbData && fbData.ok && Array.isArray(fbData.posts)) { applyPostsFb(fbData); return; }
+          }
+        }
+      } catch {}
       try {
         const qs = new URLSearchParams({ type: currentTab, sort: commSort, limit: String(PAGE_SIZE), offset: String(offset) });
         const res = await fetch(`${API_BASE}/api/posts?${qs.toString()}`, { headers: { "X-Client-Id": getClientId() } });
@@ -3054,20 +3111,7 @@
         try {
           const fbRes = await fetch(`./fallback_data/posts.json?v=1`, { cache: "no-store" });
           if (!fbRes.ok) throw new Error("FB");
-          const data = await fbRes.json();
-          viewerVotes = new Set();
-          const st = data.stats || {};
-          const avg = Number(st.avg_rating || 5).toFixed(1);
-          document.getElementById("ratingPill").textContent = `${avg} ★`;
-          let rows = (data.posts || []).filter(p => currentTab === "all" || p.type === currentTab);
-          if (commSort === "top") {
-            rows.sort((a, b) => Number(b.votes || 0) - Number(a.votes || 0));
-          } else {
-            rows.sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
-          }
-          allPosts = rows;
-          document.getElementById("loadMoreBtn").classList.remove("show");
-          renderCommFeed();
+          applyPostsFb(await fbRes.json());
         } catch {
           feed.innerHTML = `<div style="text-align:center;padding:18px;font-size:12.5px;color:var(--muted);">${lang === "ar" ? "تعذر تحميل المجتمع حالياً." : "Could not load community."}</div>`;
         }
