@@ -620,8 +620,13 @@
       const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show");
       clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 3000);
     }
+    let fallbackDownloadUrl = "";
+    let fallbackMirrorUrl = "";
     function coverSrc(item) {
-      if (item.has_cover_data) return `${API_BASE}/api/catalog/${item.id}/cover?v=${item.updated_at || 1}`;
+      if (item.has_cover_data) {
+        if (item._fallback) return `./fallback_data/cover_${item.id}.jpg`;
+        return `${API_BASE}/api/catalog/${item.id}/cover?v=${item.updated_at || 1}`;
+      }
       if (item.cover_url) return item.cover_url;
       return "";
     }
@@ -657,7 +662,7 @@
         <section class="dl-hero">
           <div>
             <div class="cover-box">
-              ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" />` : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>`}
+              ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" onerror="if(!this.dataset.fb&&${it.has_cover_data ? 1 : 0}){this.dataset.fb=1;this.src='./fallback_data/cover_${it.id}.jpg';}" />` : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>`}
             </div>
             <div class="spec-grid">
               <div class="spec"><span>${ar ? "حجم الملف" : "File Size"}</span><b class="num">${escapeHtml(it.file_size || "—")}</b></div>
@@ -919,6 +924,23 @@
             return;
           }
 
+          const finishDirectUrl = (dlUrl, mirUrl, dlCount) => {
+            unlockedUrls = { download_url: dlUrl, mirror_url: mirUrl || "" };
+            if (dlCount) currentItem.downloads = dlCount;
+            const cntEl = document.getElementById("dlCountVal");
+            if (cntEl) cntEl.textContent = Number(currentItem.downloads || 0).toLocaleString();
+            txt.textContent = lang === "ar" ? "⚡ جاري بدء التحميل المباشر..." : "⚡ Starting Direct Download...";
+            showToast(lang === "ar" ? "✓ تم فتح الرابط السريع — بدأ التحميل!" : "✓ Verified — Direct download started!");
+            window.location.href = dlUrl;
+            setTimeout(() => {
+              counting = false;
+              btn.disabled = false;
+              btn.classList.remove("is-loading");
+              if (ring) ring.style.strokeDashoffset = "44";
+              renderItem();
+            }, 2600);
+          };
+
           txt.textContent = lang === "ar" ? "جاري توليد رابط Cloudflare R2 المحمي..." : "Generating protected R2 link...";
           fetch(`${API_BASE}/api/catalog/${currentItem.id}/unlock-download`, {
             method: "POST",
@@ -929,23 +951,12 @@
               cf_turnstile_token: turnstileToken || ""
             })
           })
-          .then(r => r.json())
+          .then(r => r.ok ? r.json() : null)
           .then(d => {
             if (d && d.ok && d.download_url) {
-              unlockedUrls = { download_url: d.download_url, mirror_url: d.mirror_url || "" };
-              currentItem.downloads = d.downloads || currentItem.downloads;
-              const cntEl = document.getElementById("dlCountVal");
-              if (cntEl) cntEl.textContent = Number(currentItem.downloads || 0).toLocaleString();
-              txt.textContent = lang === "ar" ? "⚡ جاري بدء التحميل المباشر..." : "⚡ Starting Direct Download...";
-              showToast(lang === "ar" ? "✓ تم فتح الرابط السريع — بدأ التحميل!" : "✓ Verified — Direct download started!");
-              window.location.href = d.download_url;
-              setTimeout(() => {
-                counting = false;
-                btn.disabled = false;
-                btn.classList.remove("is-loading");
-                if (ring) ring.style.strokeDashoffset = "44";
-                renderItem();
-              }, 2600);
+              finishDirectUrl(d.download_url, d.mirror_url || "", d.downloads);
+            } else if (fallbackDownloadUrl) {
+              finishDirectUrl(fallbackDownloadUrl, fallbackMirrorUrl, currentItem.downloads);
             } else {
               counting = false;
               verifyStep = Math.max(0, totalSteps - 1);
@@ -957,6 +968,10 @@
             }
           })
           .catch(() => {
+            if (fallbackDownloadUrl) {
+              finishDirectUrl(fallbackDownloadUrl, fallbackMirrorUrl, currentItem.downloads);
+              return;
+            }
             counting = false;
             verifyStep = Math.max(0, totalSteps - 1);
             btn.disabled = false;
@@ -1055,9 +1070,12 @@
       const id = new URLSearchParams(location.search).get("id") || "1";
       try {
         const res = await fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}?protected=1`, { headers: { "X-Client-Id": getClientId() } });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error("not found");
+        if (!data.ok) throw new Error("not found");
         currentItem = data.item;
+        fallbackDownloadUrl = (data.item && data.item.download_url) || "";
+        fallbackMirrorUrl = (data.item && data.item.mirror_url) || "";
         dlChallenge = data.dl_challenge || "";
         turnstileRequired = Boolean(data.turnstile_required);
         itemComments = data.comments || [];
@@ -1065,7 +1083,25 @@
         relatedItems = data.related || [];
         renderItem();
       } catch {
-        document.getElementById("itemRoot").innerHTML = `<div class="box" style="text-align:center;padding:42px 20px;color:var(--muted);">${lang === "ar" ? "الملف المطلوب غير موجود أو تم حذفه." : "Release not found."} <br><br><a class="btn-g" href="./library.html">${lang === "ar" ? "العودة للمكتبة" : "Back to Library"}</a></div>`;
+        try {
+          const safeId = String(id).replace(/[^0-9a-zA-Z_-]/g, "");
+          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=1`, { cache: "no-store" });
+          if (!fbRes.ok) throw new Error("FB");
+          const data = await fbRes.json();
+          if (!data.ok || !data.item) throw new Error("FB data");
+          currentItem = data.item;
+          currentItem._fallback = true;
+          fallbackDownloadUrl = data.item.download_url || "";
+          fallbackMirrorUrl = data.item.mirror_url || "";
+          dlChallenge = data.dl_challenge || "";
+          turnstileRequired = false;
+          itemComments = data.comments || [];
+          viewerReacts = new Set();
+          relatedItems = data.related || [];
+          renderItem();
+        } catch {
+          document.getElementById("itemRoot").innerHTML = `<div class="box" style="text-align:center;padding:42px 20px;color:var(--muted);">${lang === "ar" ? "الملف المطلوب غير موجود أو تم حذفه." : "Release not found."} <br><br><a class="btn-g" href="./library.html">${lang === "ar" ? "العودة للمكتبة" : "Back to Library"}</a></div>`;
+        }
       }
     }
 

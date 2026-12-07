@@ -544,6 +544,12 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ code })
         });
+        if (res.status === 402 || res.status >= 500) {
+          if (!silentAuto) {
+            showMsg('err', lang === 'ar' ? '⚠️ خادم التحقق في صيانة طارئة حالياً — لمشتركي VIP، تواصل معنا على تليجرام @Bedogaming211 لإرسال رابط التحميل المباشر فوراً!' : '⚠️ Verification server is under brief maintenance — VIP subscribers can DM @Bedogaming211 on Telegram for instant direct link!');
+          }
+          return;
+        }
         const data = await res.json();
         if (data && data.ok && data.vip_active && data.release && data.release.apk_url) {
           try { localStorage.setItem('bedo_vip_portal_code', data.code || code); } catch(e){}
