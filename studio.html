@@ -238,6 +238,7 @@
 
       <div class="st-tabs">
         <button class="st-tab active" id="st-rel" onclick="switchStudioTab('rel')">إدارة الألعاب والملفات</button>
+        <button class="st-tab" id="st-vf" onclick="switchStudioTab('vf')">💳 طلبات فودافون كاش <span id="vfPendBadge"></span></button>
         <button class="st-tab" id="st-com" onclick="switchStudioTab('com')">تعليقات التحميلات</button>
         <button class="st-tab" id="st-hub" onclick="openCommunityAdmin()">إدارة مجتمع اللاعبين ↗</button>
       </div>
@@ -347,7 +348,19 @@
         </div>
       </section>
 
-      <!-- TAB 2: FILE COMMENTS MODERATION -->
+      <!-- TAB 2: VODAFONE CASH VIP ORDERS -->
+      <section class="tab-pane" id="pane-vf">
+        <div class="panel">
+          <div class="p-head">
+            <h2>💳 طلبات اشتراك VIP (فودافون كاش: <span class="num">01036080766</span>)</h2>
+            <button class="abtn" onclick="loadVfOrders()">تحديث ↻</button>
+          </div>
+          <div id="vfStatsLine" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">جاري التحميل...</div>
+          <div id="vfOrdersList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FILE COMMENTS MODERATION -->
       <section class="tab-pane" id="pane-com">
         <div class="panel">
           <div class="p-head">
@@ -424,6 +437,7 @@
       document.getElementById("lockScreen").style.display = "none";
       document.getElementById("studioApp").classList.add("open");
       loadOverview();
+      loadVfOrders();
     }
 
     function lockStudio() {
@@ -435,10 +449,91 @@
     }
 
     function switchStudioTab(tab) {
-      ["rel", "com"].forEach(k => {
+      ["rel", "vf", "com"].forEach(k => {
         document.getElementById("st-" + k).classList.toggle("active", k === tab);
         document.getElementById("pane-" + k).classList.toggle("active", k === tab);
       });
+      if (tab === "vf") loadVfOrders();
+    }
+
+    async function loadVfOrders() {
+      const box = document.getElementById("vfOrdersList");
+      const statsEl = document.getElementById("vfStatsLine");
+      const badge = document.getElementById("vfPendBadge");
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/vip-orders`, { headers: authHeaders() });
+        if (res.status === 401) { lockStudio(); return; }
+        const data = await res.json();
+        if (!data.ok) return;
+        const st = data.stats || {};
+        if (badge) badge.textContent = st.pending > 0 ? `(${st.pending})` : "";
+        if (statsEl) {
+          statsEl.innerHTML = `بانتظار التأكيد: <b style="color:var(--gold)">${st.pending || 0}</b> • مقبول: <b style="color:var(--green)">${st.approved || 0}</b> • إجمالي المبيعات: <b style="color:var(--green)" class="num">${Number(st.total_egp || 0).toLocaleString()}</b> ج.م`;
+        }
+        const orders = data.orders || [];
+        if (!orders.length) {
+          box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:26px 0;">لا توجد طلبات فودافون كاش حتى الآن.</div>`;
+          return;
+        }
+        box.innerHTML = orders.map(o => {
+          const stCls = o.status === "approved" ? "st-live" : (o.status === "rejected" ? "st-warn" : "st-hide");
+          const stTxt = o.status === "approved" ? "✓ مُفعّل" : (o.status === "rejected" ? "✕ مرفوض" : "⏳ قيد المراجعة");
+          return `
+            <div class="item">
+              <div class="item-row">
+                <div class="it-info">
+                  <div class="it-title">${escapeHtml(o.buyer_name)} — <span class="num" style="color:var(--gold)">${o.amount_egp} ج.م</span> (${escapeHtml(o.plan_label_ar)})</div>
+                  <div class="it-sub">
+                    <span class="num">${escapeHtml(o.order_id)}</span>
+                    <span>• رقم المحوّل: <b class="num" style="color:var(--ink)">${escapeHtml(o.sender_phone)}</b></span>
+                    ${o.transfer_ref ? `<span>• مرجع: ${escapeHtml(o.transfer_ref)}</span>` : ""}
+                    ${o.buyer_contact ? `<span>• تواصل: ${escapeHtml(o.buyer_contact)}</span>` : ""}
+                  </div>
+                  ${o.vip_code ? `<div style="margin-top:6px;font-size:12.5px;color:var(--green);">🔑 الكود: <b class="num">${escapeHtml(o.vip_code)}</b></div>` : ""}
+                </div>
+                <span class="st-tag ${stCls}">${stTxt}</span>
+              </div>
+              <div class="it-acts" style="margin-top:8px;">
+                ${o.status === "pending" ? `
+                  <button class="abtn green" onclick="approveVfOrder('${escapeHtml(o.order_id)}')">✅ تأكيد التحويل وتوليد الكود</button>
+                  <button class="abtn red" onclick="rejectVfOrder('${escapeHtml(o.order_id)}')">❌ رفض</button>
+                ` : ""}
+                ${o.vip_code ? `<button class="abtn gold" onclick="navigator.clipboard?.writeText('${escapeHtml(o.vip_code)}');showToast('تم نسخ الكود');">📋 نسخ الكود</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch {
+        if (box) box.innerHTML = `<div style="color:var(--muted);text-align:center;padding:20px;">تعذر تحميل الطلبات.</div>`;
+      }
+    }
+
+    async function approveVfOrder(orderId) {
+      if (!confirm("هل وصل المبلغ فعلاً على فودافون كاش؟ سيتم توليد الكود وإظهاره للعميل فوراً.")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/vip-orders/${encodeURIComponent(orderId)}/approve`, {
+          method: "POST", headers: authHeaders(), body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast(`تم توليد الكود ${data.vip_code} للطلب ${orderId}`);
+          await loadVfOrders();
+        } else {
+          showToast(data.error_ar || "تعذر التأكيد");
+        }
+      } catch { showToast("خطأ في الاتصال"); }
+    }
+
+    async function rejectVfOrder(orderId) {
+      const reason = prompt("سبب الرفض (سيظهر للعميل):", "لم يتم استلام التحويل على فودافون كاش");
+      if (reason === null) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/vip-orders/${encodeURIComponent(orderId)}/reject`, {
+          method: "POST", headers: authHeaders(), body: JSON.stringify({ reason })
+        });
+        const data = await res.json();
+        if (data.ok) { showToast("تم رفض الطلب"); await loadVfOrders(); }
+      } catch { showToast("خطأ في الاتصال"); }
     }
     function openCommunityAdmin() {
       if (studioToken) sessionStorage.setItem("bedo_studio_token", studioToken);
