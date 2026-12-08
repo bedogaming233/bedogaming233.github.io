@@ -4,31 +4,31 @@
     {
       "id": 1,
       "slug": "bedo-football-2027-slim",
-      "title_ar": "Bedo Gaming Football 2027 — النسخة الموحّدة (v11.2.0 Build 29)",
-      "title_en": "Bedo Gaming Football 2027 — Universal Edition (v11.2.0 Build 29)",
+      "title_ar": "Bedo Gaming Football 2027 — النسخة الموحّدة (v11.2.0 Build 30)",
+      "title_en": "Bedo Gaming Football 2027 — Universal Edition (v11.2.0 Build 30)",
       "category": "games",
-      "version": "v11.2.0 (Build 29 Universal)",
+      "version": "v11.2.0 (Build 30 Universal)",
       "file_size": "141.8 MB",
       "host_label": "Cloudflare R2 Direct",
-      "summary_ar": "تحديث Build 29 العاجل (141.8 MB): إصلاح الأوجه الرمادية للزمالك والدوري المصري بالكامل (720/720 خامة وجه وشعر) + إصلاح شاشة اللودنج السوداء في باكدج زيكو وأفشة وترقيته لـ 10 لاعبين في الفتحة الواحدة بالإعلان + إصلاح التحديث الداخلي على 4G/5G + السكوربورد الحقيقي!",
-      "summary_en": "Universal Build 29 Hotfix (141.8 MB): Fixed ALL gray faces on Zamalek, Bank Al Ahly & Egyptian League clubs (720/720 RealFace materials) + Fixed Pack 990205 loading/black screen & upgraded to 10 Players per 1 Ad Spin + Fixed 4G/5G OTA 0% stall + Real EPL/ORA Scoreboards!",
+      "summary_ar": "تحديث Build 30 العاجل (141.8 MB): تشغيل السكوربورد الحقيقي للدوري الإنجليزي 2026 والدوري المصري ORA ON sport رسمياً للجميع في النسخة المجانية + إصلاح الأوجه الرمادية للزمالك والدوري المصري بالكامل (720/720 خامة) + باكدج زيكو وأفشة 10 لاعبين في الفتحة بالإعلان + إصلاح 4G/5G!",
+      "summary_en": "Universal Build 30 Hotfix (141.8 MB): Unlocked Real TV Broadcast Scoreboards (Premier League 2026 & Egyptian ORA ON sport) for ALL Free users + Fixed ALL gray faces on Zamalek & Egyptian League clubs (720/720 RealFace materials) + 10x Players Pack 990205 per Ad Spin + 4G/5G OTA fix!",
       "features_ar": "",
       "features_en": "",
       "install_ar": "",
       "install_en": "",
-      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build29_Universal.apk",
+      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build30_Universal.apk",
       "mirror_url": "",
-      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=29",
+      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=30",
       "has_cover_data": false,
       "featured": 1,
       "published": 1,
-      "downloads": 68349,
-      "works_count": 612,
-      "broken_reports": 488,
-      "comment_count": 207,
+      "downloads": 68350,
+      "works_count": 616,
+      "broken_reports": 493,
+      "comment_count": 212,
       "avg_rating": 4.6,
       "created_at": 1795550000000,
-      "updated_at": 1796757939000
+      "updated_at": 1796767863000
     },
     {
       "id": 2,
@@ -66,6 +66,6 @@
     "mods": 0,
     "apps": 0,
     "files": 0,
-    "total_downloads": 68954
+    "total_downloads": 68955
   }
 }
