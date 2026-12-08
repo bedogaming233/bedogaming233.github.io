@@ -635,7 +635,7 @@
       };
       try {
         if (!new URLSearchParams(location.search).has("live")) {
-          const fbRes = await fetch(`./fallback_data/catalog.json?v=28`, { cache: "no-store" });
+          const fbRes = await fetch(`./fallback_data/catalog.json?v=29`, { cache: "no-store" });
           if (fbRes.ok) {
             const fb = await fbRes.json();
             if (fb && fb.ok && Array.isArray(fb.items) && fb.items.length) {
