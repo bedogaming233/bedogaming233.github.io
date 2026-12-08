@@ -1075,7 +1075,7 @@
       const safeId = String(id).replace(/[^0-9a-zA-Z_-]/g, "");
       try {
         if (!new URLSearchParams(location.search).has("live")) {
-          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=1`, { cache: "no-store" });
+          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=28`, { cache: "no-store" });
           if (fbRes.ok) {
             const data = await fbRes.json();
             if (data && data.ok && data.item) {
