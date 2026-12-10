@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-type="software">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#0a0a0a" />
   <meta name="description" content="صفحة التحميل المباشر الرسمية من Bedo Gaming — روابط سريعة مفحوصة بدون VPN مع تقييمات وتعليقات اللاعبين." />
   <link rel="canonical" href="https://bedogaming.com/download.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -21,9 +21,12 @@
   <meta property="og:url" content="https://bedogaming.com/download.html" />
   <meta property="og:image" content="https://bedogaming.com/update-v1120.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="gaming" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/img/stadium-night.jpg" />
   <!-- ADSTERRA POPUNDER (bedogaming.com Anti-AdBlock, async) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -39,277 +42,12 @@
       } catch(e){}
     })();
   </script>
-  <style>
-    :root, [data-theme="dark"] {
-      --bg: #050507;
-      --bg-grad: radial-gradient(ellipse 75% 45% at 30% -10%, rgba(255,59,71,0.09), transparent 60%), radial-gradient(ellipse 50% 35% at 85% 5%, rgba(212,175,106,0.06), transparent 60%);
-      --nav-bg: rgba(10, 10, 13, 0.76);
-      --surface: #111114; --surface-2: #18181d; --surface-3: #222229;
-      --border: rgba(255, 255, 255, 0.085); --border-strong: rgba(255, 255, 255, 0.16);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --ink: #f5f5f7; --muted: #86868b; --muted-2: #a1a1a6;
-      --blue: #ff3b47; --blue-hover: #ff3b47; --blue-soft: rgba(255,59,71,0.13); --blue-border: rgba(255,59,71,0.34);
-      --gold: #d4af6a; --gold-soft: rgba(212,175,106,0.14); --gold-border: rgba(212,175,106,0.38);
-      --green: #30d158; --green-soft: rgba(48,209,88,0.14);
-      --red: #ff453a; --red-soft: rgba(255,69,58,0.14);
-      --shadow-card: 0 24px 60px rgba(0,0,0,0.52);
-      --dev-bg: linear-gradient(180deg, rgba(18,34,58,0.78), rgba(13,24,42,0.78));
-      --shimmer-1: #16161b; --shimmer-2: #22222a;
-    }
-
-    [data-theme="light"] {
-      --bg: #f5f5f7;
-      --bg-grad: radial-gradient(ellipse 75% 45% at 30% -10%, rgba(255,59,71,0.05), transparent 60%);
-      --nav-bg: rgba(255, 255, 255, 0.8);
-      --surface: #ffffff; --surface-2: #f2f2f7; --surface-3: #e5e5ea;
-      --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.16);
-      --specular: inset 0 1px 0 rgba(255,255,255,0.9);
-      --ink: #1d1d1f; --muted: #6e6e73; --muted-2: #515154;
-      --blue: #ff3b47; --blue-hover: #ff5560; --blue-soft: rgba(255,59,71,0.1); --blue-border: rgba(255,59,71,0.28);
-      --gold: #a57c35; --gold-soft: rgba(165,124,53,0.12); --gold-border: rgba(165,124,53,0.35);
-      --green: #248a3d; --green-soft: rgba(36,138,61,0.12);
-      --red: #d70015; --red-soft: rgba(215,0,21,0.1);
-      --shadow-card: 0 14px 36px rgba(0,0,0,0.07);
-      --dev-bg: linear-gradient(180deg, rgba(255,59,71,0.07), rgba(255,59,71,0.04));
-      --shimmer-1: #ebebf0; --shimmer-2: #f6f6fa;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
-    body {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg); background-image: var(--bg-grad); color: var(--ink);
-      min-height: 100dvh; line-height: 1.5; -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .num { font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
-
-    /* Navbar */
-    .nav { position: sticky; top: 0; z-index: 60; background: var(--nav-bg); backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px); border-bottom: 1px solid var(--border); }
-    .scroll-bar { position: absolute; bottom: 0; inset-inline-start: 0; height: 1.5px; width: 0%; background: linear-gradient(90deg, var(--blue), var(--gold)); }
-    .nav-inner { max-width: 960px; margin: 0 auto; height: 54px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14.5px; user-select: none; }
-    .bg-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: var(--specular); display: grid; place-items: center; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 11px; color: var(--ink); cursor: pointer; }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; padding: 16px 0; position: relative; }
-    .nav-links a.active, .nav-links a:hover { color: var(--ink); }
-    .nav-links a.active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px; background: var(--ink); }
-    @media (max-width: 720px) { .nav-links { display: none; } }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-pill, .lang-pill { height: 30px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 12px; font-weight: 600; }
-    .icon-pill { width: 32px; }
-    .lang-pill { padding: 0 11px; font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif; }
-
-    .wrap { max-width: 960px; margin: 0 auto; padding: 22px 20px 64px; }
-    @media (max-width: 640px) { .wrap { padding: 14px 14px 48px; } }
-
-    .crumb {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted-2);
-      text-decoration: none; font-size: 12.5px; font-weight: 600; margin-bottom: 16px;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    .crumb:hover { border-color: var(--border-strong); color: var(--ink); }
-
-    /* Hero Download Showcase */
-    .dl-hero {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 26px; align-items: start;
-      background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card), var(--specular);
-      border-radius: 26px; padding: 24px; margin-bottom: 18px;
-    }
-    .dl-hero > * { min-width: 0; max-width: 100%; }
-    @media (max-width: 780px) { .dl-hero { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 18px; border-radius: 22px; } }
-
-    .cover-box {
-      aspect-ratio: 16/10; border-radius: 18px; overflow: hidden; position: relative;
-      background: radial-gradient(circle at 75% 20%, rgba(255,59,71,0.3), transparent 55%), linear-gradient(145deg, #161b2a, #0a0c12);
-      border: 1px solid var(--border-strong); margin-bottom: 12px; display: grid; place-items: center;
-    }
-    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .spec { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
-    .spec span { display: block; font-size: 11px; color: var(--muted); }
-    .spec b { font-size: 14px; font-weight: 700; color: var(--ink); }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .tag { padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
-    .tag.ok { background: var(--green-soft); border-color: rgba(48,209,88,0.38); color: var(--green); }
-    .tag.gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
-
-    .dl-title { font-size: clamp(23px, 3.6vw, 34px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 10px; }
-    .dl-sum { font-size: 14px; color: var(--muted); line-height: 1.68; margin-bottom: 18px; }
-
-    /* Dynamic Island Download Button */
-    .btn-island {
-      width: 100%; min-height: 50px; padding: 0 22px; border-radius: 999px;
-      background: var(--blue); color: #ffffff; border: none;
-      font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin-bottom: 10px; box-shadow: 0 10px 28px rgba(255,59,71,0.28);
-      transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
-    }
-    .btn-island:hover { background: var(--blue-hover); }
-    .btn-island:active { transform: scale(0.98); }
-    .btn-island:disabled { opacity: 0.88; cursor: wait; }
-    .ring-wrap { display: none; width: 18px; height: 18px; }
-    .btn-island.is-loading .ring-wrap { display: inline-flex; }
-    .btn-island.is-loading .dl-ico { display: none; }
-    .ring-svg { transform: rotate(-90deg); }
-    .ring-track { fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 2.5; }
-    .ring-fill { fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 44; stroke-dashoffset: 44; transition: stroke-dashoffset 0.9s linear; }
-
-    .action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .btn-g {
-      min-height: 40px; padding: 0 12px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ink);
-      text-decoration: none; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-g:hover { background: var(--surface-3); }
-
-    /* Live Verification & Broken-Link Reactions */
-    .react-row { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .react-btn {
-      flex: 1; min-width: 135px; height: 36px; padding: 0 12px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted-2);
-      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.18s ease;
-    }
-    .react-btn.works.active { background: var(--green-soft); border-color: rgba(48,209,88,0.45); color: var(--green); }
-    .react-btn.broken.active { background: var(--red-soft); border-color: rgba(255,69,58,0.45); color: var(--red); }
-
-    /* Bento Details Row */
-    .lower { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 20px; }
-    @media (max-width: 740px) { .lower { grid-template-columns: minmax(0, 1fr); } }
-    .box { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--specular); border-radius: 22px; padding: 20px; }
-    .box h2 { font-size: 16.5px; font-weight: 700; margin-bottom: 12px; }
-    .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: var(--muted-2); line-height: 1.55; }
-    .checklist li { display: flex; align-items: flex-start; gap: 9px; }
-    .chk { width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 11px; flex-shrink: 0; }
-    .steps { display: flex; flex-direction: column; gap: 9px; }
-    .step { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; font-size: 13px; color: var(--ink); }
-    .snum { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
-
-    /* Per-File Comments Section */
-    .comm-sec { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--specular); border-radius: 24px; padding: 22px; margin-bottom: 20px; }
-    .comm-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .comm-head h2 { font-size: 18px; font-weight: 700; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
-    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
-    .inp, .txt {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      color: var(--ink); font-family: inherit; font-size: 13.5px; padding: 10px 13px; outline: none;
-    }
-    .inp:focus, .txt:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
-    .txt { min-height: 82px; resize: vertical; margin-bottom: 10px; }
-    .rate-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 13px; margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
-    }
-    .stars { display: flex; gap: 4px; font-size: 20px; cursor: pointer; user-select: none; }
-    .star-on { color: var(--gold); }
-    .star-off { color: var(--border-strong); }
-    .send-btn {
-      padding: 10px 22px; border-radius: 999px; border: none; background: var(--blue); color: #fff;
-      font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
-    }
-    .send-btn:disabled { opacity: 0.6; cursor: wait; }
-    .msg-box { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 600; }
-    .msg-box.err { display: block; background: var(--red-soft); color: var(--red); }
-    .msg-box.ok { display: block; background: var(--green-soft); color: var(--green); }
-
-    .c-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-    .c-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
-    .c-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #f5f5f7; flex-shrink: 0; }
-    .c-name { font-size: 13.5px; font-weight: 700; }
-    .c-meta { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .c-body { font-size: 13.5px; line-height: 1.62; color: var(--ink); opacity: 0.92; white-space: pre-wrap; word-break: break-word; }
-    .dev-reply { margin-top: 10px; background: var(--dev-bg); border: 1px solid var(--blue-border); border-radius: 13px; padding: 10px 13px; }
-    .dev-head { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: var(--ink); }
-    .dev-body { font-size: 12.8px; line-height: 1.55; color: var(--ink); opacity: 0.9; }
-
-    /* Related Items */
-    .rel-head { font-size: 17px; font-weight: 700; margin: 24px 0 12px; }
-    .rel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 720px) { .rel-grid { grid-template-columns: minmax(0, 1fr); } }
-    .rel-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
-      text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .rel-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .rel-cov { aspect-ratio: 16/9; background: var(--surface-2); position: relative; overflow: hidden; display: grid; place-items: center; }
-    .rel-cov img { width: 100%; height: 100%; object-fit: cover; }
-    .rel-in { padding: 12px 14px; }
-    .rel-in b { display: block; font-size: 14px; margin-bottom: 4px; }
-    .rel-in span { font-size: 11.5px; color: var(--muted); }
-
-    /* Adsterra Apple Slots */
-    .ad-slot {
-      width: 100%; margin: 18px auto; background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--specular); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 8px 10px; overflow: hidden;
-    }
-    .ad-slot::before { content: attr(data-label); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); opacity: 0.65; margin-bottom: 4px; }
-    .ad-slot iframe { max-width: 100%; border: 0; display: block; border-radius: 8px; }
-    .ad-slot.banner-top { min-height: 76px; }
-    @media (min-width: 760px) { .ad-slot.banner-top { min-height: 118px; } }
-    .ad-slot.banner-300 { min-height: 278px; }
-    .ad-slot.banner-bottom { min-height: 84px; }
-    .ad-slot.native-box { min-height: 78px; padding: 10px; }
-    .ad-slot.ad-pending { min-height: 0 !important; max-height: 0; padding: 0; margin: 0 auto; border-width: 0; opacity: 0; pointer-events: none; }
-    .ad-slot.ad-pending::before { display: none; }
-    .ad-slot.ad-collapsed { display: none !important; }
-    .ad-rail { display: none; position: fixed; top: 82px; width: 174px; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; z-index: 20; align-items: center; justify-content: center; flex-direction: column; overflow: hidden; }
-    .ad-rail.left { left: 12px; }
-    .ad-rail.right { right: 12px; }
-    @media (min-width: 1360px) { .ad-rail.ad-ready { display: flex; } }
-
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 1000; display: none; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
-    .toast.show { display: block; }
-
-    /* Smart 3-Step Verification Progress & VIP Upsell Strip */
-    .verify-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 12px; padding: 9px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; color: var(--muted-2); }
-    .verify-dots { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .v-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); transition: all 0.25s ease; }
-    .v-dot.done { background: var(--green); box-shadow: 0 0 8px rgba(48,209,88,0.5); }
-    .v-dot.now { background: var(--blue); box-shadow: 0 0 8px rgba(255,59,71,0.55); transform: scale(1.15); }
-    .turnstile-wrap { display: none; justify-content: center; margin: 10px 0 12px; min-height: 65px; }
-    .turnstile-wrap.show { display: flex; }
-    .vip-strip {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      margin: 0 0 12px; padding: 10px 13px; border-radius: 14px; text-decoration: none;
-      background: linear-gradient(135deg, rgba(212,175,106,0.14), rgba(255,59,71,0.08));
-      border: 1px solid var(--gold-border); color: var(--ink); font-size: 12.2px; font-weight: 600;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-    .vip-strip:hover { transform: translateY(-1px); border-color: var(--gold); }
-    .vip-strip b { color: var(--gold); font-weight: 700; }
-
-    /* Zero-False-Positive Apple Titanium AdBlock & Private-DNS Guard */
-    .bedo-ad-bait { position: absolute !important; left: -9999px !important; top: -9999px !important; width: 300px !important; height: 250px !important; pointer-events: none !important; opacity: 0.01 !important; }
-    #__bedo_ad_guard {
-      position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center;
-      padding: 20px; background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
-    #__bedo_ad_guard.on { display: flex; }
-    .ab-card {
-      max-width: 470px; width: 100%; background: #111116; border: 1px solid rgba(212,175,106,0.42);
-      border-radius: 24px; padding: 28px 24px; text-align: center; box-shadow: 0 28px 70px rgba(0,0,0,0.68);
-    }
-    .ab-ico { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: rgba(255,69,58,0.14); border: 1px solid rgba(255,69,58,0.35); }
-    .ab-card h2 { font-size: 20px; font-weight: 800; color: #f5f5f7; margin-bottom: 10px; }
-    .ab-card p { font-size: 13.8px; color: #a1a1a6; line-height: 1.65; margin-bottom: 18px; }
-    .ab-steps { text-align: start; background: #18181f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; font-size: 12.6px; color: #d1d1d6; line-height: 1.7; }
-    .ab-btn { width: 100%; min-height: 46px; border: none; border-radius: 999px; background: #ff3b47; color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
-    .ab-btn:hover { background: #ff3b47; }
-  </style>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/reskin.css" />
+  <link rel="stylesheet" href="./assets/bedo3.css" />
+  <link rel="stylesheet" href="./assets/page-download.css" />
+  <script src="./assets/bedo3.js" defer></script>
+  <script src="./assets/page-extras.js" defer></script>
 </head>
-<body>
+<body class="pg-dl" data-count="#dlCountVal, #worksCnt">
   <!-- Hidden AdBlock CSS Bait Elements -->
   <div class="bedo-ad-bait ad-banner-top" id="__bg_bait_1" aria-hidden="true"></div>
   <div class="bedo-ad-bait google-ad-box" id="__bg_bait_2" aria-hidden="true"></div>
@@ -334,71 +72,138 @@
   <div class="ad-rail left ad-pending" id="ad-rail-left"></div>
   <div class="ad-rail right ad-pending" id="ad-rail-right"></div>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="./index.html"><span class="bg-mark" id="secretLogo">BG</span><span>Bedo Gaming</span></a>
-      <nav class="nav-links">
-        <a href="./index.html">Football 2027</a>
-        <a href="./library.html" class="active" id="n-lib">المكتبة والتحميلات</a>
+  <a class="skip" href="#main" data-ar="تخطّى للمحتوى" data-en="Skip to content">تخطّى للمحتوى</a>
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="b-brand" href="./index.html"><img id="secretLogo" src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="ltr">Bedo Gaming</span></a>
+      <nav class="b-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" dir="ltr">Football 2027</a>
+        <a href="./library.html" id="n-lib">المكتبة والتحميلات</a>
         <a href="./community.html" id="n-comm">الورشة والمجتمع</a>
-        <a href="./support" id="n-sup">❤️ الدعم والروابط</a>
+        <a href="./links.html" data-ar="الروابط" data-en="Links">الروابط</a>
+        <a href="./support.html" data-ar="الدعم" data-en="Support">الدعم</a>
+        <a href="./vip.html">VIP</a>
       </nav>
-      <div class="nav-actions">
-        <button class="icon-pill" onclick="toggleTheme()" aria-label="Toggle theme">
-          <svg id="themeIco" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      <div class="b-tools">
+        <button class="icon-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </button>
-        <button class="lang-pill" id="langBtn" onclick="toggleLang()">EN</button>
+        <button class="icon-btn" id="langBtn" type="button" onclick="toggleLang()">EN</button>
+        <button class="icon-btn b-menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة" data-ar-label="القائمة" data-en-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
       </div>
     </div>
-    <div class="scroll-bar" id="scrollBar"></div>
+    <div class="scroll-bar" aria-hidden="true"></div>
   </header>
 
-  <main class="wrap">
-    <a class="crumb" href="./library.html" id="crumbBack">→ العودة للمكتبة الرسمية</a>
+  <main id="main">
+    <!-- 1. Stage: the file itself (cover, size, download), over the night stadium -->
+    <section class="dl-stage" data-enter>
+      <div class="dl-stage__media" aria-hidden="true">
+        <img src="./assets/img/stadium-night.jpg" alt="" width="2000" height="1333" fetchpriority="high" />
+        <span class="dl-sweep"></span>
+      </div>
+      <div class="wrap dl-stage__body">
+        <a class="crumb enter" href="./library.html" id="crumbBack">→ العودة للمكتبة الرسمية</a>
+        <!-- DYNAMIC ITEM CONTENT -->
+        <div id="itemRoot" class="enter">
+          <div class="box dl-loading" style="text-align:center;padding:48px 20px;color:var(--muted);"><span class="dl-loading__bar" aria-hidden="true"></span>جاري تحميل تفاصيل الملف...</div>
+        </div>
+      </div>
+    </section>
 
     <!-- AD ZONE 1 -->
-    <div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div>
-
-    <!-- DYNAMIC ITEM CONTENT -->
-    <div id="itemRoot">
-      <div class="box" style="text-align:center;padding:48px 20px;color:var(--muted);">جاري تحميل تفاصيل الملف...</div>
-    </div>
-
-    <!-- AD ZONE 2 -->
-    <div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div>
+    <div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div></div>
 
     <!-- PER-FILE COMMENTS & RATINGS -->
     <section class="comm-sec" id="commentsSection" style="display:none;">
-      <div class="comm-head">
-        <h2 id="c-title">اترك تعليقاً وتقييماً لهذا الملف</h2>
-        <span class="tag gold num" id="c-avg">5.0 ★</span>
+      <div class="wrap comm-grid">
+        <div class="comm-form">
+          <div class="comm-head">
+            <h2 id="c-title">اترك تعليقاً وتقييماً لهذا الملف</h2>
+            <span class="tag gold num" id="c-avg">5.0 ★</span>
+          </div>
+          <div class="form-grid">
+            <input class="inp" id="cName" maxlength="40" placeholder="اسمك (مثلاً: محمد علاء)" aria-label="Name" />
+            <input class="inp" id="cDevice" maxlength="50" placeholder="نوع موبايلك (اختياري)" aria-label="Device" />
+          </div>
+          <div class="rate-bar">
+            <span id="c-rate-lbl">تقييمك للملف:</span>
+            <div class="stars" id="cStars"></div>
+          </div>
+          <textarea class="txt" id="cBody" maxlength="600" placeholder="شاركنا تجربتك: هل التحميل سريع؟ هل اشتغل تمام على جهازك؟" aria-label="Comment"></textarea>
+          <button class="send-btn" id="cSendBtn" onclick="submitItemComment()">نشر التعليق</button>
+          <div class="msg-box" id="cMsg"></div>
+        </div>
+        <div class="c-list" id="cList"></div>
       </div>
-      <div class="form-grid">
-        <input class="inp" id="cName" maxlength="40" placeholder="اسمك (مثلاً: محمد علاء)" />
-        <input class="inp" id="cDevice" maxlength="50" placeholder="نوع موبايلك (اختياري)" />
+    </section>
+
+    <!-- AD ZONE 2 -->
+    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
+
+    <!-- Moment: giant type, the stadium passes through the letters -->
+    <section class="sec dl-moment" data-gtype="./assets/img/floodlight-rush.jpg">
+      <div class="wrap">
+        <p class="gtype lat" dir="ltr" aria-hidden="true">Bedo Gaming</p>
+        <div class="gtype-row">
+          <p data-ar="كل ملف بيتجرّب قبل ما يتنشر، ورابطه مباشر من غير VPN." data-en="Every file is tested before release, with a direct link and no VPN.">كل ملف بيتجرّب قبل ما يتنشر، ورابطه مباشر من غير VPN.</p>
+          <a class="link-arrow" href="./library.html" data-ar="شوف باقي المكتبة" data-en="Browse the library">شوف باقي المكتبة</a>
+        </div>
       </div>
-      <div class="rate-bar">
-        <span id="c-rate-lbl">تقييمك للملف:</span>
-        <div class="stars" id="cStars"></div>
-      </div>
-      <textarea class="txt" id="cBody" maxlength="600" placeholder="شاركنا تجربتك: هل التحميل سريع؟ هل اشتغل تمام على جهازك؟"></textarea>
-      <button class="send-btn" id="cSendBtn" onclick="submitItemComment()">نشر التعليق</button>
-      <div class="msg-box" id="cMsg"></div>
-      <div class="c-list" id="cList"></div>
     </section>
 
     <!-- AD ZONE 3: NATIVE -> AUTO-FALLBACK -->
-    <div class="ad-slot native-box ad-pending" id="ad-native" data-label="Sponsored">
-      <script id="nativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
-      <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+    <div class="wrap ad-wrap">
+      <div class="ad-slot native-box ad-pending" id="ad-native" data-label="Sponsored">
+        <script id="nativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
+        <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+      </div>
     </div>
 
     <!-- RELATED RELEASES -->
-    <div id="relatedWrap"></div>
-
-    <!-- AD ZONE 4 -->
-    <div class="ad-slot banner-bottom ad-pending" id="ad-bottom" data-label="Sponsored"></div>
+    <div class="wrap rel-wrap" id="relatedWrap"></div>
   </main>
+
+  <footer class="b-foot">
+    <div class="wrap">
+      <!-- AD ZONE 4 -->
+      <div class="ad-slot banner-bottom ad-pending" id="ad-bottom" data-label="Sponsored"></div>
+      <div class="b-foot__top">
+        <p class="b-foot__word" dir="ltr">Bedo Gaming</p>
+        <p class="muted" data-ar="تحديث جديد كل خميس." data-en="A new update every Thursday.">تحديث جديد كل خميس.</p>
+      </div>
+      <div class="b-foot__cols">
+        <div>
+          <h3 data-ar="الموقع" data-en="Site">الموقع</h3>
+          <ul>
+            <li><a href="./library.html" data-ar="مكتبة الألعاب والملفات" data-en="Games &amp; files library">مكتبة الألعاب والملفات</a></li>
+            <li><a href="./community.html" data-ar="الورشة والمجتمع" data-en="Workshop &amp; Community">الورشة والمجتمع</a></li>
+            <li><a href="./links.html" data-ar="كل الروابط" data-en="All links">كل الروابط</a></li>
+            <li><a href="./support.html" data-ar="الدعم" data-en="Support">الدعم</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-ar="التطبيق" data-en="The app">التطبيق</h3>
+          <ul>
+            <li><a href="./index.html" dir="ltr">Football 2027</a></li>
+            <li><a href="./vip.html" dir="ltr">Bedo VIP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-ar="تابعنا" data-en="Follow">تابعنا</h3>
+          <ul>
+            <li><a href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com/@bedo_gaming233?si=HtS3TzfZPx385JX2" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.tiktok.com/@bedo_gaming233?_r=1&_t=ZS-9BciFvvI15d" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="b-foot__credit" dir="ltr">Photos: stadium-night and floodlight-rush via Unsplash (Unsplash License).</p>
+      <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
+    </div>
+  </footer>
 
   <div class="toast" id="toast"></div>
   <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>

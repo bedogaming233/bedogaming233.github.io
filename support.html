@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-type="software">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="gaming" />
   <meta name="description" content="الصفحة الرسمية للدعم والتبرع وجميع حسابات Bedo Gaming (بدر أحمد) — فودافون كاش، باي بال، باينانس، باي بيت، ويوتيوب وتليجرام وتيك توك وفيسبوك." />
   <link rel="canonical" href="https://bedogaming.com/support" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -26,7 +28,8 @@
   <meta name="twitter:image" content="https://bedogaming.com/favicon-512x512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./hero-stage.jpg" />
   <script>
     (function(){
       try {
@@ -40,686 +43,138 @@
       } catch(e){}
     })();
   </script>
-  <style>
-    :root, [data-theme="dark"] {
-      --bg: #050507;
-      --surface: #0f1015;
-      --surface-2: #161820;
-      --surface-3: #1f222d;
-      --border: rgba(255, 255, 255, 0.085);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --gold: #e2b866;
-      --gold-deep: #c49238;
-      --gold-soft: rgba(226, 184, 102, 0.13);
-      --gold-border: rgba(226, 184, 102, 0.34);
-      --ember: #e85d26;
-      --ember-soft: rgba(232, 93, 38, 0.18);
-      --ink: #f5f5f7;
-      --muted: #9898a6;
-      --green: #30d158;
-      --green-soft: rgba(48, 209, 88, 0.14);
-      --nav-bg: rgba(8, 9, 12, 0.78);
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
-      --hero-fade: linear-gradient(180deg, rgba(5,5,7,0.38) 0%, rgba(5,5,7,0.88) 68%, #050507 100%);
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f4f7;
-      --surface: #ffffff;
-      --surface-2: #f1f2f6;
-      --surface-3: #e5e7ee;
-      --border: rgba(15, 16, 21, 0.085);
-      --border-strong: rgba(15, 16, 21, 0.16);
-      --gold: #9a6c1c;
-      --gold-deep: #7f5711;
-      --gold-soft: rgba(154, 108, 28, 0.11);
-      --gold-border: rgba(154, 108, 28, 0.3);
-      --ember: #d44d19;
-      --ember-soft: rgba(212, 77, 25, 0.12);
-      --ink: #14151a;
-      --muted: #626470;
-      --green: #1e8738;
-      --green-soft: rgba(30, 135, 56, 0.12);
-      --nav-bg: rgba(255, 255, 255, 0.84);
-      --shadow: 0 18px 44px rgba(15, 16, 21, 0.08);
-      --hero-fade: linear-gradient(180deg, rgba(244,244,247,0.52) 0%, rgba(244,244,247,0.92) 70%, #f4f4f7 100%);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
-    body {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      min-height: 100dvh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-    }
-
-    /* Ambient Stadium Crown Backdrop */
-    .hero-backdrop {
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 390px;
-      background: url("./hero-stage.jpg") center 28% / cover no-repeat;
-      opacity: 0.42;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-backdrop::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 68% 58% at 50% 18%, var(--ember-soft), transparent 72%),
-        var(--hero-fade);
-    }
-
-    .num {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-    }
-
-    /* Minimal Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 660px;
-      margin: 0 auto;
-      height: 54px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .back-link img {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-border);
-      display: block;
-    }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .pill-btn {
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-    .pill-btn:hover { border-color: var(--gold-border); background: var(--surface-2); }
-    .pill-btn.icon-only { width: 32px; padding: 0; }
-
-    /* Main Column */
-    .page {
-      position: relative;
-      z-index: 1;
-      max-width: 660px;
-      margin: 0 auto;
-      padding: 28px 16px 64px;
-    }
-
-    /* Creator Identity Header (Focal Signature Element) */
-    .creator-head {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .avatar-ring {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 14px;
-      padding: 4px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #f6d58e 0%, #e85d26 52%, #b57b24 100%);
-      box-shadow: 0 14px 40px rgba(232, 93, 38, 0.28), 0 0 0 1px rgba(255,255,255,0.08);
-      position: relative;
-    }
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 24px;
-      display: block;
-      object-fit: cover;
-      background: #080706;
-    }
-    .verified-dot {
-      position: absolute;
-      bottom: -4px;
-      inset-inline-end: -4px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f3ce7a, #c79034);
-      border: 3px solid var(--bg);
-      display: grid;
-      place-items: center;
-      color: #09090b;
-    }
-    .creator-name {
-      font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
-      font-size: clamp(24px, 5vw, 30px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 3px;
-    }
-    .creator-handle {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .creator-bio {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 500px;
-      margin: 0 auto 18px;
-    }
-    .quick-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .q-btn {
-      height: 38px;
-      padding: 0 15px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .q-btn:active { transform: scale(0.98); }
-    .q-btn.primary {
-      background: linear-gradient(135deg, #f5d388, #c89137);
-      color: #0b0b0e;
-    }
-    .q-btn.secondary {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--ink);
-    }
-    .q-btn.secondary:hover { border-color: var(--gold-border); }
-
-    /* Section Headings */
-    .sec {
-      margin-top: 26px;
-    }
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 0 2px;
-    }
-    .sec-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .sec-note {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Donation Surface */
-    .donate-stack {
-      display: grid;
-      gap: 10px;
-    }
-    .pay-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      transition: border-color 0.16s ease;
-    }
-    .pay-card:hover { border-color: var(--border-strong); }
-    .pay-card.featured-eg { border-color: rgba(230, 0, 0, 0.34); }
-    .pay-card.featured-global { border-color: rgba(0, 140, 255, 0.34); }
-
-    .pay-left {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-      flex: 1 1 220px;
-    }
-    .pay-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-weight: 800;
-    }
-    .ico-vf { background: rgba(230, 0, 0, 0.16); color: #ff3b30; border: 1px solid rgba(230, 0, 0, 0.32); }
-    .ico-pp { background: rgba(0, 112, 186, 0.18); color: #38a8ff; border: 1px solid rgba(0, 140, 255, 0.32); }
-    .ico-bn { background: rgba(240, 185, 11, 0.14); color: #f0b90b; border: 1px solid rgba(240, 185, 11, 0.3); }
-    .ico-bb { background: rgba(247, 166, 0, 0.14); color: #ffb52e; border: 1px solid rgba(247, 166, 0, 0.3); }
-
-    .pay-meta { min-width: 0; }
-    .pay-name {
-      font-size: 14.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .region-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .pay-val {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    .pay-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .pay-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-act {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .btn-act:hover { background: var(--surface-3); border-color: var(--gold-border); }
-    .btn-act.copied {
-      background: var(--green-soft);
-      border-color: rgba(48, 209, 88, 0.45);
-      color: var(--green);
-    }
-    .btn-act.paypal-go {
-      background: #0070ba;
-      border-color: #0070ba;
-      color: #ffffff;
-    }
-    .btn-act.paypal-go:hover { background: #0082d6; border-color: #0082d6; }
-
-    /* Two-column Crypto Row */
-    .crypto-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (max-width: 540px) {
-      .crypto-grid { grid-template-columns: 1fr; }
-    }
-    .crypto-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: var(--shadow);
-    }
-    .crypto-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .crypto-uid-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px 8px 12px;
-    }
-    .crypto-uid {
-      font-size: 14.5px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
-    .btn-mini {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .btn-mini:hover { border-color: var(--gold-border); }
-    .btn-mini.copied { background: var(--green-soft); border-color: rgba(48,209,88,0.45); color: var(--green); }
-
-    /* Supporter Appreciation Note */
-    .vip-callout {
-      margin-top: 10px;
-      padding: 13px 15px;
-      border-radius: 15px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      font-size: 13px;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .vip-callout a {
-      color: var(--gold);
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .vip-callout a:hover { text-decoration: underline; }
-
-    /* Social Channels Tactile List */
-    .link-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .soc-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      text-decoration: none;
-      color: var(--ink);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
-    }
-    .soc-row:last-child { border-bottom: none; }
-    .soc-row:hover { background: var(--surface-2); }
-    .soc-left {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-    }
-    .soc-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .s-yt { background: rgba(255, 0, 0, 0.14); color: #ff3b30; }
-    .s-tg { background: rgba(41, 169, 235, 0.15); color: #34b7f1; }
-    .s-tg-upd { background: rgba(226, 184, 102, 0.15); color: var(--gold); }
-    .s-tg-com { background: rgba(48, 209, 88, 0.14); color: var(--green); }
-    .s-tt { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
-    .s-fb { background: rgba(24, 119, 242, 0.16); color: #4c9aff; }
-
-    .soc-title { font-size: 14.5px; font-weight: 700; }
-    .soc-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-    .chev {
-      color: var(--muted);
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-    [dir="rtl"] .chev { transform: scaleX(-1); }
-    .soc-row:hover .chev { color: var(--gold); }
-
-    /* Ecosystem & Business Card */
-    .biz-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-    }
-    .biz-email {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--gold);
-      text-decoration: none;
-    }
-    .biz-email:hover { text-decoration: underline; }
-
-    /* Footer */
-    .foot {
-      margin-top: 30px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .foot a { color: var(--gold); text-decoration: none; font-weight: 700; }
-
-    /* Floating Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(18px);
-      background: #14161d;
-      color: #f5f5f7;
-      border: 1px solid var(--gold-border);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 90;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 560px) {
-      .pay-card, .biz-card {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 14px;
-      }
-      .pay-left { flex: 0 0 auto; width: 100%; }
-      .pay-actions { width: 100%; }
-      .pay-actions .btn-act, .biz-card .btn-act { flex: 1 1 0; width: 100%; }
-      .pay-val { font-size: 14px; }
-    }
-  </style>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/reskin.css" />
+  <link rel="stylesheet" href="./assets/bedo3.css" />
+  <link rel="stylesheet" href="./assets/page-support.css" />
+  <script src="./assets/bedo3.js" defer></script>
+  <script src="./assets/page-motion.js" defer></script>
 </head>
 <body>
-  <div class="hero-backdrop" aria-hidden="true"></div>
+  <!-- Bedo 3 / gaming, support (crimson accent): hero = full-bleed player photo + words box; moment = giant-type-pass (#socials) -->
+  <a class="skip" href="#main" id="skipLink">تخطّى للمحتوى</a>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="back-link" href="./index.html">
-        <img src="./favicon-96x96.png" alt="Bedo Gaming" width="26" height="26" />
-        <span id="t-back">الموقع الرئيسي</span>
-      </a>
-      <div class="top-actions">
-        <button class="pill-btn" type="button" onclick="sharePage()" id="shareBtn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span id="t-share">مشاركة</span>
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="b-brand" href="./index.html"><img src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="ltr">Bedo Gaming</span></a>
+      <nav class="b-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" id="t-back">الموقع الرئيسي</a>
+        <a href="./library.html" id="n-lib">المكتبة</a>
+        <a href="./community.html" id="n-comm">الورشة والمجتمع</a>
+        <a href="./links.html" id="n-links">الروابط</a>
+        <a href="./support.html" id="n-sup">الدعم</a>
+        <a href="./vip.html" id="n-vip">VIP</a>
+      </nav>
+      <div class="b-tools">
+        <button class="icon-btn" type="button" onclick="sharePage()" id="shareBtn" title="Share">
+          <span class="row" style="gap:6px;flex-wrap:nowrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span id="t-share">مشاركة</span>
+          </span>
         </button>
-        <button class="pill-btn icon-only" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
-          <svg id="themeIco" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
-        <button class="pill-btn" type="button" onclick="toggleLang()" id="langBtn">EN</button>
+        <button class="icon-btn" type="button" onclick="toggleLang()" id="langBtn">EN</button>
+        <button class="icon-btn b-menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة" id="menuBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="page">
-    <!-- CREATOR IDENTITY HERO -->
-    <section class="creator-head">
-      <div class="avatar-ring">
-        <img src="./favicon-192x192.png" alt="Bedo Gaming Official Logo" width="96" height="96" />
-        <span class="verified-dot" title="Verified Official Creator">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </span>
+  <main id="main">
+    <!-- 1. Hero: who runs the channel, and the three ways in -->
+    <section class="b-hero sup-hero" id="top" data-enter>
+      <div class="b-hero__media">
+        <img src="./hero-stage.jpg" alt="لاعب كورة بيجري بالكورة تحت كشافين في ملعب ضلمة" width="1280" height="714" fetchpriority="high" />
       </div>
-      <h1 class="creator-name">Bedo Gaming</h1>
-      <div class="creator-handle" id="t-subname">بدر أحمد • صانع محتوى ومطوّر Bedo Football 2027</div>
-      <p class="creator-bio" id="t-bio">
-        دعمك المباشر بيساعدنا نطوّر تحديثات الخميس والأطقم والوجوه ونحافظ على سيرفرات التحميل السريعة شغالة للجميع بدون توقف.
-      </p>
-      <div class="quick-nav">
-        <a class="q-btn primary" href="#donate" id="t-q-don">❤️ ادعم القناة</a>
-        <a class="q-btn secondary" href="https://vip.bedogaming.com/" target="_blank" rel="noopener" id="t-q-vip">👑 بوابة VIP</a>
-        <a class="q-btn secondary" href="./index.html" id="t-q-game">🎮 تحميل اللعبة</a>
+      <div class="wrap b-hero__body">
+        <div class="b-hero__box">
+          <div class="who enter">
+            <div class="avatar">
+              <img src="./favicon-192x192.png" alt="شعار Bedo Gaming" width="96" height="96" />
+              <span class="verified-dot" title="Verified Official Creator" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <h1 class="lat" dir="ltr">Bedo Gaming</h1>
+          </div>
+          <p class="creator-handle enter" id="t-subname">بدر أحمد • صانع محتوى ومطوّر Bedo Football 2027</p>
+          <p class="lead enter" id="t-bio">دعمك المباشر بيساعدنا نطوّر تحديثات الخميس والأطقم والوجوه ونحافظ على سيرفرات التحميل السريعة شغالة للجميع بدون توقف.</p>
+          <div class="row enter">
+            <a class="btn btn--primary" href="#donate" id="t-q-don">❤️ ادعم القناة</a>
+            <a class="btn btn--ghost" href="https://vip.bedogaming.com/" target="_blank" rel="noopener" id="t-q-vip">👑 بوابة VIP</a>
+            <a class="btn btn--ghost" href="./index.html" id="t-q-game">🎮 تحميل اللعبة</a>
+          </div>
+        </div>
+      </div>
+      <div class="b-hero__facts">
+        <div class="wrap">
+          <ul class="facts">
+            <li><b class="num" dir="ltr"><span data-count>4</span></b><span id="x-fx1">طرق للدعم المباشر</span></li>
+            <li><b class="num" dir="ltr"><span data-count>6</span></b><span id="x-fx2">حسابات رسمية</span></li>
+            <li><b class="num" dir="ltr"><span data-count>3</span></b><span id="x-fx3">قنوات تليجرام</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 1: DIRECT DONATION & SUPPORT -->
-    <section class="sec" id="donate">
-      <div class="sec-head">
-        <h2 class="sec-title" id="t-sec-don">وسائل الدعم والتبرع المباشر</h2>
-        <span class="sec-note" id="t-sec-don-note">نسخ بضغطة واحدة</span>
-      </div>
+    <!-- 2. Direct donation and support -->
+    <section class="sec sec--surface" id="donate">
+      <div class="wrap">
+        <div class="sec-head sec-head--row">
+          <h2 class="h2" id="t-sec-don">وسائل الدعم والتبرع المباشر</h2>
+          <span class="sec-note" id="t-sec-don-note">نسخ بضغطة واحدة</span>
+        </div>
 
-      <div class="donate-stack">
-        <!-- VODAFONE CASH (EGYPT) -->
-        <div class="pay-card featured-eg">
-          <div class="pay-left">
-            <div class="pay-ico ico-vf" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>
-            </div>
-            <div class="pay-meta">
+        <div class="grid-6">
+          <!-- VODAFONE CASH (EGYPT) -->
+          <div class="pay-card pay-card--eg span-3">
+            <div class="pay-top">
+              <div class="pay-ico ico-vf" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>
+              </div>
               <div class="pay-name">
                 <span id="t-vf-title">فودافون كاش</span>
                 <span class="region-tag" id="t-vf-tag">مصر 🇪🇬</span>
               </div>
-              <div class="pay-val num">01036080766</div>
-              <div class="pay-sub" id="t-vf-owner">باسم المحفظة: بدر أحمد</div>
+            </div>
+            <div class="pay-val pay-val--big num" dir="ltr">01036080766</div>
+            <div class="pay-sub" id="t-vf-owner">باسم المحفظة: بدر أحمد</div>
+            <div class="pay-actions">
+              <button class="btn btn--primary btn-act" type="button" onclick="copyText('01036080766', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-lbl" data-ar="نسخ الرقم" data-en="Copy Number">نسخ الرقم</span>
+              </button>
             </div>
           </div>
-          <div class="pay-actions">
-            <button class="btn-act" type="button" onclick="copyText('01036080766', this)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span class="copy-lbl" data-ar="نسخ الرقم" data-en="Copy Number">نسخ الرقم</span>
-            </button>
-          </div>
-        </div>
 
-        <!-- PAYPAL (GLOBAL) -->
-        <div class="pay-card featured-global">
-          <div class="pay-left">
-            <div class="pay-ico ico-pp" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20l2-13h6a4 4 0 0 1 0 8h-4.5"/><path d="M10.5 20l1.5-9h4.5a3.5 3.5 0 0 1 0 7H13"/></svg>
-            </div>
-            <div class="pay-meta">
+          <!-- PAYPAL (GLOBAL) -->
+          <div class="pay-card span-3">
+            <div class="pay-top">
+              <div class="pay-ico ico-pp" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20l2-13h6a4 4 0 0 1 0 8h-4.5"/><path d="M10.5 20l1.5-9h4.5a3.5 3.5 0 0 1 0 7H13"/></svg>
+              </div>
               <div class="pay-name">
                 <span>PayPal</span>
                 <span class="region-tag" id="t-pp-tag">عالمي 🌍</span>
               </div>
-              <div class="pay-val num">paypal.me/badrahmedattia</div>
-              <div class="pay-sub num">bebosanad233@gmail.com</div>
+            </div>
+            <div class="pay-val num" dir="ltr">paypal.me/badrahmedattia</div>
+            <div class="pay-sub num" dir="ltr">bebosanad233@gmail.com</div>
+            <div class="pay-actions">
+              <a class="btn btn--primary btn-act" href="https://paypal.me/badrahmedattia" target="_blank" rel="noopener">
+                <span id="t-pp-btn">تبرع الآن</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <button class="btn btn--ghost btn-act" type="button" onclick="copyText('bebosanad233@gmail.com', this)">
+                <span class="copy-lbl" data-ar="نسخ الإيميل" data-en="Copy Email">نسخ الإيميل</span>
+              </button>
             </div>
           </div>
-          <div class="pay-actions">
-            <a class="btn-act paypal-go" href="https://paypal.me/badrahmedattia" target="_blank" rel="noopener">
-              <span id="t-pp-btn">تبرع الآن</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-            <button class="btn-act" type="button" onclick="copyText('bebosanad233@gmail.com', this)">
-              <span class="copy-lbl" data-ar="نسخ الإيميل" data-en="Copy Email">نسخ الإيميل</span>
-            </button>
-          </div>
-        </div>
 
-        <!-- CRYPTO: BINANCE & BYBIT -->
-        <div class="crypto-grid">
-          <div class="crypto-card">
-            <div class="crypto-top">
+          <!-- CRYPTO: BINANCE -->
+          <div class="pay-card span-3">
+            <div class="pay-top">
               <div class="pay-ico ico-bn" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.2 3.2-1.9 1.9L12 5.8 10.7 7.1 8.8 5.2 12 2zm0 20l-3.2-3.2 1.9-1.9 1.3 1.3 1.3-1.3 1.9 1.9L12 22zM2 12l3.2-3.2 1.9 1.9L5.8 12l1.3 1.3-1.9 1.9L2 12zm20 0l-3.2 3.2-1.9-1.9 1.3-1.3-1.3-1.3 1.9-1.9L22 12zm-10-3.2L15.2 12 12 15.2 8.8 12 12 8.8z"/></svg>
               </div>
@@ -729,15 +184,16 @@
               </div>
             </div>
             <div class="crypto-uid-row">
-              <span class="crypto-uid num">581371125</span>
-              <button class="btn-mini" type="button" onclick="copyText('581371125', this)">
+              <span class="crypto-uid num" dir="ltr">581371125</span>
+              <button class="btn btn--ghost btn-mini" type="button" onclick="copyText('581371125', this)">
                 <span class="copy-lbl" data-ar="نسخ UID" data-en="Copy UID">نسخ UID</span>
               </button>
             </div>
           </div>
 
-          <div class="crypto-card">
-            <div class="crypto-top">
+          <!-- CRYPTO: BYBIT -->
+          <div class="pay-card span-3">
+            <div class="pay-top">
               <div class="pay-ico ico-bb" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h6a3 3 0 0 1 0 6H6z"/><path d="M6 11h7a3.5 3.5 0 0 1 0 7H6z"/><line x1="18" y1="6" x2="18" y2="18"/></svg>
               </div>
@@ -747,137 +203,165 @@
               </div>
             </div>
             <div class="crypto-uid-row">
-              <span class="crypto-uid num">601330105</span>
-              <button class="btn-mini" type="button" onclick="copyText('601330105', this)">
+              <span class="crypto-uid num" dir="ltr">601330105</span>
+              <button class="btn btn--ghost btn-mini" type="button" onclick="copyText('601330105', this)">
                 <span class="copy-lbl" data-ar="نسخ UID" data-en="Copy UID">نسخ UID</span>
               </button>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="vip-callout">
-        <span id="t-vip-note">👑 <b>تنويه:</b> كود الـ VIP <b>اشتراك مدفوع بفلوس (وليس مجانياً!)</b> — فودافون كاش / إنستا باي / USDT / PayPal. للجدّيين في الشراء فقط:</span>
-        <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener"><span id="t-vip-dm">💳 شراء كود VIP مدفوع</span> <span class="num">@Bedogaming211</span></a>
-      </div>
-    </section>
-
-    <!-- SECTION 2: ALL OFFICIAL SOCIAL CHANNELS -->
-    <section class="sec" id="socials">
-      <div class="sec-head">
-        <h2 class="sec-title" id="t-sec-soc">القنوات والحسابات الرسمية</h2>
-        <span class="sec-note" id="t-sec-soc-note">6 منصات موثّقة</span>
-      </div>
-
-      <div class="link-list">
-        <!-- YouTube -->
-        <a class="soc-row" href="https://youtube.com/@bedo_gaming233?si=wL6Xl-yr5SOfnTpz" target="_blank" rel="noopener">
-          <div class="soc-left">
-            <div class="soc-ico s-yt" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            </div>
-            <div>
-              <div class="soc-title" id="t-yt-t">يوتيوب — قناة Bedo Gaming الرسمية</div>
-              <div class="soc-sub num">@bedo_gaming233</div>
-            </div>
-          </div>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <!-- Telegram Main -->
-        <a class="soc-row" href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener">
-          <div class="soc-left">
-            <div class="soc-ico s-tg" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.2L2.4 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.6-7.3c.5-.3 1-.2.6.2L10 15.3l-.4 5.2c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.5-16.4c.4-1.5-.6-2.2-2.3-1.9z"/></svg>
-            </div>
-            <div>
-              <div class="soc-title" id="t-tg1-t">تليجرام — القناة الأساسية</div>
-              <div class="soc-sub num">@Bedo_Gaming223</div>
-            </div>
-          </div>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <!-- Telegram Updates -->
-        <a class="soc-row" href="https://t.me/bedogaming133" target="_blank" rel="noopener">
-          <div class="soc-left">
-            <div class="soc-ico s-tg-upd" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-            <div>
-              <div class="soc-title" id="t-tg2-t">تليجرام — قناة التحديثات والملفات (Updates)</div>
-              <div class="soc-sub num">@bedogaming133</div>
-            </div>
-          </div>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <!-- Telegram Community -->
-        <a class="soc-row" href="https://t.me/Bedo_Gaming233" target="_blank" rel="noopener">
-          <div class="soc-left">
-            <div class="soc-ico s-tg-com" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div>
-              <div class="soc-title" id="t-tg3-t">تليجرام — مجتمع اللاعبين (Community)</div>
-              <div class="soc-sub num">@Bedo_Gaming233</div>
-            </div>
-          </div>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <!-- TikTok -->
-        <a class="soc-row" href="https://www.tiktok.com/@bedo_gaming233?_r=1&_t=ZS-9Br5ngslsRt" target="_blank" rel="noopener">
-          <div class="soc-left">
-            <div class="soc-ico s-tt" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.7h-3.4v13.2a2.9 2.9 0 1 1-2-2.7V9a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></svg>
-            </div>
-            <div>
-              <div class="soc-title" id="t-tt-t">تيك توك — لقطات واستعراض التحديثات</div>
-              <div class="soc-sub num">@bedo_gaming233</div>
-            </div>
-          </div>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-
-        <!-- Facebook -->
-        <a class="soc-row" href="https://www.facebook.com/share/1GuZgJpyX2/" target="_blank" rel="noopener">
-          <div class="soc-left">
-            <div class="soc-ico s-fb" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-            </div>
-            <div>
-              <div class="soc-title" id="t-fb-t">فيسبوك — الصفحة الرسمية</div>
-              <div class="soc-sub" id="t-fb-s">Bedo Gaming Official Page</div>
-            </div>
-          </div>
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- SECTION 3: BUSINESS & SPONSORS -->
-    <section class="sec" id="business">
-      <div class="sec-head">
-        <h2 class="sec-title" id="t-sec-biz">التعاون الإعلاني والرعاية</h2>
-        <span class="sec-note" id="t-sec-biz-note">Business & Sponsors</span>
-      </div>
-      <div class="biz-card">
-        <div>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:2px;" id="t-biz-lbl">لشركات الإعلانات والرعاية والتواصل الرسمي:</div>
-          <a class="biz-email num" href="mailto:business@bedogaming.com">business@bedogaming.com</a>
+        <div class="vip-callout">
+          <span id="t-vip-note">👑 <b>تنويه:</b> كود الـ VIP <b>اشتراك مدفوع بفلوس (وليس مجانياً!)</b> — فودافون كاش / إنستا باي / USDT / PayPal. للجدّيين في الشراء فقط:</span>
+          <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener"><span id="t-vip-dm">💳 شراء كود VIP مدفوع</span> <span class="num" dir="ltr">@Bedogaming211</span></a>
         </div>
-        <button class="btn-act" type="button" onclick="copyText('business@bedogaming.com', this)">
-          <span class="copy-lbl" data-ar="نسخ الإيميل" data-en="Copy Email">نسخ الإيميل</span>
-        </button>
       </div>
     </section>
 
-    <footer class="foot">
-      <span id="t-foot">Bedo Gaming Official •</span>
-      <a href="./index.html">bedogaming.com</a>
-    </footer>
+    <!-- 3. Moment + all official channels -->
+    <section class="sec" id="socials" data-gtype="./assets/img/stadium-night.jpg">
+      <div class="wrap">
+        <h2 class="gtype" id="x-big">تابعنا.</h2>
+        <div class="gtype-row">
+          <p><span id="t-sec-soc">القنوات والحسابات الرسمية</span> · <span class="muted" id="t-sec-soc-note">6 منصات موثّقة</span></p>
+        </div>
+
+        <div class="link-list">
+          <a class="soc-row" href="https://youtube.com/@bedo_gaming233?si=wL6Xl-yr5SOfnTpz" target="_blank" rel="noopener">
+            <div class="soc-left">
+              <div class="soc-ico s-yt" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              </div>
+              <div>
+                <div class="soc-title" id="t-yt-t">يوتيوب — قناة Bedo Gaming الرسمية</div>
+                <div class="soc-sub num" dir="ltr">@bedo_gaming233</div>
+              </div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+
+          <a class="soc-row" href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener">
+            <div class="soc-left">
+              <div class="soc-ico s-tg" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.2L2.4 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.6-7.3c.5-.3 1-.2.6.2L10 15.3l-.4 5.2c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.5-16.4c.4-1.5-.6-2.2-2.3-1.9z"/></svg>
+              </div>
+              <div>
+                <div class="soc-title" id="t-tg1-t">تليجرام — القناة الأساسية</div>
+                <div class="soc-sub num" dir="ltr">@Bedo_Gaming223</div>
+              </div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+
+          <a class="soc-row" href="https://t.me/bedogaming133" target="_blank" rel="noopener">
+            <div class="soc-left">
+              <div class="soc-ico s-tg-upd" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.2L2.4 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.6-7.3c.5-.3 1-.2.6.2L10 15.3l-.4 5.2c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.5-16.4c.4-1.5-.6-2.2-2.3-1.9z"/></svg>
+              </div>
+              <div>
+                <div class="soc-title" id="t-tg2-t">تليجرام — قناة التحديثات والملفات (Updates)</div>
+                <div class="soc-sub num" dir="ltr">@bedogaming133</div>
+              </div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+
+          <a class="soc-row" href="https://t.me/Bedo_Gaming233" target="_blank" rel="noopener">
+            <div class="soc-left">
+              <div class="soc-ico s-tg-com" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.2L2.4 10.7c-1.3.5-1.3 1.3-.2 1.6l5 1.6 11.6-7.3c.5-.3 1-.2.6.2L10 15.3l-.4 5.2c.6 0 .8-.3 1.1-.6l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.5-16.4c.4-1.5-.6-2.2-2.3-1.9z"/></svg>
+              </div>
+              <div>
+                <div class="soc-title" id="t-tg3-t">تليجرام — مجتمع اللاعبين (Community)</div>
+                <div class="soc-sub num" dir="ltr">@Bedo_Gaming233</div>
+              </div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+
+          <a class="soc-row" href="https://www.tiktok.com/@bedo_gaming233?_r=1&_t=ZS-9Br5ngslsRt" target="_blank" rel="noopener">
+            <div class="soc-left">
+              <div class="soc-ico s-tt" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.7h-3.4v13.2a2.9 2.9 0 1 1-2-2.7V9a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></svg>
+              </div>
+              <div>
+                <div class="soc-title" id="t-tt-t">تيك توك — لقطات واستعراض التحديثات</div>
+                <div class="soc-sub num" dir="ltr">@bedo_gaming233</div>
+              </div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+
+          <a class="soc-row" href="https://www.facebook.com/share/1GuZgJpyX2/" target="_blank" rel="noopener">
+            <div class="soc-left">
+              <div class="soc-ico s-fb" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+              </div>
+              <div>
+                <div class="soc-title" id="t-fb-t">فيسبوك — الصفحة الرسمية</div>
+                <div class="soc-sub" id="t-fb-s">Bedo Gaming Official Page</div>
+              </div>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Business and sponsors -->
+    <section class="sec sec--tight sec--surface" id="business">
+      <div class="wrap">
+        <div class="sec-head sec-head--row">
+          <h2 class="h2" id="t-sec-biz">التعاون الإعلاني والرعاية</h2>
+          <span class="sec-note" id="t-sec-biz-note">Business & Sponsors</span>
+        </div>
+        <div class="biz-card">
+          <div>
+            <div class="biz-lbl" id="t-biz-lbl">لشركات الإعلانات والرعاية والتواصل الرسمي:</div>
+            <a class="biz-email num" href="mailto:business@bedogaming.com" dir="ltr">business@bedogaming.com</a>
+          </div>
+          <button class="btn btn--ghost btn-act" type="button" onclick="copyText('business@bedogaming.com', this)">
+            <span class="copy-lbl" data-ar="نسخ الإيميل" data-en="Copy Email">نسخ الإيميل</span>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="b-foot">
+    <div class="wrap">
+      <div class="b-foot__top">
+        <p class="b-foot__word" dir="ltr">Bedo Gaming</p>
+        <p class="muted"><span id="t-foot">Bedo Gaming Official •</span> <a href="./index.html" dir="ltr">bedogaming.com</a></p>
+      </div>
+      <div class="b-foot__cols">
+        <div>
+          <h3 id="ft-site">الموقع</h3>
+          <ul>
+            <li><a href="./library.html" id="s-lib">مكتبة الألعاب والملفات</a></li>
+            <li><a href="./community.html" id="s-comm">الورشة والمجتمع</a></li>
+            <li><a href="./links.html" id="s-links">كل الروابط</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="ft-app">التطبيق</h3>
+          <ul>
+            <li><a href="./download.html?id=1" id="s-dl">صفحة التحميل</a></li>
+            <li><a href="./vip.html" dir="ltr">Bedo VIP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="ft-follow">تابعنا</h3>
+          <ul>
+            <li><a href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener" id="s-tg1">Telegram الأساسي</a></li>
+            <li><a href="https://youtube.com/@bedo_gaming233?si=wL6Xl-yr5SOfnTpz" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="b-foot__credit" dir="ltr">Photo: stadium-night via Unsplash (Unsplash License).</p>
+      <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
+    </div>
+  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -961,6 +445,32 @@
       }
     };
 
+    /* v3 page copy (nav, facts, moment, footer) — applied by applyLang() through applyExtra() */
+    const X = {
+      ar: {
+        skipLink: "تخطّى للمحتوى", "n-lib": "المكتبة", "n-comm": "الورشة والمجتمع", "n-links": "الروابط", "n-sup": "الدعم", "n-vip": "VIP",
+        "x-fx1": "طرق للدعم المباشر", "x-fx2": "حسابات رسمية", "x-fx3": "قنوات تليجرام", "x-big": "تابعنا.",
+        "ft-site": "الموقع", "ft-app": "التطبيق", "ft-follow": "تابعنا",
+        "s-lib": "مكتبة الألعاب والملفات", "s-comm": "الورشة والمجتمع", "s-links": "كل الروابط", "s-dl": "صفحة التحميل", "s-tg1": "Telegram الأساسي"
+      },
+      en: {
+        skipLink: "Skip to content", "n-lib": "Library", "n-comm": "Workshop", "n-links": "Links", "n-sup": "Support", "n-vip": "VIP",
+        "x-fx1": "Ways to support directly", "x-fx2": "Official accounts", "x-fx3": "Telegram channels", "x-big": "Follow.",
+        "ft-site": "Site", "ft-app": "The app", "ft-follow": "Follow",
+        "s-lib": "Games & files library", "s-comm": "Workshop & Community", "s-links": "All links", "s-dl": "Download page", "s-tg1": "Main Telegram"
+      }
+    };
+    function applyExtra() {
+      const x = X[lang] || X.ar;
+      for (const [id, v] of Object.entries(x)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      }
+      const mb = document.getElementById("menuBtn");
+      if (mb) mb.setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu");
+      if (window.BedoUI) window.BedoUI.resplit();
+    }
+
     function applyLang() {
       const t = TEXT[lang] || TEXT.ar;
       document.documentElement.lang = lang;
@@ -986,6 +496,7 @@
       document.querySelectorAll(".copy-lbl").forEach((el) => {
         el.textContent = lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
       });
+      applyExtra();
     }
 
     function toggleLang() {
@@ -994,12 +505,22 @@
       applyLang();
     }
 
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      const ico = document.getElementById("themeIco");
+      if (!ico) return;
+      ico.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
     function toggleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("bedo_theme", next); } catch(e){}
+      syncThemeIcon();
     }
+    syncThemeIcon();
 
     let toastTimer = null;
     function showToast(msg) {

@@ -1,245 +1,255 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark" class="vip" data-type="software">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>👑 شراء اشتراك Bedo VIP — فودافون كاش (تفعيل فوري)</title>
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="gaming" />
+  <meta name="description" content="اشترك في Bedo VIP بفودافون كاش واستلم كود التفعيل الشخصي على نفس الصفحة أول ما التحويل يتأكد." />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root{
-      --bg:#060609; --card:#101015; --card2:#16161d;
-      --gold:#f0d79e; --gold2:#c8a45c; --goldBorder:rgba(240,215,158,.34);
-      --green:#30d158; --red:#ff453a; --amber:#ff9f0a; --vf:#e60000;
-      --ink:#f5f5f7; --muted:#a1a1aa; --border:rgba(255,255,255,.10);
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html,body{max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-    body::before{
-      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(230,0,0,.14), transparent 55%),
-        radial-gradient(ellipse 65% 45% at 80% 15%, rgba(240,215,158,.12), transparent 60%);
-    }
-    .num{font-family:"Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
-    .nav{position:sticky;top:0;z-index:40;background:rgba(10,10,14,.84);backdrop-filter:blur(22px);border-bottom:1px solid var(--border)}
-    .nav-in{max-width:860px;margin:0 auto;height:58px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:14.5px}
-    .badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#2a2114,#121218);border:1px solid var(--goldBorder);color:var(--gold);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:13px}
-    .nav-actions{display:flex;align-items:center;gap:8px}
-    .btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--ink);padding:7px 12px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-
-    .wrap{max-width:780px;margin:0 auto;padding:24px 16px 56px}
-    .hero{text-align:center;margin-bottom:20px}
-    .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:rgba(230,0,0,.15);border:1px solid rgba(230,0,0,.45);color:#ffb3b3;font-size:12px;font-weight:700;margin-bottom:10px}
-    .hero h1{font-size:clamp(22px,4.8vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
-    .hero p{color:var(--muted);font-size:13.5px;max-width:560px;margin:0 auto}
-
-    .card{background:linear-gradient(180deg,rgba(24,24,32,.95),rgba(13,13,18,.98));border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 20px 55px rgba(0,0,0,.5)}
-    .card.gold-b{border-color:var(--goldBorder)}
-    .sec-title{font-size:15px;font-weight:800;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-
-    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    @media(max-width:560px){.plans{grid-template-columns:1fr}}
-    .plan{position:relative;text-align:start;background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:16px;padding:14px 15px;cursor:pointer;color:var(--ink);font-family:inherit;transition:.16s}
-    .plan:hover{border-color:rgba(240,215,158,.45)}
-    .plan.active{border-color:var(--gold);background:rgba(240,215,158,.08);box-shadow:0 0 0 3px rgba(240,215,158,.14)}
-    .plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-    .plan-name{font-size:14.5px;font-weight:800}
-    .plan-tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(240,215,158,.18);color:var(--gold)}
-    .plan-price{font-size:21px;font-weight:800;color:var(--gold)}
-    .plan-sub{font-size:12px;color:var(--muted);margin-top:2px}
-
-    .vf-box{background:linear-gradient(135deg,rgba(230,0,0,.15),rgba(18,18,26,.95));border:1.5px solid rgba(230,0,0,.45);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-    .vf-num{font-size:24px;font-weight:800;letter-spacing:.04em;color:#fff}
-    .vf-meta{font-size:12.5px;color:#ffd0d0}
-    .btn-copy{background:#fff;color:#111;border:none;border-radius:11px;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
-    .btn-copy:hover{filter:brightness(.94)}
-
-    .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    @media(max-width:560px){.fgrid{grid-template-columns:1fr}}
-    .fg{margin-bottom:12px}
-    .lbl{display:block;font-size:12.5px;font-weight:700;color:#d6d6dc;margin-bottom:6px}
-    .inp{width:100%;background:rgba(5,5,9,.9);border:1.5px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none}
-    .inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,215,158,.14)}
-
-    .btn-gold{width:100%;border:none;border-radius:13px;padding:14px 20px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;background:linear-gradient(135deg,#f6e1ac,#c89e4b);color:#141007;box-shadow:0 8px 24px rgba(200,158,75,.28)}
-    .btn-gold:disabled{opacity:.6;cursor:not-allowed}
-
-    .msg{margin-top:12px;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;display:none}
-    .msg.err{display:block;background:rgba(255,69,58,.14);border:1px solid rgba(255,69,58,.4);color:#ff9b95}
-    .msg.ok{display:block;background:rgba(48,209,88,.14);border:1px solid rgba(48,209,88,.4);color:#8df7a7}
-
-    .perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12.5px;color:#d8d8de}
-    @media(max-width:560px){.perks{grid-template-columns:1fr}}
-    .perk{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:9px 11px}
-
-    /* Live Order Tracker */
-    #tracker-card{display:none}
-    .status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800}
-    .st-pending{background:rgba(255,159,10,.15);border:1px solid rgba(255,159,10,.45);color:#ffd080}
-    .st-approved{background:rgba(48,209,88,.16);border:1px solid rgba(48,209,88,.45);color:#7cf59a}
-    .st-rejected{background:rgba(255,69,58,.16);border:1px solid rgba(255,69,58,.45);color:#ff9b95}
-    .code-reveal{margin-top:14px;padding:18px;border-radius:16px;background:rgba(48,209,88,.08);border:1.5px solid rgba(48,209,88,.45);text-align:center}
-    .code-big{font-family:"Plus Jakarta Sans",monospace;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin:8px 0 12px;word-break:break-all}
-    .row-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-
-    .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:20px}
-    .foot a{color:var(--gold);text-decoration:none;font-weight:700}
-  </style>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/reskin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/img/floodlight-rush.jpg" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("bedo_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/bedo3.css" />
+  <link rel="stylesheet" href="./assets/page-buy-vip.css" />
+  <script src="./assets/bedo3.js" defer></script>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-in">
-      <a class="brand" href="./vip.html">
-        <span class="badge">VIP</span>
-        <span>شراء Bedo VIP — فودافون كاش</span>
-      </a>
-      <div class="nav-actions">
-        <a class="btn-ghost" href="./vip.html">🔑 معاك كود بالفعل؟</a>
-        <a class="btn-ghost" href="./library.html">المكتبة</a>
+  <!-- Bedo 3 / gaming, VIP checkout (gold accent): hero = floodlights + words box + live order tracker; moment = the Vodafone Cash number set large -->
+  <a class="skip" href="#main">تخطّى للمحتوى</a>
+
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="b-brand" href="./vip.html"><img src="./favicon-96x96.png" alt="" width="26" height="26" /><span>شراء Bedo VIP — فودافون كاش</span></a>
+      <nav class="b-links" id="mainNav" aria-label="القائمة الرئيسية">
+        <a href="./index.html" dir="ltr">Football 2027</a>
+        <a href="./library.html">المكتبة</a>
+        <a href="./support.html">الدعم</a>
+        <a href="./vip.html">VIP</a>
+      </nav>
+      <div class="b-tools">
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="تغيير الوضع الليلي">
+          <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="./vip.html">🔑 معاك كود بالفعل؟</a>
+        <button class="icon-btn b-menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="wrap">
-    <header class="hero">
-      <div class="pill">🇪🇬 فودافون كاش فقط داخل مصر (لا يوجد إنستا باي) • تسليم تلقائي فور التأكيد</div>
-      <h1>اشترك في <span style="color:var(--gold)">Bedo VIP</span> واستلم كودك فوراً</h1>
-      <p>حوّل قيمة الباقة على رقم فودافون كاش الرسمي بالأسفل، واكتب رقم موبايلك اللي حوّلت منه — وأول ما التحويل يتأكد بيظهرلك كود التفعيل الشخصي هنا تلقائياً!</p>
-    </header>
-
-    <!-- LIVE ORDER TRACKER (Shown when order exists) -->
-    <section class="card gold-b" id="tracker-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <div>
-          <span style="font-size:12px;color:var(--muted);">رقم طلبك:</span>
-          <b class="num" id="tr-id" style="color:var(--gold);margin-inline-start:4px;">—</b>
-        </div>
-        <span class="status-pill st-pending" id="tr-badge">⏳ جاري مراجعة التحويل...</span>
+  <main id="main">
+    <!-- 1. Hero: the offer, and the live order tracker beside it once an order exists -->
+    <section class="b-hero buy-hero" id="top" data-enter>
+      <div class="b-hero__media">
+        <img src="./assets/img/floodlight-rush.jpg" alt="كشافات استاد منورة والملعب في النص بالليل" width="1600" height="1138" fetchpriority="high" />
       </div>
-      <div style="font-size:13px;color:#d6d6dc;" id="tr-meta">—</div>
-
-      <div id="tr-pending-box" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:12.8px;color:#d4d4dc;">
-        ⏳ <b>الصفحة بتفحص حالة التحويل تلقائياً كل 8 ثوانٍ</b> — سيب الصفحة مفتوحة (أو احفظ رقم الطلب)، وأول ما يتأكد استلام المبلغ هيظهرلك كود الـ VIP فوراً في نفس المكان!
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-ghost" onclick="pollOrderNow(true)">🔄 تحديث الحالة الآن</button>
-          <a class="btn-ghost" href="https://t.me/Bedogaming211" target="_blank" rel="noopener">💬 لو اتأخر كلمنا @Bedogaming211</a>
-          <button type="button" class="btn-ghost" onclick="startNewOrder()">+ طلب جديد</button>
+      <div class="wrap buy-hero__grid">
+        <div class="b-hero__box">
+          <p class="eyebrow lat enter" dir="ltr">Bedo VIP</p>
+          <h1 class="shim enter">اشترك في <span class="gold" dir="ltr">Bedo VIP</span> واستلم كودك فوراً</h1>
+          <p class="chip enter">🇪🇬 فودافون كاش فقط داخل مصر (لا يوجد إنستا باي) • تسليم تلقائي فور التأكيد</p>
+          <p class="lead enter">حوّل قيمة الباقة على رقم فودافون كاش الرسمي بالأسفل، واكتب رقم موبايلك اللي حوّلت منه — وأول ما التحويل يتأكد بيظهرلك كود التفعيل الشخصي هنا تلقائياً!</p>
+          <div class="row enter">
+            <a class="btn btn--primary" href="#plans">اختار باقتك</a>
+            <a class="btn btn--ghost" href="./vip.html">🔑 معاك كود بالفعل؟</a>
+          </div>
         </div>
+
+        <!-- LIVE ORDER TRACKER (Shown when order exists) -->
+        <section id="tracker-card" aria-live="polite" aria-label="حالة طلبك">
+          <div class="tr-head">
+            <div>
+              <small>رقم طلبك:</small>
+              <b class="num" id="tr-id" dir="ltr">—</b>
+            </div>
+            <span class="status-pill st-pending" id="tr-badge">⏳ جاري مراجعة التحويل...</span>
+          </div>
+          <div id="tr-meta">—</div>
+
+          <div class="tr-box" id="tr-pending-box">
+            ⏳ <b>الصفحة بتفحص حالة التحويل تلقائياً كل 8 ثوانٍ</b> — سيب الصفحة مفتوحة (أو احفظ رقم الطلب)، وأول ما يتأكد استلام المبلغ هيظهرلك كود الـ VIP فوراً في نفس المكان!
+            <div class="tr-actions">
+              <button type="button" class="btn btn--ghost btn--sm" onclick="pollOrderNow(true)">🔄 تحديث الحالة الآن</button>
+              <a class="btn btn--ghost btn--sm" href="https://t.me/Bedogaming211" target="_blank" rel="noopener">💬 لو اتأخر كلمنا @Bedogaming211</a>
+              <button type="button" class="btn btn--ghost btn--sm" onclick="startNewOrder()">+ طلب جديد</button>
+            </div>
+          </div>
+
+          <div class="code-reveal" id="tr-approved-box" style="display:none;">
+            <div class="code-reveal__title">🎉 تم تأكيد التحويل بنجاح! ده كود الـ VIP الشخصي بتاعك:</div>
+            <div class="code-big" id="tr-code" dir="ltr">—</div>
+            <div class="row-btns">
+              <button type="button" class="btn btn--light btn--sm" onclick="copyVipCode()">📋 نسخ الكود</button>
+              <a class="btn btn--primary btn--sm" href="./vip.html">🚀 فتح مركز VIP وتحميل التحديث الآن</a>
+            </div>
+            <div class="code-reveal__hint">
+              افتح اللعبة ← <b>Bedo Hub</b> ← <b>كود الـ VIP</b> ← الصق الكود بالإنترنت مرة واحدة وهيشتغل فوراً بدون أي إعلانات!
+            </div>
+          </div>
+
+          <div class="tr-box tr-box--bad" id="tr-rejected-box" style="display:none;">
+            <div id="tr-reject-msg">❌ لم يتم العثور على التحويل.</div>
+            <div class="tr-actions">
+              <button type="button" class="btn btn--ghost btn--sm" onclick="startNewOrder()">إرسال طلب جديد</button>
+              <a class="btn btn--ghost btn--sm" href="https://t.me/Bedogaming211" target="_blank" rel="noopener">تواصل مع @Bedogaming211</a>
+            </div>
+          </div>
+        </section>
       </div>
-
-      <div class="code-reveal" id="tr-approved-box" style="display:none;">
-        <div style="font-size:13.5px;font-weight:800;color:#8df7a7;">🎉 تم تأكيد التحويل بنجاح! ده كود الـ VIP الشخصي بتاعك:</div>
-        <div class="code-big" id="tr-code">—</div>
-        <div class="row-btns">
-          <button type="button" class="btn-copy" onclick="copyVipCode()">📋 نسخ الكود</button>
-          <a class="btn-gold" style="width:auto;text-decoration:none;padding:10px 16px;font-size:13px;" href="./vip.html">🚀 فتح مركز VIP وتحميل التحديث الآن</a>
-        </div>
-        <div style="margin-top:10px;font-size:12px;color:#cdeed6;">
-          افتح اللعبة ← <b>Bedo Hub</b> ← <b>كود الـ VIP</b> ← الصق الكود بالإنترنت مرة واحدة وهيشتغل فوراً بدون أي إعلانات!
-        </div>
-      </div>
-
-      <div id="tr-rejected-box" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,69,58,.12);border:1px solid rgba(255,69,58,.4);font-size:13px;color:#ffb4af;">
-        <div id="tr-reject-msg">❌ لم يتم العثور على التحويل.</div>
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-ghost" onclick="startNewOrder()">إرسال طلب جديد</button>
-          <a class="btn-ghost" href="https://t.me/Bedogaming211" target="_blank" rel="noopener">تواصل مع @Bedogaming211</a>
+      <div class="b-hero__facts">
+        <div class="wrap">
+          <ul class="facts">
+            <li><b class="num">150<small>ج.م</small></b><span>شهر واحد (30 يوم)</span></li>
+            <li><b class="num">300<small>ج.م</small></b><span>3 شهور (90 يوم)</span></li>
+            <li><b class="num">400<small>ج.م</small></b><span>سنة كاملة (365 يوم)</span></li>
+            <li><b class="num">500<small>ج.م</small></b><span>مدى الحياة ♾️</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- CHECKOUT FLOW -->
     <div id="checkout-wrap">
-      <section class="card gold-b">
-        <div class="sec-title">1️⃣ اختر باقة الـ VIP المناسبة ليك</div>
-        <div class="plans" id="plansGrid">
-          <button type="button" class="plan" data-id="m1" onclick="selectPlan('m1')">
-            <div class="plan-top"><span class="plan-name">شهر واحد (30 يوم)</span></div>
-            <div class="plan-price"><span class="num">150</span> <span style="font-size:13px;">ج.م</span></div>
-            <div class="plan-sub">كود لجهاز واحد • 0% إعلانات</div>
-          </button>
-          <button type="button" class="plan" data-id="m3" onclick="selectPlan('m3')">
-            <div class="plan-top"><span class="plan-name">3 شهور (90 يوم)</span><span class="plan-tag">توفير 33%</span></div>
-            <div class="plan-price"><span class="num">300</span> <span style="font-size:13px;">ج.م</span></div>
-            <div class="plan-sub">الأكثر اقتصاداً • 0% إعلانات</div>
-          </button>
-          <button type="button" class="plan" data-id="y1" onclick="selectPlan('y1')">
-            <div class="plan-top"><span class="plan-name">سنة كاملة (365 يوم)</span><span class="plan-tag">أفضل قيمة</span></div>
-            <div class="plan-price"><span class="num">400</span> <span style="font-size:13px;">ج.م</span></div>
-            <div class="plan-sub">سنة كاملة + كل التحديثات مبكراً</div>
-          </button>
-          <button type="button" class="plan active" data-id="life" onclick="selectPlan('life')">
-            <div class="plan-top"><span class="plan-name">مدى الحياة ♾️</span><span class="plan-tag">👑 الأكثر طلباً</span></div>
-            <div class="plan-price"><span class="num">500</span> <span style="font-size:13px;">ج.م</span></div>
-            <div class="plan-sub">VIP دائم + الجروب الخاص + نقل مجاني</div>
-          </button>
-        </div>
+      <!-- 2. Step 1: the plan -->
+      <section class="sec" id="plans">
+        <div class="wrap">
+          <div class="step-head">
+            <p class="step-no" dir="ltr">01</p>
+            <h2 class="h2 shim">اختر باقة الـ VIP المناسبة ليك</h2>
+          </div>
+          <div class="plans" id="plansGrid">
+            <button type="button" class="plan" data-id="m1" onclick="selectPlan('m1')">
+              <div class="plan-top"><span class="plan-name">شهر واحد (30 يوم)</span></div>
+              <div class="plan-price"><span class="num">150</span> <span class="cur">ج.م</span></div>
+              <div class="plan-sub">كود لجهاز واحد • 0% إعلانات</div>
+            </button>
+            <button type="button" class="plan" data-id="m3" onclick="selectPlan('m3')">
+              <div class="plan-top"><span class="plan-name">3 شهور (90 يوم)</span><span class="plan-tag">توفير 33%</span></div>
+              <div class="plan-price"><span class="num">300</span> <span class="cur">ج.م</span></div>
+              <div class="plan-sub">الأكثر اقتصاداً • 0% إعلانات</div>
+            </button>
+            <button type="button" class="plan" data-id="y1" onclick="selectPlan('y1')">
+              <div class="plan-top"><span class="plan-name">سنة كاملة (365 يوم)</span><span class="plan-tag">أفضل قيمة</span></div>
+              <div class="plan-price"><span class="num">400</span> <span class="cur">ج.م</span></div>
+              <div class="plan-sub">سنة كاملة + كل التحديثات مبكراً</div>
+            </button>
+            <button type="button" class="plan active" data-id="life" onclick="selectPlan('life')">
+              <div class="plan-top"><span class="plan-name">مدى الحياة ♾️</span><span class="plan-tag">👑 الأكثر طلباً</span></div>
+              <div class="plan-price"><span class="num">500</span> <span class="cur">ج.م</span></div>
+              <div class="plan-sub">VIP دائم + الجروب الخاص + نقل مجاني</div>
+            </button>
+          </div>
 
-        <div class="perks">
-          <div class="perk">✅ 0% إعلانات نهائياً في اللعبة</div>
-          <div class="perk">🎥 الكاميرا الحرة + سكوربورد V40 + سانتياجو برنابيو 2026</div>
-          <div class="perk">⚽ بكدج الـ 250 المصري + أبو تريكة بالكوينز</div>
-          <div class="perk">🔥 استلام التحديثات والوجوه الجديدة قبل الجميع</div>
+          <ul class="perks">
+            <li class="perk">✅ 0% إعلانات نهائياً في اللعبة</li>
+            <li class="perk">🎥 الكاميرا الحرة + سكوربورد V40 + سانتياجو برنابيو 2026</li>
+            <li class="perk">⚽ بكدج الـ 250 المصري + أبو تريكة بالكوينز</li>
+            <li class="perk">🔥 استلام التحديثات والوجوه الجديدة قبل الجميع</li>
+          </ul>
         </div>
       </section>
 
-      <section class="card">
-        <div class="sec-title">2️⃣ حوّل المبلغ فودافون كاش فقط على الرقم ده</div>
-        <div class="vf-box">
-          <div>
-            <div class="vf-meta">رقم فودافون كاش الرسمي (باسم: <b>بدر أحمد</b>)</div>
-            <div class="vf-num num" id="vfNum">01036080766</div>
-            <div class="vf-meta" style="margin-top:4px;">المطلوب تحويله للباقة المختارة: <b id="paySummary" style="color:#fff;">500 ج.م — مدى الحياة ♾️</b></div>
-          </div>
-          <button type="button" class="btn-copy" onclick="copyVfNumber(this)">📋 نسخ الرقم</button>
-        </div>
-        <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">
-          ⚠️ <b>مهم:</b> الدفع داخل مصر عبر <b>فودافون كاش فقط</b> (لا يوجد إنستا باي). حوّل نفس المبلغ بالظبط من أي محفظة أو سنترال أو فوري لـ <b class="num" style="color:#fff;">01036080766</b>.
-        </div>
-      </section>
+      <!-- 3. Steps 2 and 3: pay, then register the transfer -->
+      <section class="sec sec--surface" id="pay">
+        <div class="wrap">
+          <div class="pay-grid">
+            <div class="pay-card">
+              <p class="step-no" dir="ltr">02</p>
+              <h2 class="step-title">حوّل المبلغ فودافون كاش فقط على الرقم ده</h2>
+              <div class="vf-meta">رقم فودافون كاش الرسمي (باسم: <b>بدر أحمد</b>)</div>
+              <div class="pay-row">
+                <div class="vf-num num" id="vfNum" dir="ltr">01036080766</div>
+              </div>
+              <div class="pay-row">
+                <button type="button" class="btn btn--primary btn--sm" onclick="copyVfNumber(this)">📋 نسخ الرقم</button>
+              </div>
+              <div class="vf-meta">المطلوب تحويله للباقة المختارة: <b id="paySummary">500 ج.م — مدى الحياة ♾️</b></div>
+              <div class="pay-note">
+                ⚠️ <b>مهم:</b> الدفع داخل مصر عبر <b>فودافون كاش فقط</b> (لا يوجد إنستا باي). حوّل نفس المبلغ بالظبط من أي محفظة أو سنترال أو فوري لـ <b class="num" dir="ltr">01036080766</b>.
+              </div>
+            </div>
 
-      <section class="card">
-        <div class="sec-title">3️⃣ سجّل بيانات التحويل عشان يطلعلك الكود أوتوماتيك</div>
-        <div class="fgrid">
-          <div class="fg">
-            <label class="lbl" for="inpName">اسمك *</label>
-            <input id="inpName" class="inp" maxlength="60" placeholder="مثلاً: أحمد محمد" />
-          </div>
-          <div class="fg">
-            <label class="lbl" for="inpPhone">رقم فودافون كاش اللي حوّلت منه * (11 رقم)</label>
-            <input id="inpPhone" class="inp num" maxlength="15" inputmode="tel" placeholder="010xxxxxxxx" />
+            <div class="form-card">
+              <p class="step-no" dir="ltr">03</p>
+              <h2 class="step-title">سجّل بيانات التحويل عشان يطلعلك الكود أوتوماتيك</h2>
+              <div class="fgrid">
+                <div class="fg">
+                  <label class="lbl" for="inpName">اسمك *</label>
+                  <input id="inpName" class="inp" maxlength="60" placeholder="مثلاً: أحمد محمد" autocomplete="name" />
+                </div>
+                <div class="fg">
+                  <label class="lbl" for="inpPhone">رقم فودافون كاش اللي حوّلت منه * (11 رقم)</label>
+                  <input id="inpPhone" class="inp num" maxlength="15" inputmode="tel" placeholder="010xxxxxxxx" autocomplete="tel" />
+                </div>
+                <div class="fg">
+                  <label class="lbl" for="inpRef">رقم العملية / ملاحظة (اختياري)</label>
+                  <input id="inpRef" class="inp" maxlength="40" placeholder="لو حوّلت من سنترال اكتب الوقت أو رقم الإيصال" />
+                </div>
+                <div class="fg">
+                  <label class="lbl" for="inpContact">تليجرام أو واتساب للتواصل (اختياري)</label>
+                  <input id="inpContact" class="inp" maxlength="60" placeholder="@username أو 010..." />
+                </div>
+              </div>
+              <button type="button" class="btn btn--primary" id="submitBtn" onclick="submitVfOrder()">⚡ تم التحويل — أرسل الطلب وولّد كودي</button>
+              <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+            </div>
           </div>
         </div>
-        <div class="fgrid">
-          <div class="fg">
-            <label class="lbl" for="inpRef">رقم العملية / ملاحظة (اختياري)</label>
-            <input id="inpRef" class="inp" maxlength="40" placeholder="لو حوّلت من سنترال اكتب الوقت أو رقم الإيصال" />
-          </div>
-          <div class="fg">
-            <label class="lbl" for="inpContact">تليجرام أو واتساب للتواصل (اختياري)</label>
-            <input id="inpContact" class="inp" maxlength="60" placeholder="@username أو 010..." />
-          </div>
-        </div>
-
-        <button type="button" class="btn-gold" id="submitBtn" onclick="submitVfOrder()">⚡ تم التحويل — أرسل الطلب وولّد كودي</button>
-        <div class="msg" id="formMsg"></div>
       </section>
     </div>
-
-    <footer class="foot">
-      للدعم أو الدفع من خارج مصر (USDT / PayPal):
-      <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener">@Bedogaming211</a>
-    </footer>
   </main>
+
+  <footer class="b-foot">
+    <div class="wrap">
+      <div class="b-foot__top">
+        <p class="b-foot__word" dir="ltr">Bedo VIP</p>
+        <p class="muted buy-foot">
+          للدعم أو الدفع من خارج مصر (USDT / PayPal):
+          <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener" dir="ltr">@Bedogaming211</a>
+        </p>
+      </div>
+      <div class="b-foot__cols">
+        <div>
+          <h3>VIP</h3>
+          <ul>
+            <li><a href="./vip.html">مركز تحديثات VIP</a></li>
+            <li><a href="#plans">الباقات</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>الموقع</h3>
+          <ul>
+            <li><a href="./library.html">المكتبة</a></li>
+            <li><a href="./support.html">الدعم</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>تابعنا</h3>
+          <ul>
+            <li><a href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener">Telegram الأساسي</a></li>
+            <li><a href="https://youtube.com/@bedo_gaming233?si=HtS3TzfZPx385JX2" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="b-foot__credit" dir="ltr">Photo: floodlight-rush via Unsplash (Unsplash License).</p>
+      <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
+    </div>
+  </footer>
 
   <script>
     const API_BASE = "https://api.bedogaming.com";
@@ -253,6 +263,24 @@
     let activeOrder = null;
     let pollTimer = null;
     let pollTicks = 0;
+
+    /* Night / day theme (bedo_theme, shared with the other pages) */
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      const ico = document.getElementById("themeIco");
+      if (!ico) return;
+      ico.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("bedo_theme", next); } catch(e){}
+      syncThemeIcon();
+    }
+    syncThemeIcon();
 
     function selectPlan(id) {
       if (!PLANS[id]) return;
@@ -330,8 +358,19 @@
       if (!o || !o.order_id) return;
       document.getElementById("tracker-card").style.display = "block";
       document.getElementById("tr-id").textContent = o.order_id;
-      document.getElementById("tr-meta").innerHTML =
-        `الباقة: <b>${o.plan_label_ar || ""}</b> (<span class="num">${o.amount_egp || 0}</span> ج.م) • محوَّل من: <b class="num">${o.sender_phone || ""}</b>`;
+      /* Same line as before, built with textContent so values coming back from the order
+         (plan label, amount, sender phone) are shown as text, never parsed as HTML. */
+      const meta = document.getElementById("tr-meta");
+      const mPlan = document.createElement("b");
+      mPlan.textContent = o.plan_label_ar || "";
+      const mAmount = document.createElement("span");
+      mAmount.className = "num";
+      mAmount.textContent = String(o.amount_egp || 0);
+      const mPhone = document.createElement("b");
+      mPhone.className = "num";
+      mPhone.textContent = o.sender_phone || "";
+      meta.textContent = "";
+      meta.append("الباقة: ", mPlan, " (", mAmount, " ج.م) • محوَّل من: ", mPhone);
 
       const badge = document.getElementById("tr-badge");
       const pend = document.getElementById("tr-pending-box");

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-type="software">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#0a0a0a" />
   <meta name="description" content="ورشة مبدعي Bedo Gaming Football 2027 — شارك وحمّل الأوجه الـ 3D بصيغة GLB مع معاينة تفاعلية 360°، الكروت، الأطقم، الشعارات، الاستادات، وسكوربورد البث + المجتمع الحي وتصويت تحديث الخميس." />
   <link rel="canonical" href="https://bedogaming.com/community.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -21,9 +21,12 @@
   <meta property="og:url" content="https://bedogaming.com/community.html" />
   <meta property="og:image" content="https://bedogaming.com/update-v1120.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="gaming" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/img/floodlight-rush.jpg" />
   <!-- ADSTERRA POPUNDER (bedogaming.com Anti-AdBlock, async — zero render blocking) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -39,1367 +42,258 @@
       } catch(e){}
     })();
   </script>
-  <style>
-    :root, [data-theme="dark"] {
-      --bg: #050507;
-      --bg-grad:
-        radial-gradient(ellipse 56% 42% at 92% -4%, rgba(212, 175, 106, 0.11), transparent 62%),
-        radial-gradient(ellipse 58% 44% at 8% -4%, rgba(255, 59, 71, 0.13), transparent 62%);
-      --nav-bg: rgba(9, 10, 14, 0.78);
-      --surface: #111216;
-      --surface-2: #171920;
-      --surface-3: #21242e;
-      --card-bg: linear-gradient(180deg, #14161c 0%, #101116 100%);
-      --dock-bg: linear-gradient(180deg, rgba(18, 21, 29, 0.94) 0%, rgba(14, 16, 22, 0.96) 100%);
-      --border: rgba(255, 255, 255, 0.085);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      --ink: #f5f5f7;
-      --muted: #8b8d97;
-      --muted-2: #b0b3be;
-      --blue: #ff3b47;
-      --blue-hover: #2d9aff;
-      --blue-soft: rgba(255, 59, 71, 0.14);
-      --blue-border: rgba(255, 59, 71, 0.42);
-      --gold: #d4af6a;
-      --gold-bright: #e9c983;
-      --gold-soft: rgba(212, 175, 106, 0.15);
-      --gold-border: rgba(212, 175, 106, 0.46);
-      --green: #30d158;
-      --green-soft: rgba(48, 209, 88, 0.15);
-      --red: #ff453a;
-      --red-soft: rgba(255, 69, 58, 0.14);
-      --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.52);
-      --dev-bg: linear-gradient(180deg, rgba(14, 42, 78, 0.68) 0%, rgba(10, 29, 54, 0.72) 100%);
-      --dev-border: rgba(255, 59, 71, 0.42);
-      --shimmer-1: #15171e;
-      --shimmer-2: #222531;
-      --modal-bg: #111319;
-      --stage-bg: radial-gradient(ellipse 75% 75% at 50% 42%, #1d2230 0%, #0b0c10 100%);
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f5f8;
-      --bg-grad:
-        radial-gradient(ellipse 60% 40% at 90% -6%, rgba(165, 124, 53, 0.09), transparent 62%),
-        radial-gradient(ellipse 60% 40% at 10% -6%, rgba(255, 59, 71, 0.08), transparent 62%);
-      --nav-bg: rgba(255, 255, 255, 0.84);
-      --surface: #ffffff;
-      --surface-2: #f1f2f6;
-      --surface-3: #e5e7ef;
-      --card-bg: linear-gradient(180deg, #ffffff 0%, #fafbfe 100%);
-      --dock-bg: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
-      --border: rgba(15, 23, 42, 0.085);
-      --border-strong: rgba(15, 23, 42, 0.17);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --ink: #16181f;
-      --muted: #666a78;
-      --muted-2: #4b4f5c;
-      --blue: #ff3b47;
-      --blue-hover: #007bf5;
-      --blue-soft: rgba(255, 59, 71, 0.1);
-      --blue-border: rgba(255, 59, 71, 0.34);
-      --gold: #a57c35;
-      --gold-bright: #b98c3c;
-      --gold-soft: rgba(165, 124, 53, 0.13);
-      --gold-border: rgba(165, 124, 53, 0.44);
-      --green: #248a3d;
-      --green-soft: rgba(36, 138, 61, 0.12);
-      --red: #d70015;
-      --red-soft: rgba(215, 0, 21, 0.1);
-      --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.08);
-      --dev-bg: linear-gradient(180deg, rgba(255, 59, 71, 0.09) 0%, rgba(255, 59, 71, 0.05) 100%);
-      --dev-border: rgba(255, 59, 71, 0.28);
-      --shimmer-1: #eaecf2;
-      --shimmer-2: #f5f6fa;
-      --modal-bg: #ffffff;
-      --stage-bg: radial-gradient(ellipse 75% 75% at 50% 42%, #242a3a 0%, #0e1016 100%);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
-    body {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
-      color: var(--ink);
-      min-height: 100dvh;
-      max-width: 100%;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      transition: background-color 0.28s ease, color 0.28s ease;
-    }
-    .num {
-      font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
-      font-variant-numeric: tabular-nums;
-      direction: ltr; unicode-bidi: isolate; display: inline-block;
-    }
-
-    /* ==================== STICKY FROSTED NAVBAR ==================== */
-    .nav {
-      position: sticky; top: 0; z-index: 70;
-      background: var(--nav-bg);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border-bottom: 1px solid var(--border);
-    }
-    .scroll-bar {
-      position: absolute; bottom: 0; inset-inline-start: 0; height: 2px; width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--gold));
-      transition: width 0.08s linear;
-    }
-    .nav-inner {
-      max-width: 1320px; margin: 0 auto; height: 60px; padding: 0 22px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--ink); font-weight: 800; font-size: 16px; letter-spacing: -0.02em;
-      flex-shrink: 0;
-    }
-    .bg-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(145deg, #2b2f3c 0%, #15171e 100%);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 12px rgba(0,0,0,0.35);
-      display: grid; place-items: center;
-      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 13px; color: #f5f5f7;
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600;
-      position: relative; padding: 19px 2px; transition: color 0.2s ease; white-space: nowrap;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
-    .nav-links a.active::after {
-      content: ""; position: absolute; bottom: 0; left: -6px; right: -6px; height: 2.5px;
-      border-radius: 2px 2px 0 0;
-      background: linear-gradient(90deg, var(--blue), #58b4ff);
-      box-shadow: 0 0 12px rgba(255, 59, 71, 0.75);
-    }
-    .nav-links a.vip-link { color: var(--gold); }
-    .nav-links a.vip-link:hover { color: var(--gold-bright); }
-    @media (max-width: 860px) { .nav-links { display: none; } }
-
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .nav-pill-group {
-      display: inline-flex; align-items: center; gap: 2px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px;
-    }
-    .icon-pill, .lang-pill {
-      height: 30px; border-radius: 999px; border: none;
-      background: transparent; color: var(--ink); cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: inherit; font-size: 12px; font-weight: 700;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .icon-pill { width: 32px; }
-    .lang-pill { padding: 0 11px; font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif; color: var(--muted-2); }
-    .icon-pill:hover, .lang-pill:hover { background: var(--surface-3); color: var(--ink); }
-    .dl-nav-pill {
-      height: 34px; padding: 0 14px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ink);
-      text-decoration: none; font-size: 12.5px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .dl-nav-pill:hover { border-color: var(--blue-border); background: var(--blue-soft); color: var(--blue); }
-    @media (max-width: 560px) {
-      .nav-inner { height: 54px; padding: 0 14px; }
-      .dl-nav-pill { display: none; }
-    }
-
-    /* Mobile Secondary Site Strip + iOS Segmented Switcher (< 1024px) */
-    .mobile-hub-bar {
-      display: none;
-      max-width: 1320px; margin: 0 auto; padding: 12px 14px 4px;
-    }
-    @media (max-width: 1023px) {
-      .mobile-hub-bar { display: block; }
-    }
-    .mobile-seg {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--specular);
-      border-radius: 999px; padding: 4px;
-    }
-    .m-seg-btn {
-      height: 42px; border-radius: 999px; border: 1px solid transparent;
-      background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .m-seg-btn.active {
-      background: linear-gradient(180deg, rgba(255, 59, 71, 0.24) 0%, rgba(255, 59, 71, 0.14) 100%);
-      border-color: var(--blue-border);
-      color: var(--ink);
-      box-shadow: 0 4px 16px rgba(255, 59, 71, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-    .mobile-quick-links {
-      display: flex; align-items: center; justify-content: center; gap: 14px;
-      margin-top: 8px; font-size: 12px;
-    }
-    .mobile-quick-links a {
-      color: var(--muted); text-decoration: none; font-weight: 600;
-    }
-    .mobile-quick-links a.vip-link { color: var(--gold); }
-
-    /* ==================== ADMIN ACTIVE BAR ==================== */
-    .wrap {
-      max-width: 1320px; margin: 0 auto; padding: 22px 22px 84px;
-    }
-    @media (max-width: 640px) {
-      .wrap { padding: 12px 14px 96px; }
-    }
-    .admin-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      background: var(--green-soft); border: 1px solid rgba(48, 209, 88, 0.45);
-      color: var(--green); border-radius: 14px; padding: 10px 16px; margin-bottom: 18px;
-      font-size: 13px; font-weight: 700;
-    }
-    .admin-bar.show { display: flex; }
-    .admin-bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .admin-bar button {
-      background: var(--red-soft); color: var(--red); border: 1px solid rgba(255,69,58,0.45);
-      border-radius: 999px; padding: 5px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: filter 0.16s ease, transform 0.14s ease;
-    }
-    .admin-bar button:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .admin-bar button.adm-pending-btn {
-      background: rgba(212, 175, 106, 0.18); color: var(--gold-bright); border-color: var(--gold-border);
-    }
-    .admin-bar button.adm-pending-btn.has-items {
-      background: linear-gradient(135deg, #f0c259, #d4942a); color: #161005; border-color: transparent;
-      box-shadow: 0 4px 16px rgba(212, 175, 106, 0.4);
-    }
-    .admin-bar button.adm-mode-btn {
-      background: var(--blue-soft); color: #7cc0ff; border-color: var(--blue-border);
-    }
-
-    /* ==================== DESKTOP 2-COLUMN ASYMMETRIC SPLIT (72% / 28%) ==================== */
-    .hub-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 348px;
-      gap: 22px;
-      align-items: start;
-    }
-    .hub-grid > * { min-width: 0; }
-    @media (max-width: 1180px) {
-      .hub-grid { grid-template-columns: minmax(0, 1fr) 316px; gap: 18px; }
-    }
-    @media (max-width: 1023px) {
-      .hub-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-      body[data-mobile-view="workshop"] .comm-col { display: none; }
-      body[data-mobile-view="community"] .workshop-col { display: none; }
-    }
-
-    /* ==================== RIGHT COLUMN: CREATOR WORKSHOP ==================== */
-    .ws-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .ws-title-box h1 {
-      font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.025em;
-      line-height: 1.15; color: var(--ink);
-    }
-    .ws-title-box p {
-      font-size: 14px; color: var(--muted); margin-top: 5px;
-    }
-    @media (max-width: 640px) {
-      .ws-header { margin-bottom: 12px; }
-      .ws-title-box h1 { font-size: 22px; }
-      .ws-title-box p { font-size: 12.5px; }
-      .ws-upload-cta-desktop { display: none !important; }
-    }
-
-    /* Signature Glowing Electric Blue + Champagne Gold Rim Upload Button */
-    .btn-upload-hero {
-      position: relative;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 46px; padding: 0 22px; border-radius: 14px;
-      background: linear-gradient(135deg, #ff3b47 0%, #0066dc 100%);
-      border: 1.5px solid rgba(233, 201, 131, 0.72);
-      color: #ffffff; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
-      box-shadow:
-        0 8px 28px rgba(255, 59, 71, 0.36),
-        0 0 18px rgba(212, 175, 106, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
-      white-space: nowrap;
-    }
-    .btn-upload-hero:hover {
-      transform: translateY(-1.5px);
-      box-shadow:
-        0 12px 34px rgba(255, 59, 71, 0.46),
-        0 0 24px rgba(212, 175, 106, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-    .btn-upload-hero:active { transform: scale(0.97); }
-
-    /* Filter Pills + Search Toolbar */
-    .ws-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 18px; flex-wrap: wrap;
-    }
-    .cat-pills {
-      display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
-      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
-      max-width: 100%;
-    }
-    .cat-pills::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      flex-shrink: 0; height: 36px; padding: 0 15px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--muted-2); font-family: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.2s ease; white-space: nowrap;
-    }
-    .cat-pill:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-2); }
-    .cat-pill.active {
-      background: var(--blue); border-color: var(--blue); color: #ffffff;
-      box-shadow: 0 4px 16px rgba(255, 59, 71, 0.38);
-    }
-    .cat-pill .cnt {
-      font-size: 11px; opacity: 0.78; font-family: "Plus Jakarta Sans", sans-serif;
-    }
-
-    .ws-search-row {
-      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 240px; max-width: 455px; flex-wrap: wrap;
-    }
-    @media (max-width: 860px) {
-      .ws-search-row { max-width: 100%; width: 100%; }
-    }
-    .ws-search-box { position: relative; flex: 1; min-width: 145px; }
-    .ws-search-ico {
-      position: absolute; top: 50%; inset-inline-end: 12px; transform: translateY(-50%);
-      color: var(--muted); pointer-events: none;
-    }
-    .ws-search-inp {
-      width: 100%; height: 38px; padding-inline-start: 13px; padding-inline-end: 36px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      color: var(--ink); font-family: inherit; font-size: 13px; outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .ws-search-inp:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
-    .ws-newest-btn {
-      height: 38px; padding: 0 13px; border-radius: 12px; flex-shrink: 0;
-      background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted-2);
-      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-    .ws-newest-btn:hover { border-color: var(--blue-border); color: var(--ink); background: var(--blue-soft); }
-    .ws-newest-btn.active {
-      background: linear-gradient(135deg, #ff3b47 0%, #0066dc 100%);
-      border-color: rgba(124, 192, 255, 0.55); color: #ffffff;
-      box-shadow: 0 4px 16px rgba(255, 59, 71, 0.4);
-    }
-    .ws-sort-sel {
-      height: 38px; padding: 0 10px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted-2);
-      font-family: inherit; font-size: 12.5px; font-weight: 600; outline: none; cursor: pointer;
-    }
-
-    /* ==================== 3-COLUMN ASSET SHOWCASE GRID ==================== */
-    .ws-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    @media (max-width: 1180px) and (min-width: 641px) {
-      .ws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .ws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-      .ws-grid .ws-card:first-child { grid-column: span 2; }
-    }
-
-    .ws-card {
-      position: relative;
-      display: flex; flex-direction: column;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular), 0 10px 28px rgba(0, 0, 0, 0.26);
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.24s ease;
-    }
-    .ws-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: var(--specular), 0 18px 40px rgba(0, 0, 0, 0.46);
-    }
-    .ws-card.is-pick {
-      border-color: rgba(212, 175, 106, 0.34);
-    }
-    .ws-card.is-pick:hover {
-      border-color: rgba(212, 175, 106, 0.62);
-    }
-
-    .ws-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10.6;
-      background: radial-gradient(circle at 50% 35%, #171e2f 0%, #0b0d12 100%);
-      overflow: hidden;
-    }
-    .ws-thumb img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ws-card-adm-quick {
-      position: absolute; bottom: 9px; inset-inline-end: 9px; z-index: 6;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .ws-card-adm-btn {
-      width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(12, 15, 22, 0.88); color: #fff; font-size: 13px; cursor: pointer;
-      display: grid; place-items: center; backdrop-filter: blur(8px);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .ws-card-adm-btn:hover { transform: scale(1.08); }
-    .ws-card-adm-btn.del:hover { background: rgba(255, 69, 58, 0.9); border-color: transparent; }
-    .ws-card-adm-btn.edit:hover { background: rgba(255, 59, 71, 0.9); border-color: transparent; }
-    .ws-time-tag { font-size: 10.5px; color: var(--muted); opacity: 0.85; margin-inline-start: auto; white-space: nowrap; }
-    .ws-card:hover .ws-thumb img { transform: scale(1.045); }
-
-    /* Format Badge (Top Left in RTL = inset-inline-end) */
-    .ws-fmt-pill {
-      position: absolute; top: 10px; inset-inline-end: 10px; z-index: 3;
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(11, 13, 19, 0.78);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f5f5f7; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-    .ws-fmt-pill.glb {
-      border-color: rgba(255, 59, 71, 0.55);
-      background: rgba(8, 22, 42, 0.84);
-      color: #7cc0ff;
-    }
-
-    /* Champagne Gold "اختيار بدر للباتش" Ribbon (Top Right in RTL = inset-inline-start) */
-    .ws-pick-ribbon {
-      position: absolute; top: 10px; inset-inline-start: 0; z-index: 4;
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 5px 12px 5px 14px;
-      border-radius: 0 0 0 0;
-      border-end-end-radius: 999px;
-      border-start-end-radius: 999px;
-      background: linear-gradient(135deg, #f0d088 0%, #c89b4b 100%);
-      color: #161106; font-size: 11px; font-weight: 800;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    }
-
-    /* 3D Interactive Hover Hint */
-    .ws-3d-hint {
-      position: absolute; bottom: 9px; inset-inline-start: 10px; z-index: 3;
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px;
-      background: rgba(255, 59, 71, 0.86); color: #ffffff;
-      font-size: 10.5px; font-weight: 700;
-      box-shadow: 0 4px 12px rgba(255, 59, 71, 0.45);
-    }
-
-    .ws-card-body {
-      padding: 13px 14px 13px;
-      display: flex; flex-direction: column; gap: 8px; flex: 1;
-    }
-    .ws-card-title {
-      font-size: 14.5px; font-weight: 700; line-height: 1.38; color: var(--ink);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .ws-creator-row {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 12px; color: var(--muted); font-weight: 600;
-    }
-    .verified-gold { color: var(--gold-bright); display: inline-flex; flex-shrink: 0; }
-    .verified-green { color: var(--green); display: inline-flex; flex-shrink: 0; }
-
-    .ws-card-foot {
-      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .ws-stats {
-      display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-weight: 600;
-    }
-    .ws-like-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      border: none; background: transparent; color: var(--muted); cursor: pointer;
-      font-family: inherit; font-size: 12px; font-weight: 600; padding: 2px 4px; border-radius: 8px;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-    .ws-like-chip:hover { color: var(--ink); }
-    .ws-like-chip.liked { color: #ff4f79; }
-    .ws-like-chip:active { transform: scale(0.9); }
-
-    .ws-dl-btn {
-      width: 34px; height: 34px; border-radius: 10px; border: none; flex-shrink: 0;
-      background: linear-gradient(135deg, #ff3b47 0%, #006ee6 100%);
-      color: #ffffff; cursor: pointer;
-      display: grid; place-items: center;
-      box-shadow: 0 4px 14px rgba(255, 59, 71, 0.36);
-      transition: transform 0.16s ease, background 0.18s ease;
-    }
-    .ws-dl-btn:hover { background: linear-gradient(135deg, #2d9aff 0%, #ff3b47 100%); transform: scale(1.05); }
-    .ws-dl-btn:active { transform: scale(0.94); }
-
-    @media (max-width: 640px) {
-      .ws-card-body { padding: 10px 11px; gap: 6px; }
-      .ws-card-title { font-size: 13px; }
-      .ws-creator-row { font-size: 11px; }
-      .ws-fmt-pill { font-size: 10px; padding: 3px 8px; top: 8px; inset-inline-end: 8px; }
-      .ws-pick-ribbon { font-size: 10px; padding: 4px 10px; top: 8px; }
-      .ws-dl-btn { width: 30px; height: 30px; border-radius: 9px; }
-    }
-
-    /* ==================== LEFT COLUMN: DOCKED LIVE COMMUNITY SIDEBAR ==================== */
-    .comm-col {
-      display: flex; flex-direction: column; gap: 16px;
-      position: sticky; top: 76px;
-    }
-    @media (max-width: 1023px) {
-      .comm-col { position: static; }
-    }
-
-    .comm-dock {
-      background: var(--dock-bg);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular), var(--shadow-card);
-      border-radius: 22px;
-      padding: 16px;
-    }
-    .dock-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 14px;
-    }
-    .dock-title {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.015em;
-    }
-    .pulse-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.55);
-      animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-      flex-shrink: 0;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(48, 209, 88, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); }
-    }
-    .dock-rating {
-      font-size: 11.5px; font-weight: 700; color: var(--gold);
-      background: var(--gold-soft); border: 1px solid var(--gold-border);
-      padding: 3px 9px; border-radius: 999px;
-    }
-
-    /* Live Thursday Poll Card inside Dock */
-    .poll-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      margin-bottom: 13px;
-    }
-    .poll-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      margin-bottom: 10px;
-    }
-    .poll-title { font-size: 13.5px; font-weight: 800; color: var(--ink); }
-    .poll-total { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .poll-opt {
-      width: 100%; text-align: inherit; border: 1px solid transparent;
-      background: transparent; cursor: pointer; padding: 6px 4px; border-radius: 10px;
-      font-family: inherit; display: flex; flex-direction: column; gap: 5px;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-    .poll-opt + .poll-opt { margin-top: 6px; }
-    .poll-opt:hover { background: rgba(255,255,255,0.035); }
-    .poll-opt.voted { background: rgba(255, 59, 71, 0.08); border-color: var(--blue-border); padding: 6px 8px; }
-    .poll-opt-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12.5px; font-weight: 600; color: var(--ink);
-    }
-    .poll-pct { font-weight: 800; font-size: 12.5px; }
-    .poll-pct.blue { color: var(--blue); }
-    .poll-pct.gold { color: var(--gold-bright); }
-    .poll-track {
-      width: 100%; height: 7px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); overflow: hidden;
-    }
-    [data-theme="light"] .poll-track { background: rgba(15, 23, 42, 0.1); }
-    .poll-fill {
-      height: 100%; border-radius: 999px; width: 50%;
-      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .poll-fill.blue { background: linear-gradient(90deg, #ff3b47, #4ca8ff); }
-    .poll-fill.gold { background: linear-gradient(90deg, #c69a49, #ebd08c); }
-
-    /* Quick Write Suggestion Trigger */
-    .quick-compose-btn {
-      width: 100%; height: 40px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border-strong);
-      color: var(--muted-2); font-family: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
-      margin-bottom: 12px; transition: all 0.2s ease;
-    }
-    .quick-compose-btn:hover { border-color: var(--blue-border); color: var(--ink); background: var(--blue-soft); }
-
-    /* Inline Compact Composer inside Dock */
-    .dock-composer {
-      display: none; background: var(--surface-2); border: 1px solid var(--blue-border);
-      border-radius: 16px; padding: 12px; margin-bottom: 12px;
-      animation: fadeSlide 0.22s ease;
-    }
-    .dock-composer.open { display: block; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
-    .type-btn {
-      padding: 7px 4px; border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: 700;
-      border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
-    }
-    .type-btn.active { border-color: var(--blue-border); background: var(--blue-soft); color: var(--blue); }
-    .inp, .txt {
-      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
-      color: var(--ink); font-family: inherit; font-size: 13px; padding: 9px 11px; outline: none;
-      transition: border-color 0.2s ease;
-    }
-    .inp:focus, .txt:focus { border-color: var(--blue); }
-    .txt { resize: vertical; min-height: 74px; }
-    .rating-row {
-      display: none; align-items: center; justify-content: space-between;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 6px 10px; margin-bottom: 8px; font-size: 12px; color: var(--muted);
-    }
-    .rating-row.show { display: flex; }
-    .stars-picker { display: flex; gap: 3px; font-size: 19px; cursor: pointer; user-select: none; }
-    .star-on { color: var(--gold); }
-    .star-off { color: var(--border-strong); }
-    .dock-submit-btn {
-      width: 100%; height: 38px; border: none; border-radius: 999px;
-      background: var(--blue); color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 700;
-      cursor: pointer; margin-top: 8px;
-    }
-    .dock-submit-btn:disabled { opacity: 0.6; cursor: wait; }
-    .form-msg { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
-    .form-msg.err { display: block; background: var(--red-soft); color: var(--red); }
-    .form-msg.ok { display: block; background: var(--green-soft); color: var(--green); }
-
-    /* Dock Community Tabs (Underline Style + All Latest Tab) */
-    .dock-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--border); margin-bottom: 10px;
-    }
-    .dock-tab {
-      border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 2px 10px;
-      cursor: pointer; position: relative; transition: color 0.2s ease; white-space: nowrap;
-    }
-    .dock-tab:hover { color: var(--ink); }
-    .dock-tab.active { color: var(--ink); }
-    .dock-tab.active::after {
-      content: ""; position: absolute; bottom: -1px; left: 8%; right: 8%; height: 2.5px;
-      border-radius: 2px; background: var(--blue);
-    }
-    .dock-sort-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 3px; margin-bottom: 11px;
-    }
-    .dock-sort-btn {
-      height: 32px; border-radius: 9px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-family: inherit;
-      font-size: 12px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      transition: all 0.18s ease;
-    }
-    .dock-sort-btn:hover { color: var(--ink); }
-    .dock-sort-btn.active {
-      background: var(--blue); color: #ffffff;
-      box-shadow: 0 3px 12px rgba(255, 59, 71, 0.35);
-    }
-    .type-tag {
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted-2);
-    }
-    .type-tag.idea { color: #7cc0ff; border-color: var(--blue-border); background: var(--blue-soft); }
-    .type-tag.review { color: var(--gold-bright); border-color: var(--gold-border); background: var(--gold-soft); }
-    .type-tag.bug { color: #ff8a80; border-color: rgba(255, 69, 58, 0.38); background: var(--red-soft); }
-
-    .dock-feed {
-      display: flex; flex-direction: column; gap: 10px;
-      max-height: 540px; overflow-y: auto; padding-inline-end: 2px;
-      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent;
-    }
-    @media (max-width: 1023px) { .dock-feed { max-height: none; overflow: visible; } }
-
-    .post-card {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 15px; padding: 12px;
-      transition: border-color 0.2s ease;
-    }
-    .post-card.pinned { border-color: var(--gold-border); }
-    .post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .post-author-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .avatar-sm {
-      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #f5f5f7;
-      border: 1px solid rgba(255,255,255,0.15);
-    }
-    .post-author { font-size: 12.5px; font-weight: 700; color: var(--ink); truncate: true; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .post-time { font-size: 10.5px; color: var(--muted); }
-    .post-body { font-size: 13px; line-height: 1.58; color: var(--ink); opacity: 0.92; white-space: pre-wrap; word-break: break-word; }
-    .post-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .vote-chip {
-      height: 28px; padding: 0 10px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted-2);
-      display: inline-flex; align-items: center; gap: 5px;
-      font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .vote-chip.voted { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
-    .st-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .st-done { background: var(--green-soft); color: var(--green); }
-    .st-planned { background: var(--gold-soft); color: var(--gold); }
-    .st-pin { background: var(--blue-soft); color: var(--blue); }
-
-    /* Official Developer Reply Bubble (Blue Glass Box Matching Mockup 1 & 3) */
-    .dev-reply {
-      margin-top: 9px; padding: 10px 11px; border-radius: 12px;
-      background: var(--dev-bg); border: 1px solid var(--dev-border);
-    }
-    .dev-reply-head {
-      display: flex; align-items: center; gap: 6px; margin-bottom: 4px;
-      font-size: 11.5px; font-weight: 800; color: #7cc0ff;
-    }
-    [data-theme="light"] .dev-reply-head { color: var(--blue); }
-    .dev-reply-body { font-size: 12.2px; line-height: 1.55; color: var(--ink); opacity: 0.94; white-space: pre-wrap; }
-
-    .admin-tools { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-strong); display: flex; flex-direction: column; gap: 6px; }
-    .admin-btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
-    .adm-btn {
-      font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); cursor: pointer;
-    }
-    .adm-btn.blue { color: var(--blue); border-color: var(--blue-border); }
-    .adm-btn.gold { color: var(--gold); border-color: var(--gold-border); }
-    .adm-btn.green { color: var(--green); border-color: rgba(48,209,88,0.45); }
-    .adm-btn.red { color: var(--red); border-color: rgba(255,69,58,0.45); }
-    .adm-reply-box { display: none; gap: 6px; }
-    .adm-reply-box.open { display: flex; }
-
-    .load-more-mini {
-      display: none; width: 100%; margin-top: 10px; padding: 8px;
-      border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--blue); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .load-more-mini.show { display: block; }
-
-    /* Top Creators Card (Bottom Left of Sidebar — Mockup 1) */
-    .creators-card {
-      background: var(--dock-bg); border: 1px solid var(--border);
-      box-shadow: var(--specular), var(--shadow-card);
-      border-radius: 22px; padding: 15px;
-    }
-    .creators-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
-    .creators-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .creator-chip {
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      padding: 8px 4px; border-radius: 14px; border: 1px solid transparent;
-      background: transparent; cursor: pointer; font-family: inherit;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-    .creator-chip:hover { background: var(--surface-2); border-color: var(--border); }
-    .creator-ava {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #f5f5f7;
-      border: 1.5px solid rgba(212, 175, 106, 0.45);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-    .creator-handle-lbl {
-      display: inline-flex; align-items: center; gap: 3px; max-width: 100%;
-      font-size: 11px; font-weight: 700; color: var(--muted-2);
-    }
-    .creator-handle-lbl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    /* ==================== FLOATING MOBILE CTA (+ ارفع تصميمك) ==================== */
-    .mobile-fab {
-      display: none;
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 65;
-      height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
-      background: linear-gradient(90deg, #ff3b47 0%, #3d8de0 52%, #d4af6a 100%);
-      color: #ffffff; font-family: inherit; font-size: 14.5px; font-weight: 800;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 59, 71, 0.35);
-      cursor: pointer; align-items: center; gap: 8px; white-space: nowrap;
-    }
-    @media (max-width: 1023px) {
-      body[data-mobile-view="workshop"] .mobile-fab { display: inline-flex; }
-    }
-
-    /* ==================== INTERACTIVE MODALS (3D VIEWER & UPLOAD STUDIO) ==================== */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; z-index: 120;
-      background: rgba(3, 5, 9, 0.78);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      align-items: center; justify-content: center; padding: 16px;
-      overflow-y: auto;
-    }
-    .modal-bg.open { display: flex; }
-
-    .ws-modal {
-      width: 100%; max-width: 660px; max-height: 92dvh; overflow-y: auto;
-      background: var(--modal-bg);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.68), var(--specular);
-      border-radius: 24px; padding: 20px;
-      animation: modalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ws-modal.upload-modal { max-width: 560px; }
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.975); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 14px;
-    }
-    .modal-title-wrap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; min-width: 0; }
-    .modal-title { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.25; }
-    .modal-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .modal-pick-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 11px; border-radius: 999px;
-      background: linear-gradient(135deg, #eed08b 0%, #c89a4a 100%);
-      color: #161005; font-size: 11.5px; font-weight: 800;
-    }
-    .modal-x {
-      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted-2);
-      cursor: pointer; display: grid; place-items: center; font-size: 16px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .modal-x:hover { background: var(--surface-3); color: var(--ink); }
-
-    /* 3D Interactive Stage (Mockup 2 Left) */
-    .stage-3d {
-      position: relative; width: 100%; height: 350px; border-radius: 18px;
-      background: var(--stage-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden; margin-bottom: 14px;
-    }
-    @media (max-width: 560px) { .stage-3d { height: 270px; } }
-    .stage-3d model-viewer {
-      width: 100%; height: 100%; background: transparent;
-      --poster-color: transparent;
-    }
-    .stage-img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-    }
-    .stage-360-btn {
-      position: absolute; top: 12px; inset-inline-end: 12px; z-index: 6;
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 32px; padding: 0 12px; border-radius: 999px;
-      background: rgba(14, 17, 24, 0.78); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2); color: #f5f5f7;
-      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .stage-360-btn.on { border-color: var(--blue-border); color: #7cc0ff; }
-    .stage-tools-left {
-      position: absolute; top: 12px; inset-inline-start: 12px; z-index: 6;
-      display: flex; flex-direction: column; gap: 7px;
-    }
-    .stage-tool-btn {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: rgba(14, 17, 24, 0.78); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18); color: #f5f5f7;
-      cursor: pointer; display: grid; place-items: center;
-    }
-    .stage-tool-btn:hover { border-color: var(--blue-border); color: #7cc0ff; }
-    .stage-spec-badge {
-      position: absolute; bottom: 12px; inset-inline-start: 12px; z-index: 6;
-      padding: 4px 11px; border-radius: 999px;
-      background: rgba(10, 12, 18, 0.82); border: 1px solid rgba(255,255,255,0.16);
-      color: #d8dce8; font-size: 11.5px; font-weight: 700;
-    }
-    .orbit-ring-deco {
-      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-      width: 170px; height: 30px; pointer-events: none; z-index: 3; opacity: 0.7;
-    }
-
-    .detail-creator-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 10px;
-    }
-    .detail-creator-info { display: flex; align-items: center; gap: 9px; }
-    .detail-desc {
-      font-size: 13.5px; line-height: 1.66; color: var(--muted-2); margin-bottom: 14px;
-    }
-
-    .detail-actions {
-      display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .btn-dl-primary {
-      flex: 1.4; min-width: 185px; height: 44px; padding: 0 18px; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, #ff3b47 0%, #006be0 100%);
-      color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 8px 24px rgba(255, 59, 71, 0.36);
-    }
-    .btn-dl-primary:hover { background: linear-gradient(135deg, #2d9aff 0%, #ff3b47 100%); }
-    .btn-like-modal {
-      height: 44px; padding: 0 16px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ink);
-      font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-    .btn-like-modal.liked { border-color: rgba(255, 79, 121, 0.55); background: rgba(255, 79, 121, 0.14); color: #ff6b90; }
-    .btn-gold-pick {
-      height: 44px; padding: 0 15px; border-radius: 12px; border: none;
-      background: linear-gradient(135deg, #ebd089 0%, #c69a47 100%);
-      color: #161005; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-report-modal {
-      height: 44px; padding: 0 13px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px; transition: all 0.18s ease;
-    }
-    .btn-report-modal:hover { border-color: rgba(255, 69, 58, 0.5); color: var(--red); background: var(--red-soft); }
-
-    /* Anti-Selfie / Workshop Rules Warning Banner inside Upload Modal */
-    .up-rules-banner {
-      display: flex; align-items: flex-start; gap: 9px;
-      background: linear-gradient(135deg, rgba(255, 69, 58, 0.12) 0%, rgba(212, 175, 106, 0.1) 100%);
-      border: 1px solid rgba(255, 69, 58, 0.38);
-      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
-      font-size: 12px; line-height: 1.55; color: var(--ink);
-    }
-    .up-rules-banner b { color: #ff8a80; }
-    .dz-hint-cat {
-      margin-top: 7px; font-size: 11.5px; font-weight: 600; color: var(--gold-bright);
-    }
-
-    /* Admin Pending Moderation Queue Modal */
-    .pending-list { display: flex; flex-direction: column; gap: 11px; max-height: 66vh; overflow-y: auto; padding-inline-end: 2px; }
-    .pending-card {
-      display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px;
-      background: var(--surface-2); border: 1px solid var(--border-strong);
-      border-radius: 16px; padding: 11px; align-items: start;
-    }
-    @media (max-width: 520px) { .pending-card { grid-template-columns: 1fr; } }
-    .pending-thumb {
-      width: 100%; aspect-ratio: 16 / 11; border-radius: 10px; overflow: hidden;
-      background: #0b0d12; display: grid; place-items: center; border: 1px solid var(--border);
-    }
-    .pending-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .pending-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-    /* Comments inside Detail Modal */
-    .comments-box {
-      border-top: 1px solid var(--border); padding-top: 14px;
-    }
-    .comments-head { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; max-height: 210px; overflow-y: auto; }
-    .comment-item {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 9px 12px; font-size: 12.8px;
-    }
-    .comment-item.dev { background: var(--dev-bg); border-color: var(--dev-border); }
-    .comment-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; font-size: 11.5px; }
-    .comment-form { display: grid; grid-template-columns: 125px minmax(0, 1fr) auto; gap: 7px; }
-    @media (max-width: 560px) { .comment-form { grid-template-columns: minmax(0, 1fr); } }
-
-    /* ==================== UPLOAD STUDIO MODAL (Mockup 2 Right) ==================== */
-    .dropzone {
-      border: 1.8px dashed rgba(255, 59, 71, 0.45);
-      background: linear-gradient(180deg, rgba(255, 59, 71, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border-radius: 18px; padding: 24px 16px; text-align: center; cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-      margin-bottom: 12px;
-    }
-    .dropzone.dragover, .dropzone:hover {
-      border-color: var(--blue); background: rgba(255, 59, 71, 0.11);
-    }
-    .dz-ico {
-      width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 14px;
-      background: var(--blue-soft); color: var(--blue);
-      display: grid; place-items: center;
-    }
-    .dz-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .dz-fmts { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
-    .dz-fmt {
-      font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 700;
-      padding: 3px 9px; border-radius: 8px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted-2);
-    }
-    .dz-selected {
-      margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--green);
-      display: none;
-    }
-    .dz-selected.show { display: block; }
-
-    /* Direct vs External Link Mode Bar */
-    .mode-switch {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 999px; padding: 4px; margin-bottom: 14px;
-    }
-    .mode-btn {
-      height: 36px; border-radius: 999px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-family: inherit;
-      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
-    }
-    .mode-btn.active {
-      background: var(--surface-3); border-color: var(--border-strong); color: var(--ink);
-    }
-
-    /* 6-Pill Clean Category Grid (2 rows x 3 cols) */
-    .up-cat-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-    .up-cat-pill {
-      height: 40px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--muted-2); font-family: inherit; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.18s ease;
-    }
-    .up-cat-pill:hover { border-color: var(--border-strong); color: var(--ink); }
-    .up-cat-pill.active {
-      background: var(--blue-soft); border-color: var(--blue); color: var(--blue);
-      box-shadow: 0 0 0 1px var(--blue-border);
-    }
-
-    .up-field { margin-bottom: 11px; }
-    .up-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--muted-2); margin-bottom: 5px; }
-    .up-row-cover { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 10px; align-items: end; margin-bottom: 11px; }
-    .cover-pick-box {
-      height: 64px; border-radius: 12px; border: 1.5px dashed var(--border-strong);
-      background: var(--surface-2); cursor: pointer; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; padding: 4px;
-      position: relative;
-    }
-    .cover-pick-box:hover { border-color: var(--gold-border); color: var(--gold); }
-    .cover-pick-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-    .up-progress {
-      display: none; width: 100%; height: 7px; border-radius: 999px;
-      background: var(--surface-2); overflow: hidden; margin-bottom: 10px;
-    }
-    .up-progress.show { display: block; }
-    .up-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--gold)); transition: width 0.2s ease; }
-
-    /* Signature Full-Width Champagne Gold Publish Button */
-    .btn-publish-gold {
-      width: 100%; height: 48px; border-radius: 14px; border: none;
-      background: linear-gradient(135deg, #eccd86 0%, #c69845 100%);
-      color: #161005; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(212, 175, 106, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-      transition: transform 0.16s ease, filter 0.18s ease;
-    }
-    .btn-publish-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
-    .btn-publish-gold:disabled { opacity: 0.6; cursor: wait; transform: none; }
-
-    /* Skeleton & Empty */
-    .skel-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
-    }
-    .skel {
-      background: linear-gradient(90deg, var(--shimmer-1) 25%, var(--shimmer-2) 50%, var(--shimmer-1) 75%);
-      background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-    .empty-state {
-      grid-column: 1 / -1; text-align: center; padding: 40px 18px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      color: var(--muted); font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px;
-    }
-
-    /* Adsterra Clean Framed Slots (Preserved Non-Intrusively Below Grid) */
-    .ad-slot {
-      width: 100%; margin: 22px auto 6px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      display: flex; align-items: center; justify-content: center; flex-direction: column;
-      padding: 8px 10px; overflow: hidden; transition: opacity 0.28s ease;
-    }
-    .ad-slot::before {
-      content: attr(data-label); font-size: 10px; font-weight: 600; color: var(--muted); opacity: 0.6; margin-bottom: 4px;
-    }
-    .ad-slot iframe { max-width: 100%; border: 0; display: block; border-radius: 8px; }
-    .ad-slot.ad-pending { min-height: 0 !important; max-height: 0; padding: 0; margin: 0 auto; border-width: 0; opacity: 0; pointer-events: none; }
-    .ad-slot.ad-pending::before { display: none; }
-    .ad-slot.ad-collapsed { display: none !important; }
-
-    /* Footer */
-    .footer {
-      margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
-    }
-    .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .soc-pill, .admin-trigger {
-      background: var(--surface); border: 1px solid var(--border); color: var(--ink);
-      padding: 8px 16px; border-radius: 999px; text-decoration: none;
-      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-    .soc-pill:hover { background: var(--surface-2); border-color: var(--border-strong); }
-    .admin-trigger { color: var(--muted); font-size: 11.5px; background: transparent; }
-
-    /* Small Admin Modal */
-    .admin-modal-card {
-      width: 100%; max-width: 390px; background: var(--modal-bg);
-      border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);
-      border-radius: 22px; padding: 22px;
-    }
-    .admin-modal-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; }
-    .admin-modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.55; }
-    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
-    .modal-actions button {
-      flex: 1; padding: 10px; border-radius: 999px; border: none;
-      font-family: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ink);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); z-index: 200; display: none;
-      max-width: 92vw; text-align: center;
-    }
-    .toast.show { display: block; }
-  </style>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/reskin.css" />
+  <link rel="stylesheet" href="./assets/bedo3.css" />
+  <link rel="stylesheet" href="./assets/page-community.css" />
+  <script src="./assets/bedo3.js" defer></script>
+  <script src="./assets/page-extras.js" defer></script>
 </head>
-<body data-mobile-view="workshop">
+<body class="pg-cm" data-mobile-view="workshop" data-count="#pollTotalLbl">
 
-  <!-- FROSTED GLOBAL NAVBAR (Matches Mockup 1 100%) -->
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="./index.html">
-        <span class="bg-mark" id="secretLogo">BG</span>
-        <span>Bedo Gaming</span>
-      </a>
-      <nav class="nav-links" aria-label="Main Navigation">
+  <a class="skip" href="#main" data-ar="تخطّى للمحتوى" data-en="Skip to content">تخطّى للمحتوى</a>
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="b-brand" href="./index.html"><img id="secretLogo" src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="ltr">Bedo Gaming</span></a>
+      <nav class="b-links" id="mainNav" aria-label="Main Navigation">
         <a href="./index.html" id="n-home">الرئيسية</a>
         <a href="./library.html" id="n-lib">المكتبة</a>
-        <a href="./community.html" class="active" id="n-comm">الورشة والمجتمع</a>
+        <a href="./community.html" id="n-comm">الورشة والمجتمع</a>
+        <a href="./links.html" data-ar="الروابط" data-en="Links">الروابط</a>
+        <a href="./support.html" data-ar="الدعم" data-en="Support">الدعم</a>
         <a href="https://vip.bedogaming.com" target="_blank" rel="noopener" class="vip-link" id="n-vip">VIP</a>
       </nav>
-      <div class="nav-actions">
-        <a class="dl-nav-pill" href="./download.html?id=1" id="n-dl-pill">تحميل v11.2.0</a>
-        <div class="nav-pill-group">
-          <button class="icon-pill" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme" title="Dark / Light">
-            <svg id="themeIco" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </button>
-          <button class="lang-pill" id="langBtn" onclick="toggleLang()">AR / EN</button>
-        </div>
+      <div class="b-tools">
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme" title="Dark / Light">
+          <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <button class="icon-btn lang-pill" id="langBtn" type="button" onclick="toggleLang()">AR / EN</button>
+        <a class="btn btn--primary btn--sm dl-nav-pill" href="./download.html?id=1" id="n-dl-pill">تحميل v11.2.0</a>
+        <button class="icon-btn b-menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة" data-ar-label="القائمة" data-en-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
       </div>
     </div>
-    <div class="scroll-bar" id="scrollBar"></div>
+    <div class="scroll-bar" id="scrollBar" data-driven aria-hidden="true"></div>
   </header>
 
-  <!-- MOBILE APPLE SEGMENTED SWITCHER (< 1024px — Matches Mockup 3 100%) -->
-  <div class="mobile-hub-bar">
-    <div class="mobile-seg" role="tablist">
-      <button class="m-seg-btn active" id="mSegWorkshop" onclick="setMobileView('workshop')" role="tab">ورشة المبدعين</button>
-      <button class="m-seg-btn" id="mSegCommunity" onclick="setMobileView('community')" role="tab">
-        <span class="pulse-dot" style="width:7px;height:7px;"></span>
-        <span id="mSegCommTxt">المجتمع الحي</span>
-      </button>
-    </div>
-    <div class="mobile-quick-links">
-      <a href="./index.html" id="mq-home">الرئيسية</a>
-      <span>•</span>
-      <a href="./library.html" id="mq-lib">المكتبة</a>
-      <span>•</span>
-      <a href="./download.html?id=1" id="mq-dl">تحميل v11.2.0</a>
-      <span>•</span>
-      <a href="https://vip.bedogaming.com" target="_blank" rel="noopener" class="vip-link">VIP</a>
-    </div>
-  </div>
-
-  <main class="wrap">
-    <!-- ADMIN ACTIVE BAR -->
-    <div class="admin-bar" id="adminBar">
-      <span>🛡️ وضع المطور (Bedo Gaming) مفعل — تحكم كامل بالورشة والمجتمع</span>
-      <div class="admin-bar-actions">
-        <button class="adm-pending-btn" id="admPendingBtn" onclick="openPendingModal()">🛡️ مراجعة المعلّق (<span id="admPendingCnt">0</span>)</button>
-        <button class="adm-mode-btn" id="admModModeBtn" onclick="toggleWorkshopModMode()">🔒 مراجعة الصور: مفعّلة</button>
-        <button onclick="logoutAdmin()">خروج</button>
+  <main id="main">
+    <!-- 1. Hero: the workshop name + upload, over the floodlights -->
+    <section class="cm-hero" data-enter>
+      <div class="cm-hero__media" aria-hidden="true">
+        <img src="./assets/img/floodlight-rush.jpg" alt="" width="1600" height="1138" fetchpriority="high" />
+        <span class="cm-beams"><i></i><i></i><i></i></span>
       </div>
-    </div>
-
-    <!-- MAIN 2-COLUMN ASYMMETRIC HUB (RTL: Right 72% Workshop | Left 28% Live Community Dock) -->
-    <div class="hub-grid">
-
-      <!-- ==================== RIGHT MAIN COLUMN: CREATOR WORKSHOP ==================== -->
-      <section class="workshop-col" aria-label="Creator Workshop">
+      <div class="wrap cm-hero__body">
         <div class="ws-header">
           <div class="ws-title-box">
-            <h1 id="t-ws-title">ورشة المبدعين</h1>
-            <p id="t-ws-sub">شارك وحمّل الأوجه الـ 3D، الكروت، الأطقم، الشعارات والاستادات</p>
+            <p class="eyebrow lat enter" dir="ltr">Bedo Gaming Workshop</p>
+            <h1 id="t-ws-title" class="enter">ورشة المبدعين</h1>
+            <p id="t-ws-sub" class="enter">شارك وحمّل الأوجه الـ 3D، الكروت، الأطقم، الشعارات والاستادات</p>
           </div>
-          <button class="btn-upload-hero ws-upload-cta-desktop" onclick="openUploadModal()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span id="t-up-btn">ارفع تصميمك</span>
-          </button>
-        </div>
-
-        <!-- Category Filter Pills + Search -->
-        <div class="ws-toolbar">
-          <div class="cat-pills" id="wsCatPills" role="tablist">
-            <button class="cat-pill active" data-cat="all" onclick="setWsCategory('all')"><span data-i18n-cat="all">الكل</span> <span class="cnt" id="cnt-all"></span></button>
-            <button class="cat-pill" data-cat="face_3d" onclick="setWsCategory('face_3d')"><span data-i18n-cat="face_3d">أوجه 3D</span> <span class="cnt" id="cnt-face_3d"></span></button>
-            <button class="cat-pill" data-cat="card" onclick="setWsCategory('card')"><span data-i18n-cat="card">كروت لاعبين</span> <span class="cnt" id="cnt-card"></span></button>
-            <button class="cat-pill" data-cat="kit" onclick="setWsCategory('kit')"><span data-i18n-cat="kit">أطقم</span> <span class="cnt" id="cnt-kit"></span></button>
-            <button class="cat-pill" data-cat="emblem" onclick="setWsCategory('emblem')"><span data-i18n-cat="emblem">شعارات</span> <span class="cnt" id="cnt-emblem"></span></button>
-            <button class="cat-pill" data-cat="stadium" onclick="setWsCategory('stadium')"><span data-i18n-cat="stadium">استادات</span> <span class="cnt" id="cnt-stadium"></span></button>
-            <button class="cat-pill" data-cat="ui" onclick="setWsCategory('ui')"><span data-i18n-cat="ui">سكوربورد وصور</span> <span class="cnt" id="cnt-ui"></span></button>
-          </div>
-          <div class="ws-search-row">
-            <div class="ws-search-box">
-              <input class="ws-search-inp" id="wsSearchInp" placeholder="ابحث في الورشة..." oninput="onWsSearchInput()" />
-              <svg class="ws-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </div>
-            <button type="button" class="ws-newest-btn" id="wsNewestBtn" onclick="toggleWsNewest()">
-              <span>🕒</span>
-              <span id="t-ws-newest">أحدث المنشورات</span>
+          <div class="cm-hero__cta enter">
+            <button class="btn-upload-hero ws-upload-cta-desktop" onclick="openUploadModal()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span id="t-up-btn">ارفع تصميمك</span>
             </button>
-            <select class="ws-sort-sel" id="wsSortSel" onchange="onWsSortChange()" aria-label="Sort">
-              <option value="latest" id="opt-latest">اختيار بدر والأحدث</option>
-              <option value="newest" id="opt-newest">الأحدث الآن (بدون تثبيت)</option>
-              <option value="popular" id="opt-popular">الأكثر تحميلاً</option>
-              <option value="liked" id="opt-liked">الأكثر إعجاباً</option>
-            </select>
+            <a class="link-arrow cm-hero__link" href="#hub" data-ar="شوف أحدث الأعمال" data-en="See the latest work">شوف أحدث الأعمال</a>
           </div>
         </div>
-
-        <!-- 3-Column Asset Grid -->
-        <div class="ws-grid" id="wsGrid"></div>
-
-        <!-- Clean Framed Adsterra Banner Below Workshop Showcase -->
-        <div class="ad-slot ad-pending" id="ad-top" data-label="Sponsored"></div>
-      </section>
-
-      <!-- ==================== LEFT SIDEBAR: DOCKED LIVE COMMUNITY ==================== -->
-      <aside class="comm-col" aria-label="Live Community Hub">
-        <div class="comm-dock">
-          <div class="dock-head">
-            <div class="dock-title">
-              <span id="t-dock-title">المجتمع الحي</span>
-              <span class="pulse-dot"></span>
-            </div>
-            <span class="dock-rating num" id="ratingPill">5.0 ★</span>
-          </div>
-
-          <!-- LIVE THURSDAY POLL WIDGET (Real D1 /api/poll/thursday_workshop_v1) -->
-          <div class="poll-box">
-            <div class="poll-head">
-              <span class="poll-title" id="t-poll-title">تصويت تحديث الخميس</span>
-              <span class="poll-total num" id="pollTotalLbl">0 صوت</span>
-            </div>
-            <button class="poll-opt" id="pollOpt-faces_3d" onclick="castThursdayVote('faces_3d')">
-              <div class="poll-opt-row">
-                <span id="t-poll-opt1">أوجه لاعبين 3D جديدة</span>
-                <span class="poll-pct blue num" id="pollPct-faces_3d">50%</span>
-              </div>
-              <div class="poll-track"><div class="poll-fill blue" id="pollBar-faces_3d" style="width:50%"></div></div>
-            </button>
-            <button class="poll-opt" id="pollOpt-kits_2627" onclick="castThursdayVote('kits_2627')">
-              <div class="poll-opt-row">
-                <span id="t-poll-opt2">أطقم 26/27 وشعارات HD</span>
-                <span class="poll-pct gold num" id="pollPct-kits_2627">50%</span>
-              </div>
-              <div class="poll-track"><div class="poll-fill gold" id="pollBar-kits_2627" style="width:50%"></div></div>
-            </button>
-          </div>
-
-          <!-- Quick Composer Trigger -->
-          <button class="quick-compose-btn" onclick="toggleComposer()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span id="t-quick-compose">اكتب اقتراحك أو مشاركتك</span>
-          </button>
-
-          <!-- Collapsible Community Post Composer -->
-          <div class="dock-composer" id="composerBox">
-            <div class="type-row">
-              <button type="button" class="type-btn active" id="ft-idea" onclick="setFormType('idea')">اقتراح</button>
-              <button type="button" class="type-btn" id="ft-review" onclick="setFormType('review')">تقييم</button>
-              <button type="button" class="type-btn" id="ft-bug" onclick="setFormType('bug')">مشكلة</button>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px;">
-              <input class="inp" id="inpName" maxlength="40" placeholder="اسمك" />
-              <input class="inp" id="inpDevice" maxlength="45" placeholder="موبايلك (اختياري)" />
-            </div>
-            <div class="rating-row" id="ratingRow">
-              <span id="t-pick-stars">تقييمك:</span>
-              <div class="stars-picker" id="starsPicker"></div>
-            </div>
-            <textarea class="txt" id="inpBody" maxlength="800" placeholder="اكتب الإضافة أو الباكدج اللي نفسك ينزل في تحديث الخميس..."></textarea>
-            <button class="dock-submit-btn" id="submitBtn" onclick="submitPost()">نشر الآن</button>
-            <div class="form-msg" id="formMsg"></div>
-          </div>
-
-          <!-- Community Feed Tabs + Latest Posts Sort Bar -->
-          <div class="dock-tabs">
-            <button class="dock-tab active" id="tab-all" onclick="switchTab('all')">الكل</button>
-            <button class="dock-tab" id="tab-idea" onclick="switchTab('idea')">اقتراحات</button>
-            <button class="dock-tab" id="tab-review" onclick="switchTab('review')">تقييمات</button>
-            <button class="dock-tab" id="tab-bug" onclick="switchTab('bug')">مشاكل</button>
-          </div>
-          <div class="dock-sort-bar" role="group" aria-label="Sort Community Posts">
-            <button type="button" class="dock-sort-btn active" id="commSortNewBtn" onclick="setCommSort('newest')">
-              <span>🕒</span><span id="t-comm-newest">أحدث المنشورات</span>
-            </button>
-            <button type="button" class="dock-sort-btn" id="commSortTopBtn" onclick="setCommSort('top')">
-              <span>🔥</span><span id="t-comm-top">الأعلى تصويتاً</span>
-            </button>
-          </div>
-
-          <!-- Community Posts Stream -->
-          <div class="dock-feed" id="commFeed"></div>
-          <button class="load-more-mini" id="loadMoreBtn" onclick="loadMore()">عرض المزيد من المشاركات</button>
-        </div>
-
-        <!-- TOP CREATORS LEADERBOARD CARD (Matches Mockup 1 Bottom Left) -->
-        <div class="creators-card">
-          <div class="creators-title" id="t-top-creators">أفضل المبدعين</div>
-          <div class="creators-row" id="topCreatorsRow"></div>
-        </div>
-      </aside>
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-      <div class="socials">
-        <a class="soc-pill" href="./index.html" id="t-foot-dl">تحميل Bedo Gaming 2027</a>
-        <a class="soc-pill" href="./library.html" id="t-foot-lib">المكتبة والتحميلات</a>
-        <a class="soc-pill" href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener">Telegram</a>
-        <a class="soc-pill" href="https://youtube.com/@bedo_gaming233?si=HtS3TzfZPx385JX2" target="_blank" rel="noopener">YouTube</a>
       </div>
-      <button class="admin-trigger" onclick="openAdminModal()">دخول المطور (Admin)</button>
-    </footer>
+    </section>
+
+    <div class="wrap cm-main" id="hub">
+      <!-- MOBILE SEGMENTED SWITCHER (< 1024px) -->
+      <div class="mobile-hub-bar">
+        <div class="mobile-seg" role="tablist">
+          <button class="m-seg-btn active" id="mSegWorkshop" onclick="setMobileView('workshop')" role="tab">ورشة المبدعين</button>
+          <button class="m-seg-btn" id="mSegCommunity" onclick="setMobileView('community')" role="tab">
+            <span class="pulse-dot" style="width:7px;height:7px;"></span>
+            <span id="mSegCommTxt">المجتمع الحي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN ACTIVE BAR -->
+      <div class="admin-bar" id="adminBar">
+        <span>🛡️ وضع المطور (Bedo Gaming) مفعل — تحكم كامل بالورشة والمجتمع</span>
+        <div class="admin-bar-actions">
+          <button class="adm-pending-btn" id="admPendingBtn" onclick="openPendingModal()">🛡️ مراجعة المعلّق (<span id="admPendingCnt">0</span>)</button>
+          <button class="adm-mode-btn" id="admModModeBtn" onclick="toggleWorkshopModMode()">🔒 مراجعة الصور: مفعّلة</button>
+          <button onclick="logoutAdmin()">خروج</button>
+        </div>
+      </div>
+
+      <!-- MAIN 2-COLUMN HUB (Workshop | Live Community Dock) -->
+      <div class="hub-grid">
+
+        <!-- ==================== MAIN COLUMN: CREATOR WORKSHOP ==================== -->
+        <section class="workshop-col" aria-label="Creator Workshop">
+          <!-- Category Filter Pills + Search -->
+          <div class="ws-toolbar">
+            <div class="cat-pills" id="wsCatPills" role="tablist">
+              <button class="cat-pill active" data-cat="all" onclick="setWsCategory('all')"><span data-i18n-cat="all">الكل</span> <span class="cnt" id="cnt-all"></span></button>
+              <button class="cat-pill" data-cat="face_3d" onclick="setWsCategory('face_3d')"><span data-i18n-cat="face_3d">أوجه 3D</span> <span class="cnt" id="cnt-face_3d"></span></button>
+              <button class="cat-pill" data-cat="card" onclick="setWsCategory('card')"><span data-i18n-cat="card">كروت لاعبين</span> <span class="cnt" id="cnt-card"></span></button>
+              <button class="cat-pill" data-cat="kit" onclick="setWsCategory('kit')"><span data-i18n-cat="kit">أطقم</span> <span class="cnt" id="cnt-kit"></span></button>
+              <button class="cat-pill" data-cat="emblem" onclick="setWsCategory('emblem')"><span data-i18n-cat="emblem">شعارات</span> <span class="cnt" id="cnt-emblem"></span></button>
+              <button class="cat-pill" data-cat="stadium" onclick="setWsCategory('stadium')"><span data-i18n-cat="stadium">استادات</span> <span class="cnt" id="cnt-stadium"></span></button>
+              <button class="cat-pill" data-cat="ui" onclick="setWsCategory('ui')"><span data-i18n-cat="ui">سكوربورد وصور</span> <span class="cnt" id="cnt-ui"></span></button>
+            </div>
+            <div class="ws-search-row">
+              <div class="ws-search-box">
+                <input class="ws-search-inp" id="wsSearchInp" placeholder="ابحث في الورشة..." oninput="onWsSearchInput()" aria-label="Search" />
+                <svg class="ws-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </div>
+              <button type="button" class="ws-newest-btn" id="wsNewestBtn" onclick="toggleWsNewest()">
+                <span>🕒</span>
+                <span id="t-ws-newest">أحدث المنشورات</span>
+              </button>
+              <select class="ws-sort-sel" id="wsSortSel" onchange="onWsSortChange()" aria-label="Sort">
+                <option value="latest" id="opt-latest">اختيار بدر والأحدث</option>
+                <option value="newest" id="opt-newest">الأحدث الآن (بدون تثبيت)</option>
+                <option value="popular" id="opt-popular">الأكثر تحميلاً</option>
+                <option value="liked" id="opt-liked">الأكثر إعجاباً</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3-Column Asset Grid -->
+          <div class="ws-grid" id="wsGrid"></div>
+
+          <!-- Framed Adsterra Banner Below Workshop Showcase -->
+          <div class="ad-slot ad-pending" id="ad-top" data-label="Sponsored"></div>
+        </section>
+
+        <!-- ==================== SIDEBAR: DOCKED LIVE COMMUNITY ==================== -->
+        <aside class="comm-col" aria-label="Live Community Hub">
+          <div class="comm-dock">
+            <div class="dock-head">
+              <div class="dock-title">
+                <span id="t-dock-title">المجتمع الحي</span>
+                <span class="pulse-dot"></span>
+              </div>
+              <span class="dock-rating num" id="ratingPill">5.0 ★</span>
+            </div>
+
+            <!-- LIVE THURSDAY POLL WIDGET -->
+            <div class="poll-box">
+              <div class="poll-head">
+                <span class="poll-title" id="t-poll-title">تصويت تحديث الخميس</span>
+                <span class="poll-total num" id="pollTotalLbl">0 صوت</span>
+              </div>
+              <button class="poll-opt" id="pollOpt-faces_3d" onclick="castThursdayVote('faces_3d')">
+                <div class="poll-opt-row">
+                  <span id="t-poll-opt1">أوجه لاعبين 3D جديدة</span>
+                  <span class="poll-pct blue num" id="pollPct-faces_3d">50%</span>
+                </div>
+                <div class="poll-track"><div class="poll-fill blue" id="pollBar-faces_3d" style="width:50%"></div></div>
+              </button>
+              <button class="poll-opt" id="pollOpt-kits_2627" onclick="castThursdayVote('kits_2627')">
+                <div class="poll-opt-row">
+                  <span id="t-poll-opt2">أطقم 26/27 وشعارات HD</span>
+                  <span class="poll-pct gold num" id="pollPct-kits_2627">50%</span>
+                </div>
+                <div class="poll-track"><div class="poll-fill gold" id="pollBar-kits_2627" style="width:50%"></div></div>
+              </button>
+            </div>
+
+            <!-- Quick Composer Trigger -->
+            <button class="quick-compose-btn" onclick="toggleComposer()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span id="t-quick-compose">اكتب اقتراحك أو مشاركتك</span>
+            </button>
+
+            <!-- Collapsible Community Post Composer -->
+            <div class="dock-composer" id="composerBox">
+              <div class="type-row">
+                <button type="button" class="type-btn active" id="ft-idea" onclick="setFormType('idea')">اقتراح</button>
+                <button type="button" class="type-btn" id="ft-review" onclick="setFormType('review')">تقييم</button>
+                <button type="button" class="type-btn" id="ft-bug" onclick="setFormType('bug')">مشكلة</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px;">
+                <input class="inp" id="inpName" maxlength="40" placeholder="اسمك" aria-label="Name" />
+                <input class="inp" id="inpDevice" maxlength="45" placeholder="موبايلك (اختياري)" aria-label="Device" />
+              </div>
+              <div class="rating-row" id="ratingRow">
+                <span id="t-pick-stars">تقييمك:</span>
+                <div class="stars-picker" id="starsPicker"></div>
+              </div>
+              <textarea class="txt" id="inpBody" maxlength="800" placeholder="اكتب الإضافة أو الباكدج اللي نفسك ينزل في تحديث الخميس..." aria-label="Post"></textarea>
+              <button class="dock-submit-btn" id="submitBtn" onclick="submitPost()">نشر الآن</button>
+              <div class="form-msg" id="formMsg"></div>
+            </div>
+
+            <!-- Community Feed Tabs + Latest Posts Sort Bar -->
+            <div class="dock-tabs">
+              <button class="dock-tab active" id="tab-all" onclick="switchTab('all')">الكل</button>
+              <button class="dock-tab" id="tab-idea" onclick="switchTab('idea')">اقتراحات</button>
+              <button class="dock-tab" id="tab-review" onclick="switchTab('review')">تقييمات</button>
+              <button class="dock-tab" id="tab-bug" onclick="switchTab('bug')">مشاكل</button>
+            </div>
+            <div class="dock-sort-bar" role="group" aria-label="Sort Community Posts">
+              <button type="button" class="dock-sort-btn active" id="commSortNewBtn" onclick="setCommSort('newest')">
+                <span>🕒</span><span id="t-comm-newest">أحدث المنشورات</span>
+              </button>
+              <button type="button" class="dock-sort-btn" id="commSortTopBtn" onclick="setCommSort('top')">
+                <span>🔥</span><span id="t-comm-top">الأعلى تصويتاً</span>
+              </button>
+            </div>
+
+            <!-- Community Posts Stream -->
+            <div class="dock-feed" id="commFeed"></div>
+            <button class="load-more-mini" id="loadMoreBtn" onclick="loadMore()">عرض المزيد من المشاركات</button>
+          </div>
+
+          <!-- TOP CREATORS LEADERBOARD CARD -->
+          <div class="creators-card">
+            <div class="creators-title" id="t-top-creators">أفضل المبدعين</div>
+            <div class="creators-row" id="topCreatorsRow"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
   </main>
 
-  <!-- FLOATING MOBILE CTA (Mockup 3 Bottom) -->
+  <footer class="b-foot">
+    <div class="wrap">
+      <div class="b-foot__top">
+        <p class="b-foot__word" dir="ltr">Bedo Gaming</p>
+        <p class="muted" data-ar="تحديث جديد كل خميس." data-en="A new update every Thursday.">تحديث جديد كل خميس.</p>
+      </div>
+      <div class="b-foot__cols">
+        <div>
+          <h3 data-ar="الموقع" data-en="Site">الموقع</h3>
+          <ul>
+            <li><a href="./index.html" id="mq-home">الرئيسية</a></li>
+            <li><a href="./library.html" id="t-foot-lib">المكتبة والتحميلات</a></li>
+            <li><a href="./library.html" id="mq-lib" class="cm-dup">المكتبة</a></li>
+            <li><a href="./links.html" data-ar="كل الروابط" data-en="All links">كل الروابط</a></li>
+            <li><a href="./support.html" data-ar="الدعم" data-en="Support">الدعم</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-ar="التطبيق" data-en="The app">التطبيق</h3>
+          <ul>
+            <li><a href="./index.html" id="t-foot-dl">تحميل Bedo Gaming 2027</a></li>
+            <li><a href="./download.html?id=1" id="mq-dl">تحميل v11.2.0</a></li>
+            <li><a href="https://vip.bedogaming.com" target="_blank" rel="noopener" class="vip-link">VIP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-ar="تابعنا" data-en="Follow">تابعنا</h3>
+          <ul>
+            <li><a href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com/@bedo_gaming233?si=HtS3TzfZPx385JX2" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="b-foot__credit" dir="ltr">Photo: floodlight-rush via Unsplash (Unsplash License).</p>
+      <button class="admin-trigger" onclick="openAdminModal()">دخول المطور (Admin)</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING MOBILE CTA -->
   <button class="mobile-fab" onclick="openUploadModal()">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
     <span id="t-fab-up">ارفع تصميمك</span>
   </button>
 

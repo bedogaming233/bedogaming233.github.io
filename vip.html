@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" class="vip" data-type="software">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,276 +9,266 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="gaming" />
+  <meta name="description" content="بوابة Bedo VIP: اكتب كود الـ VIP المدفوع وحمّل التطبيق الموحّد Build 30 من غير إعلانات جوه اللعبة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/img/stadium-night.jpg" />
   <!-- ADSTERRA POPUNDER (Website download portal only — 0% in-game ads for VIP!) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
-  <style>
-    :root {
-      --bg: #050507;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212,175,106,0.16), transparent 62%),
-                 radial-gradient(ellipse 55% 35% at 15% 15%, rgba(255,59,71,0.08), transparent 60%);
-      --surface: #111115;
-      --surface-2: #18181f;
-      --surface-3: #22222b;
-      --border: rgba(255,255,255,0.09);
-      --gold: #e2be78;
-      --gold-deep: #c59843;
-      --gold-soft: rgba(212,175,106,0.14);
-      --gold-border: rgba(212,175,106,0.42);
-      --ink: #f5f5f7;
-      --muted: #9898a6;
-      --blue: #ff3b47;
-      --green: #30d158;
-      --green-soft: rgba(48,209,88,0.14);
-      --green-border: rgba(48,209,88,0.42);
-      --red: #ff453a;
-      --red-soft: rgba(255,69,58,0.14);
-      --red-border: rgba(255,69,58,0.42);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      background-image: var(--bg-grad);
-      color: var(--ink);
-      min-height: 100dvh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .num { font-family: "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
-    .nav {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(10,10,14,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 780px; margin: 0 auto; height: 56px; padding: 0 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; color: var(--ink); text-decoration: none; }
-    .mark {
-      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #f3d285, #b88732); color: #09090b;
-      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 11px;
-    }
-    .lang-btn {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-border);
-      background: var(--gold-soft); color: var(--gold); font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 22px 16px 64px; }
-    .hero { text-align: center; margin-bottom: 18px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px;
-      background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold);
-      font-size: 12px; font-weight: 700; margin-bottom: 10px;
-    }
-    h1 {
-      font-size: clamp(22px, 4.5vw, 31px); font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 30%, #f3d285 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
-    }
-    .sub { color: var(--muted); font-size: 14px; max-width: 560px; margin: 0 auto; }
-    .card {
-      background: var(--surface); border: 1px solid var(--gold-border); border-radius: 22px;
-      padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
-      margin-bottom: 18px;
-    }
-    .label { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 8px; display: block; }
-    .inp-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .code-inp {
-      flex: 1 1 220px; height: 48px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.16);
-      background: var(--surface-2); color: #fff; font-family: "Plus Jakarta Sans", monospace;
-      font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0 16px; outline: none; direction: ltr; text-align: center;
-    }
-    .code-inp:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,106,0.18); }
-    .btn-gold {
-      height: 48px; padding: 0 22px; border: none; border-radius: 13px; cursor: pointer;
-      background: linear-gradient(135deg, #f6d58e, #c8973f); color: #09090b;
-      font-family: inherit; font-size: 14.5px; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-gold:hover { transform: translateY(-1px); }
-    .btn-gold:disabled { opacity: 0.72; cursor: wait; transform: none; }
-    .btn-ghost {
-      height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 13px;
-      font-weight: 700; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .msg {
-      margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none;
-    }
-    .msg.err { display: block; background: var(--red-soft); border: 1px solid var(--red-border); color: #ff8e88; }
-    .msg.ok { display: block; background: var(--green-soft); border: 1px solid var(--green-border); color: #7ef29d; }
-    #vault-panel { display: none; }
-    .meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-    @media (max-width: 580px) { .meta-grid { grid-template-columns: 1fr; } }
-    .meta-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px;
-    }
-    .meta-box span { display: block; font-size: 11.5px; color: var(--muted); }
-    .meta-box b { font-size: 14px; color: var(--ink); font-weight: 700; }
-    .rel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .rel-title { font-size: 19px; font-weight: 800; color: #fff; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .tag {
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--gold);
-    }
-    .feat-list { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
-    .feat-list li {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 13px; font-size: 13.5px; color: #e8e8ee;
-    }
-    .dl-box {
-      display: flex; flex-direction: column; gap: 10px;
-      background: linear-gradient(135deg, rgba(212,175,106,0.12), rgba(48,209,88,0.08));
-      border: 1px solid var(--gold-border); border-radius: 16px; padding: 16px;
-    }
-    .dl-btn-big { width: 100%; height: 54px; font-size: 15.5px; }
-    .dl-progress-wrap {
-      display: none; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden;
-    }
-    .dl-progress-wrap.on { display: block; }
-    .dl-progress-bar {
-      height: 100%; width: 0%; border-radius: 999px;
-      background: linear-gradient(90deg, #f6d58e, #30d158); transition: width 0.9s linear;
-    }
-    .dl-direct-note {
-      display: none; text-align: center; font-size: 12.5px; color: #7ef29d; padding-top: 2px;
-    }
-    .dl-direct-note.on { display: block; }
-    .dl-direct-note a { color: var(--gold); font-weight: 700; text-decoration: underline; }
-    .steps-box {
-      margin-top: 6px; padding: 13px 15px; border-radius: 14px;
-      background: var(--surface-2); border: 1px solid var(--green-border);
-      font-size: 13px; color: #d7f7e0;
-    }
-    .warn-lock {
-      margin-top: 4px; padding: 11px 14px; border-radius: 12px;
-      background: rgba(255,196,70,0.08); border: 1px solid rgba(255,196,70,0.28);
-      font-size: 12.5px; color: #f6dc9c;
-    }
-    .foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 22px; }
-    .foot a { color: var(--gold); text-decoration: none; font-weight: 700; }
-
-    /* Luxury Gold-Bordered Website Download Ad Slots (Portal-Only — 0% In-Game Ads!) */
-    .ad-slot {
-      width: 100%; margin: 14px auto; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-direction: column;
-      padding: 8px 10px; overflow: hidden; transition: opacity 0.25s ease;
-    }
-    .ad-slot::before {
-      content: attr(data-label); font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
-      color: var(--muted); opacity: 0.65; margin-bottom: 4px;
-    }
-    .ad-slot iframe { max-width: 100%; border: 0; display: block; border-radius: 8px; }
-    .ad-slot.banner-top { min-height: 74px; }
-    @media (min-width: 760px) { .ad-slot.banner-top { min-height: 114px; } }
-    .ad-slot.banner-300 { min-height: 274px; margin: 4px auto 8px; background: rgba(17,17,22,0.85); }
-    .ad-slot.native-box { min-height: 78px; padding: 10px; }
-    .ad-slot.ad-pending { min-height: 0 !important; max-height: 0; padding: 0; margin: 0 auto; border-width: 0; opacity: 0; pointer-events: none; }
-    .ad-slot.ad-pending::before { display: none; }
-    .ad-slot.ad-collapsed { display: none !important; }
-  </style>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/reskin.css" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("bedo_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/bedo3.css" />
+  <link rel="stylesheet" href="./assets/page-vip.css" />
+  <script src="./assets/bedo3.js" defer></script>
+  <script src="./assets/page-motion.js" defer></script>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="https://bedogaming.com/" target="_blank" rel="noopener">
-        <span class="mark">VIP</span>
-        <span id="t-brand">Bedo Gaming • بوابة VIP الحصرية</span>
-      </a>
-      <button class="lang-btn" id="btn-lang" onclick="toggleLang()">EN</button>
-    </div>
-  </nav>
+  <!-- Bedo 3 / gaming, VIP (gold accent): hero = full-bleed stadium + words box + vault console; moment = giant-type-pass (#bernabeu) -->
+  <a class="skip" href="#main" id="skipLink">تخطّى للمحتوى</a>
 
-  <main class="wrap">
-    <header class="hero">
-      <div class="pill" id="t-pill">👑 اشتراك VIP مدفوع (ليس مجانياً) • 0% إعلانات داخل اللعبة</div>
-      <h1 id="t-h1">مركز تحديثات Bedo VIP الموحد</h1>
-      <p class="sub" id="t-sub">أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك (بدون أي إعلانات داخل اللعبة).</p>
-    </header>
-
-    <!-- WEBSITE-ONLY AD SLOT 1 (TOP BANNER) -->
-    <div class="ad-slot banner-top" id="ad-vip-top" data-label="Sponsored • يدعم سيرفرات Bedo VIP"></div>
-
-    <section class="card" id="auth-card">
-      <label class="label" for="vip-code" id="t-lbl">🔑 أدخل كود الـ VIP الخاص بك (مثال: BEDO-XXXX-XXXX)</label>
-      <div class="inp-row">
-        <input id="vip-code" class="code-inp" type="text" placeholder="BEDO-XXXX-XXXX" maxlength="32" autocomplete="off" spellcheck="false" />
-        <button class="btn-gold" id="btn-unlock" onclick="unlockVault()">🔓 <span id="t-unlock">تحقق وافتح التحديث</span></button>
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="b-brand" href="./index.html"><img src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="auto" id="t-brand">Bedo Gaming • بوابة VIP الحصرية</span></a>
+      <nav class="b-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" dir="ltr">Football 2027</a>
+        <a href="./library.html" id="n-lib">المكتبة</a>
+        <a href="./community.html" id="n-comm">الورشة والمجتمع</a>
+        <a href="./links.html" id="n-links">الروابط</a>
+        <a href="./support.html" id="n-sup">الدعم</a>
+        <a href="./vip.html" id="n-vip">VIP</a>
+      </nav>
+      <div class="b-tools">
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button class="icon-btn" id="btn-lang" type="button" onclick="toggleLang()">EN</button>
+        <a class="btn btn--primary btn--sm" href="./buy-vip.html" id="n-buy">اشتري VIP</a>
+        <button class="icon-btn b-menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة" id="menuBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
       </div>
-      <div class="msg" id="auth-msg"></div>
-      <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,159,10,.09);border:1px solid rgba(255,159,10,.35);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-        <span style="font-size:12.8px;color:#ffd080;line-height:1.6;flex:1;min-width:220px;" id="t-no-code">⚠️ <b>تنويه مهم:</b> كود الـ VIP <b>اشتراك مدفوع بفلوس (وليس مجانياً!)</b> — داخل مصر <b>فودافون كاش فقط</b> (01036080766) وعالمياً USDT / PayPal:</span>
-        <a class="btn-gold" style="text-decoration:none;padding:9px 14px;font-size:13px;" href="./buy-vip.html" id="t-buy">💳 شراء كود VIP (فودافون كاش)</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero: the words, and the vault console where the code goes -->
+    <section class="b-hero vip-hero" id="vault" data-enter>
+      <div class="b-hero__media">
+        <img src="./assets/img/stadium-night.jpg" alt="استاد كورة بالليل والكشافات منورة على الملعب" width="2000" height="1333" fetchpriority="high" />
+      </div>
+      <div class="wrap vip-hero__grid">
+        <div class="b-hero__box">
+          <p class="eyebrow lat enter" dir="ltr">Bedo VIP</p>
+          <h1 class="shim enter" id="t-h1">مركز تحديثات Bedo VIP الموحد</h1>
+          <p class="chip enter" id="t-pill">👑 اشتراك VIP مدفوع (ليس مجانياً) • 0% إعلانات داخل اللعبة</p>
+          <p class="lead enter" id="t-sub">أدخل كود الـ VIP الخاص بك للوصول إلى التحديثات الحصرية قبل الجميع وتحميلها بسرعة كاملة ومربوطة بجهازك (بدون أي إعلانات داخل اللعبة).</p>
+        </div>
+
+        <div class="vault enter">
+          <section id="auth-card" aria-labelledby="t-lbl">
+            <label class="label" for="vip-code" id="t-lbl">🔑 أدخل كود الـ VIP الخاص بك (مثال: BEDO-XXXX-XXXX)</label>
+            <div class="inp-row">
+              <input id="vip-code" class="code-inp" type="text" placeholder="BEDO-XXXX-XXXX" maxlength="32" autocomplete="off" spellcheck="false" />
+              <button class="btn btn--primary" id="btn-unlock" type="button" onclick="unlockVault()">🔓 <span id="t-unlock">تحقق وافتح التحديث</span></button>
+            </div>
+            <div class="msg" id="auth-msg" role="status" aria-live="polite"></div>
+            <div class="paid-note">
+              <span id="t-no-code">⚠️ <b>تنويه مهم:</b> كود الـ VIP <b>اشتراك مدفوع بفلوس (وليس مجانياً!)</b> — داخل مصر <b>فودافون كاش فقط</b> (01036080766) وعالمياً USDT / PayPal:</span>
+              <a class="btn btn--ghost" href="./buy-vip.html" id="t-buy">💳 شراء كود VIP (فودافون كاش)</a>
+            </div>
+          </section>
+
+          <section id="vault-panel" aria-live="polite">
+            <div class="meta-grid">
+              <div class="meta-box">
+                <span id="t-m-status">حالة الاشتراك</span>
+                <b id="v-status">✓ VIP مُفعّل</b>
+              </div>
+              <div class="meta-box">
+                <span id="t-m-code">الكود المُفعّل</span>
+                <b class="num" id="v-code" dir="ltr">—</b>
+              </div>
+              <div class="meta-box">
+                <span id="t-m-exp">الصلاحية</span>
+                <b id="v-exp">—</b>
+              </div>
+            </div>
+
+            <div class="rel-head">
+              <div class="rel-title" id="v-rel-title">—</div>
+              <button class="btn btn--ghost btn--sm" type="button" onclick="switchCode()" id="t-switch">تغيير الكود</button>
+            </div>
+
+            <div class="tags" id="v-tags"></div>
+            <ul class="feat-list" id="v-feats"></ul>
+
+            <div class="dl-box">
+              <!-- WEBSITE-ONLY AD SLOT 2 (300x250 RIGHT DURING DOWNLOAD PREP) -->
+              <div class="ad-slot banner-300" id="ad-vip-dl-300" data-label="Sponsored • دعم سيرفرات التحميل السريع"></div>
+
+              <button type="button" class="btn btn--primary dl-btn-big" id="v-dl-btn" onclick="startVipDownload()">⚡ <span id="t-dl-btn">تحميل التطبيق الموحّد Build 30 (VIP) الآن</span></button>
+              <div class="dl-progress-wrap" id="dl-prog-wrap"><div class="dl-progress-bar" id="dl-prog-bar"></div></div>
+              <div class="dl-direct-note" id="dl-direct-note"></div>
+
+              <div class="steps-box" id="t-steps">
+                <b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>
+                1. ثبّت <b>التطبيق الموحّد Build 30 (141.8 MB فقط!)</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائياً 100%).<br/>
+                2. افتح اللعبة مرة واحدة بالإنترنت لتحميل تحديث VIP Rev 34 (ستاد سانتياجو برنابيو 2026 + الدخلات الجوية لكل الاستادات + إصلاح كراش الدوري الإنجليزي ولوجو ON sport + سكوربورد V40 بالكامل) وتفعيل الكاميرا الحرة الحصرية بدون أي إعلانات!
+              </div>
+              <div class="warn-lock" id="t-lock-warn">
+                👑 <b>التطبيق الموحّد الذكي (Build 30):</b> تطبيق واحد فقط — بمجرد تثبيته يظل اشتراكك الـ VIP مُفعّلاً تلقائياً (ويُستعاد تلقائياً على جهازك حتى بعد إعادة التثبيت!)، وكل حصريات الـ VIP (الكاميرا الحرة، سكوربورد V40، مشاهد V39، بكدج 250، 0% إعلانات) محمية ومشفّرة لمشتركي الـ VIP فقط!
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="b-hero__facts">
+        <div class="wrap">
+          <ul class="facts">
+            <li><b class="num" dir="ltr"><span data-count>0</span><small>%</small></b><span id="fx1">إعلانات جوه اللعبة</span></li>
+            <li><b class="num" dir="ltr"><span data-count>141.8</span><small>MB</small></b><span id="fx2">حجم التطبيق الموحّد</span></li>
+            <li><b class="num" dir="ltr"><span data-count>30</span></b><span id="fx3">Build التطبيق الموحّد</span></li>
+            <li><b class="num" dir="ltr"><span data-count>34</span></b><span id="fx4">Rev تحديث الـ VIP</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="vault-panel">
-      <div class="card">
-        <div class="meta-grid">
-          <div class="meta-box">
-            <span id="t-m-status">حالة الاشتراك</span>
-            <b style="color:var(--green);" id="v-status">✓ VIP مُفعّل</b>
-          </div>
-          <div class="meta-box">
-            <span id="t-m-code">الكود المُفعّل</span>
-            <b class="num" id="v-code">—</b>
-          </div>
-          <div class="meta-box">
-            <span id="t-m-exp">الصلاحية</span>
-            <b id="v-exp">—</b>
-          </div>
+    <!-- WEBSITE-ONLY AD SLOT 1 (TOP BANNER) -->
+    <div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-vip-top" data-label="Sponsored • يدعم سيرفرات Bedo VIP"></div></div>
+
+    <!-- 2. What VIP holds -->
+    <section class="sec sec--surface" id="inside">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow" id="x-in-eye">حصريات الـ VIP</p>
+          <h2 class="h2 shim" id="x-in-h">اللي بتاخده مع VIP.</h2>
         </div>
-
-        <div class="rel-head">
-          <div class="rel-title" id="v-rel-title">—</div>
-          <button class="btn-ghost" onclick="switchCode()" id="t-switch">تغيير الكود</button>
+        <div class="grid-6">
+          <div class="frame span-4 full-md">
+            <img src="./vip-v1120.jpg" alt="غلاف نسخة Bedo Gaming VIP v11.2.0 في استاد منور بالليل" width="1280" height="714" loading="lazy" decoding="async" />
+          </div>
+          <article class="tile span-2">
+            <p class="t-title" id="x-ads-t">إعلانات جوه اللعبة.</p>
+            <b class="big num grad-num" dir="ltr"><span data-count>0</span>%</b>
+            <p class="t-text" id="x-ads-d">ولا إعلان وانت بتلعب. الإعلانات على صفحة التحميل في الموقع بس.</p>
+          </article>
+          <article class="tile span-2">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="9" ry="5"/><path d="M3 13V9c0-2.8 4-5 9-5s9 2.2 9 5v4"/><path d="M12 8v10"/></svg></span>
+            <p class="t-title" id="x-st-t">ستاد سانتياجو برنابيو 2026.</p>
+            <p class="t-text" id="x-st-d">بينزل مع تحديث VIP Rev 34 من جوه اللعبة.</p>
+          </article>
+          <article class="tile span-2">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M6 18l3-9 3 5 3-8 3 12"/></svg></span>
+            <p class="t-title" id="x-air-t">الدخلات الجوية لكل الاستادات.</p>
+            <p class="t-text" id="x-air-d">الكاميرا بتلف فوق الاستاد قبل الماتش.</p>
+          </article>
+          <article class="tile span-2">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></span>
+            <p class="t-title" id="x-cam-t">الكاميرا الحرة.</p>
+            <p class="t-text" id="x-cam-d">حصرية لمشتركي الـ VIP، تتفعّل مع التحديث.</p>
+          </article>
+          <article class="tile span-3">
+            <p class="t-title" id="x-sb-t">سكوربورد V40 ومشاهد V39.</p>
+            <div class="bug-demo" aria-hidden="true">
+              <div class="scorebug"><span class="lg">VIP</span><span>RMA</span><span class="sc">1 - 0</span><span>BAR</span><span class="tm">23:10</span></div>
+            </div>
+            <p class="t-text" id="x-sb-d">بث كامل زي التلفزيون، ومعاه ثيمات بث تلفزيوني.</p>
+          </article>
+          <article class="tile span-3">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 7l2 2 3-4"/><path d="M11 18h2"/></svg></span>
+            <p class="t-title" id="x-app-t">تطبيق واحد، والـ VIP مربوط بجهازك.</p>
+            <p class="t-text" id="x-app-d">ثبّت Build 30 فوق نسختك واشتراكك يفضل شغال، ويرجع لوحده حتى لو مسحت وثبّت تاني.</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="tags" id="v-tags"></div>
-        <ul class="feat-list" id="v-feats"></ul>
+    <!-- 3. Moment: giant type, the stadium passes through the letters -->
+    <section class="sec" id="bernabeu" data-gtype="./assets/img/stadium-night.jpg">
+      <div class="wrap">
+        <h2 class="gtype" id="x-big">برنابيو.</h2>
+        <div class="gtype-row">
+          <p id="x-big-p">ستاد سانتياجو برنابيو 2026 والدخلات الجوية وتحديث VIP Rev 34، كلهم بيوصلوا من جوه اللعبة لمشتركي الـ VIP بس.</p>
+          <a class="link-arrow" href="#vault" id="x-big-l">افتح التحديث بكودك</a>
+        </div>
+      </div>
+    </section>
 
-        <div class="dl-box">
-          <!-- WEBSITE-ONLY AD SLOT 2 (300x250 RIGHT DURING DOWNLOAD PREP) -->
-          <div class="ad-slot banner-300" id="ad-vip-dl-300" data-label="Sponsored • دعم سيرفرات التحميل السريع"></div>
-
-          <button type="button" class="btn-gold dl-btn-big" id="v-dl-btn" onclick="startVipDownload()">⚡ <span id="t-dl-btn">تحميل التطبيق الموحّد Build 30 (VIP) الآن</span></button>
-          <div class="dl-progress-wrap" id="dl-prog-wrap"><div class="dl-progress-bar" id="dl-prog-bar"></div></div>
-          <div class="dl-direct-note" id="dl-direct-note"></div>
-
-          <div class="steps-box" id="t-steps">
-            <b>✅ طريقة التثبيت بدون فقدان أي بيانات (خطوتين فقط):</b><br/>
-            1. ثبّت <b>التطبيق الموحّد Build 30 (141.8 MB فقط!)</b> مباشرة فوق النسخة الحالية (<b>لا تمسح اللعبة!</b> فريقك وكود الـ VIP محفوظين تلقائياً 100%).<br/>
-            2. افتح اللعبة مرة واحدة بالإنترنت لتحميل تحديث VIP Rev 34 (ستاد سانتياجو برنابيو 2026 + الدخلات الجوية لكل الاستادات + إصلاح كراش الدوري الإنجليزي ولوجو ON sport + سكوربورد V40 بالكامل) وتفعيل الكاميرا الحرة الحصرية بدون أي إعلانات!
-          </div>
-          <div class="warn-lock" id="t-lock-warn">
-            👑 <b>التطبيق الموحّد الذكي (Build 30):</b> تطبيق واحد فقط — بمجرد تثبيته يظل اشتراكك الـ VIP مُفعّلاً تلقائياً (ويُستعاد تلقائياً على جهازك حتى بعد إعادة التثبيت!)، وكل حصريات الـ VIP (الكاميرا الحرة، سكوربورد V40، مشاهد V39، بكدج 250، 0% إعلانات) محمية ومشفّرة لمشتركي الـ VIP فقط!
-          </div>
+    <!-- 4. How to start -->
+    <section class="sec sec--surface" id="how">
+      <div class="wrap">
+        <div class="how-head">
+          <p class="eyebrow" id="x-how-eye">من غير كود؟</p>
+          <h2 class="h2 shim" id="x-how-h">ابدأ VIP في 3 خطوات.</h2>
+          <p class="lead" id="x-how-p">الـ VIP اشتراك مدفوع، مش مجاني.</p>
+        </div>
+        <ol class="steps">
+          <li><h3 id="x-s1t">اشتري الكود</h3><p id="x-s1d">اختار باقتك وحوّل فودافون كاش من صفحة الشراء، والكود بيظهرلك أول ما التحويل يتأكد.</p></li>
+          <li><h3 id="x-s2t">اكتب الكود هنا</h3><p id="x-s2d">الكود بيفتحلك رابط التحميل السريع للتطبيق الموحّد Build 30.</p></li>
+          <li><h3 id="x-s3t">ثبّت فوق نسختك</h3><p id="x-s3d">من غير ما تمسح اللعبة، وافتحها مرة بالإنترنت عشان تنزّل تحديث VIP.</p></li>
+        </ol>
+        <div class="row">
+          <a class="btn btn--primary" href="./buy-vip.html" id="x-how-buy">اشتري كود VIP</a>
+          <a class="btn btn--ghost" href="https://t.me/Bedogaming211" target="_blank" rel="noopener"><span id="x-how-tg">كلّمنا على تليجرام</span> <span class="num" dir="ltr">@Bedogaming211</span></a>
         </div>
       </div>
     </section>
 
     <!-- WEBSITE-ONLY AD SLOT 3 (NATIVE BANNER -> AUTO-FALLBACK) -->
-    <div class="ad-slot native-box ad-pending" id="ad-vip-native" data-label="Sponsored">
-      <script id="vipNativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
-      <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+    <div class="wrap ad-wrap">
+      <div class="ad-slot native-box ad-pending" id="ad-vip-native" data-label="Sponsored">
+        <script id="vipNativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
+        <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+      </div>
     </div>
-
-    <footer class="foot">
-      <span id="t-foot">Bedo Gaming Official • لشراء أكواد VIP المدفوعة فقط (الاشتراك مدفوع وليس مجانياً):</span>
-      <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener">@Bedogaming211</a>
-    </footer>
   </main>
+
+  <footer class="b-foot">
+    <div class="wrap">
+      <div class="b-foot__top">
+        <p class="b-foot__word" dir="ltr">Bedo VIP</p>
+        <p class="muted"><span id="t-foot">Bedo Gaming Official • لشراء أكواد VIP المدفوعة فقط (الاشتراك مدفوع وليس مجانياً):</span>
+          <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener" dir="ltr">@Bedogaming211</a></p>
+      </div>
+      <div class="b-foot__cols">
+        <div>
+          <h3 id="ft-site">الموقع</h3>
+          <ul>
+            <li><a href="./library.html" id="s-lib">مكتبة الألعاب والملفات</a></li>
+            <li><a href="./community.html" id="s-comm">الورشة والمجتمع</a></li>
+            <li><a href="./support.html" id="s-sup">الدعم</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="ft-app">VIP</h3>
+          <ul>
+            <li><a href="./buy-vip.html" id="s-buy">شراء كود VIP</a></li>
+            <li><a href="./download.html?id=1" id="s-dl">النسخة المجانية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="ft-follow">تابعنا</h3>
+          <ul>
+            <li><a href="https://t.me/Bedo_Gaming223" target="_blank" rel="noopener" id="s-tg1">Telegram الأساسي</a></li>
+            <li><a href="https://youtube.com/@bedo_gaming233?si=HtS3TzfZPx385JX2" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="b-foot__credit" dir="ltr">Photo: stadium-night via Unsplash (Unsplash License).</p>
+      <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
+    </div>
+  </footer>
 
   <!-- ADSTERRA SOCIAL BAR (Website download portal only — 0% in-game ads for VIP!) -->
   <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
@@ -413,6 +403,74 @@
       }
     };
 
+    /* v3 page copy (nav, sections, footer) — applied by applyLang() through applyExtra() */
+    const X = {
+      ar: {
+        skipLink: 'تخطّى للمحتوى', 'n-lib': 'المكتبة', 'n-comm': 'الورشة والمجتمع', 'n-links': 'الروابط', 'n-sup': 'الدعم', 'n-vip': 'VIP', 'n-buy': 'اشتري VIP',
+        fx1: 'إعلانات جوه اللعبة', fx2: 'حجم التطبيق الموحّد', fx3: 'Build التطبيق الموحّد', fx4: 'Rev تحديث الـ VIP',
+        'x-in-eye': 'حصريات الـ VIP', 'x-in-h': 'اللي بتاخده مع VIP.',
+        'x-ads-t': 'إعلانات جوه اللعبة.', 'x-ads-d': 'ولا إعلان وانت بتلعب. الإعلانات على صفحة التحميل في الموقع بس.',
+        'x-st-t': 'ستاد سانتياجو برنابيو 2026.', 'x-st-d': 'بينزل مع تحديث VIP Rev 34 من جوه اللعبة.',
+        'x-air-t': 'الدخلات الجوية لكل الاستادات.', 'x-air-d': 'الكاميرا بتلف فوق الاستاد قبل الماتش.',
+        'x-cam-t': 'الكاميرا الحرة.', 'x-cam-d': 'حصرية لمشتركي الـ VIP، تتفعّل مع التحديث.',
+        'x-sb-t': 'سكوربورد V40 ومشاهد V39.', 'x-sb-d': 'بث كامل زي التلفزيون، ومعاه ثيمات بث تلفزيوني.',
+        'x-app-t': 'تطبيق واحد، والـ VIP مربوط بجهازك.', 'x-app-d': 'ثبّت Build 30 فوق نسختك واشتراكك يفضل شغال، ويرجع لوحده حتى لو مسحت وثبّت تاني.',
+        'x-big': 'برنابيو.', 'x-big-p': 'ستاد سانتياجو برنابيو 2026 والدخلات الجوية وتحديث VIP Rev 34، كلهم بيوصلوا من جوه اللعبة لمشتركي الـ VIP بس.', 'x-big-l': 'افتح التحديث بكودك',
+        'x-how-eye': 'من غير كود؟', 'x-how-h': 'ابدأ VIP في 3 خطوات.', 'x-how-p': 'الـ VIP اشتراك مدفوع، مش مجاني.',
+        'x-s1t': 'اشتري الكود', 'x-s1d': 'اختار باقتك وحوّل فودافون كاش من صفحة الشراء، والكود بيظهرلك أول ما التحويل يتأكد.',
+        'x-s2t': 'اكتب الكود هنا', 'x-s2d': 'الكود بيفتحلك رابط التحميل السريع للتطبيق الموحّد Build 30.',
+        'x-s3t': 'ثبّت فوق نسختك', 'x-s3d': 'من غير ما تمسح اللعبة، وافتحها مرة بالإنترنت عشان تنزّل تحديث VIP.',
+        'x-how-buy': 'اشتري كود VIP', 'x-how-tg': 'كلّمنا على تليجرام',
+        'ft-site': 'الموقع', 'ft-follow': 'تابعنا', 's-lib': 'مكتبة الألعاب والملفات', 's-comm': 'الورشة والمجتمع', 's-sup': 'الدعم', 's-buy': 'شراء كود VIP', 's-dl': 'النسخة المجانية', 's-tg1': 'Telegram الأساسي'
+      },
+      en: {
+        skipLink: 'Skip to content', 'n-lib': 'Library', 'n-comm': 'Workshop', 'n-links': 'Links', 'n-sup': 'Support', 'n-vip': 'VIP', 'n-buy': 'Buy VIP',
+        fx1: 'In-game ads', fx2: 'Universal app size', fx3: 'Universal app build', fx4: 'VIP update revision',
+        'x-in-eye': 'VIP exclusives', 'x-in-h': 'What VIP gets you.',
+        'x-ads-t': 'Ads inside the game.', 'x-ads-d': 'Not one ad while you play. Ads stay on the website download page only.',
+        'x-st-t': 'Santiago Bernabéu 2026.', 'x-st-d': 'Arrives with the VIP Rev 34 update, inside the game.',
+        'x-air-t': 'Aerial entrances at every stadium.', 'x-air-d': 'The camera sweeps over the stadium before kick-off.',
+        'x-cam-t': 'The free camera.', 'x-cam-d': 'VIP only, switched on with the update.',
+        'x-sb-t': 'V40 scoreboard and V39 cinematics.', 'x-sb-d': 'A full TV-style broadcast, with TV broadcast themes.',
+        'x-app-t': 'One app, VIP tied to your phone.', 'x-app-d': 'Install Build 30 over your game and VIP stays on, restored by itself even after a reinstall.',
+        'x-big': 'Bernabéu.', 'x-big-p': 'Santiago Bernabéu 2026, the aerial entrances and the VIP Rev 34 update all arrive inside the game, for VIP members only.', 'x-big-l': 'Unlock the update with your code',
+        'x-how-eye': 'No code yet?', 'x-how-h': 'Start VIP in 3 steps.', 'x-how-p': 'VIP is a paid subscription, not free.',
+        'x-s1t': 'Buy a code', 'x-s1d': 'Pick a plan and pay by Vodafone Cash on the buy page. Your code shows as soon as the transfer is confirmed.',
+        'x-s2t': 'Enter it here', 'x-s2d': 'Your code unlocks the fast download link for the universal Build 30 app.',
+        'x-s3t': 'Install over your game', 'x-s3d': 'Do not uninstall. Open the game online once to get the VIP update.',
+        'x-how-buy': 'Buy a VIP code', 'x-how-tg': 'Message us on Telegram',
+        'ft-site': 'Site', 'ft-follow': 'Follow', 's-lib': 'Games & files library', 's-comm': 'Workshop & Community', 's-sup': 'Support', 's-buy': 'Buy a VIP code', 's-dl': 'The free edition', 's-tg1': 'Main Telegram'
+      }
+    };
+    function applyExtra() {
+      const x = X[lang] || X.ar;
+      for (const [id, v] of Object.entries(x)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      }
+      const mb = document.getElementById('menuBtn');
+      if (mb) mb.setAttribute('aria-label', lang === 'ar' ? 'القائمة' : 'Menu');
+      if (window.BedoUI) window.BedoUI.resplit();
+    }
+
+    /* Night / day theme (bedo_theme, shared with the other pages) */
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      const ico = document.getElementById('themeIco');
+      if (!ico) return;
+      ico.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('bedo_theme', next); } catch(e){}
+      syncThemeIcon();
+    }
+    syncThemeIcon();
+
     function applyLang() {
       const t = I18N[lang] || I18N.ar;
       document.documentElement.lang = lang;
@@ -434,6 +492,7 @@
       document.getElementById('t-lock-warn').innerHTML = t.lockWarn;
       document.getElementById('t-foot').textContent = t.foot;
       document.getElementById('btn-lang').textContent = t.langBtn;
+      applyExtra();
       if (lastData) renderVault(lastData);
     }
 
