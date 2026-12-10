@@ -1,0 +1,88 @@
+/* =====================================================================
+   "Floodlight" reskin for the app pages (download, library, community,
+   vip, buy-vip, support, studio). Their markup and JS stay untouched;
+   this file remaps their tokens, type and header so the whole site reads
+   as one product. Load it AFTER the page's own <style>.
+   ===================================================================== */
+
+html:root, html:root[data-theme="dark"] {
+  --bg: #000;
+  --bg-grad: none;
+  --nav-bg: rgba(0, 0, 0, 0.72);
+  --surface: #141416; --surface-2: #1c1c1f; --surface-3: #242428;
+  --border: rgba(255, 255, 255, 0.10); --border-strong: rgba(255, 255, 255, 0.20);
+  --specular: none;
+  --ink: #f5f5f7; --muted: #86868b; --muted-2: #a1a1a6;
+  --blue: #ff3b47; --blue-hover: #ff5560; --blue-soft: rgba(255,59,71,0.12); --blue-border: rgba(255,59,71,0.4);
+  --gold: #d6a647; --gold-bright: #e9c27a; --gold-soft: rgba(214,166,71,0.14); --gold-border: rgba(214,166,71,0.4);
+  --green: #30d158; --green-soft: rgba(48,209,88,0.14);
+  --red: #ff453a; --red-soft: rgba(255,69,58,0.14);
+  --shadow-card: none;
+  --dev-bg: rgba(20,20,22,.9);
+  --shimmer-1: #141416; --shimmer-2: #1c1c1f;
+  --modal-bg: #1c1c1f;
+  --card-bg: #141416;
+  --dock-bg: #0a0a0c;
+  --stage-bg: radial-gradient(circle at 50% 40%, #2a2a2e, #000);
+  /* names used by buy-vip / vip / support */
+  --card: #141416; --card2: #1c1c1f;
+  --gold2: #b98a35; --gold-deep: #b98a35;
+  --ember: #ff3b47; --amber: #ffb340;
+}
+
+html:root[data-theme="light"] {
+  --bg: #fbfbfd;
+  --bg-grad: none;
+  --nav-bg: rgba(251, 251, 253, 0.8);
+  --surface: #ffffff; --surface-2: #f5f5f7; --surface-3: #e8e8ed;
+  --border: rgba(0,0,0,0.10); --border-strong: rgba(0,0,0,0.20);
+  --ink: #1d1d1f; --muted: #6e6e73; --muted-2: #515154;
+  --blue: #e0232f; --blue-hover: #c51d28; --blue-soft: rgba(224,35,47,0.08); --blue-border: rgba(224,35,47,0.3);
+  --gold: #a57c35; --gold-soft: rgba(165,124,53,0.12); --gold-border: rgba(165,124,53,0.35);
+  --green: #248a3d; --red: #d70015;
+  --modal-bg: #ffffff; --card-bg: #ffffff; --dock-bg: #f5f5f7;
+  --shadow-card: 0 2px 30px rgba(0,0,0,.05);
+}
+
+html:root body {
+  font-family: "Alexandria", "Segoe UI", Tahoma, system-ui, sans-serif !important;
+  background-color: var(--bg) !important;
+  background-image: none !important;
+  -webkit-font-smoothing: antialiased;
+}
+html:root button, html:root input, html:root textarea, html:root select { font-family: inherit; }
+html:root [style*="Plus Jakarta"], html:root [style*="IBM Plex"] { font-family: "Alexandria", sans-serif !important; }
+
+/* Headlines: tight and heavy, like the home page */
+html:root h1 { font-weight: 800 !important; letter-spacing: -0.025em; }
+html:root h2 { font-weight: 700; letter-spacing: -0.015em; }
+
+/* One header language on every page: thin, frosted, small links */
+html:root header.nav, html:root nav.nav, html:root .topbar {
+  background: var(--nav-bg) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important; -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 0 !important; box-shadow: none !important;
+}
+html:root .nav-inner, html:root .nav-in, html:root .topbar-inner { max-width: 1360px !important; min-height: 48px; height: 48px !important; }
+html:root .nav-links { margin-inline: auto; gap: clamp(14px, 2.6vw, 34px) !important; }
+html:root .nav-links a { font-size: 12px !important; color: var(--ink) !important; opacity: .8; font-weight: 400 !important; }
+html:root .nav-links a:hover, html:root .nav-links a.active { opacity: 1; }
+html:root .nav-links a.active::after { display: none !important; }
+html:root .brand { font-size: 15px !important; font-weight: 600 !important; }
+html:root .bg-mark { border-radius: 6px !important; }
+
+/* Cards: flat tiles, generous radius */
+html:root .card, html:root .item-card, html:root .panel, html:root .tile, html:root .glass { border-radius: 22px; }
+
+/* Primary actions: Bedo red pill with white text */
+html:root .btn-primary, html:root .btn-dl, html:root .dl-btn, html:root .btn-dl-primary, html:root .btn-blue, html:root .cta-primary {
+  color: #fff !important; border-radius: 980px !important; box-shadow: none !important;
+}
+html:root .btn-gold, html:root .btn-publish-gold, html:root .btn-vip { color: #1d1503 !important; border-radius: 980px !important; }
+
+:focus-visible { outline: 2px solid #ff3b47 !important; outline-offset: 3px; }
+::selection { background: #ff3b47; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

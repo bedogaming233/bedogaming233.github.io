@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#000000" />
   <meta name="description" content="المكتبة الرسمية لقناة Bedo Gaming — تحميل مباشر وسريع للألعاب، المودات، الباتشات، التطبيقات، والملفات الحصرية بدون VPN." />
   <link rel="canonical" href="https://bedogaming.com/library.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -42,7 +42,7 @@
   <style>
     :root, [data-theme="dark"] {
       --bg: #050507;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(10,132,255,0.08), transparent 60%), radial-gradient(ellipse 55% 40% at 15% 10%, rgba(212,175,106,0.06), transparent 60%);
+      --bg-grad: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255,59,71,0.08), transparent 60%), radial-gradient(ellipse 55% 40% at 15% 10%, rgba(212,175,106,0.06), transparent 60%);
       --nav-bg: rgba(10, 10, 13, 0.76);
       --surface: #111114;
       --surface-2: #18181d;
@@ -53,9 +53,9 @@
       --ink: #f5f5f7;
       --muted: #86868b;
       --muted-2: #a1a1a6;
-      --blue: #0a84ff;
-      --blue-hover: #2997ff;
-      --blue-soft: rgba(10, 132, 255, 0.13);
+      --blue: #ff3b47;
+      --blue-hover: #ff3b47;
+      --blue-soft: rgba(255, 59, 71, 0.13);
       --gold: #d4af6a;
       --gold-soft: rgba(212, 175, 106, 0.14);
       --gold-border: rgba(212, 175, 106, 0.36);
@@ -70,7 +70,7 @@
 
     [data-theme="light"] {
       --bg: #f5f5f7;
-      --bg-grad: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0,113,227,0.05), transparent 60%);
+      --bg-grad: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255,59,71,0.05), transparent 60%);
       --nav-bg: rgba(255, 255, 255, 0.8);
       --surface: #ffffff;
       --surface-2: #f2f2f7;
@@ -81,9 +81,9 @@
       --ink: #1d1d1f;
       --muted: #6e6e73;
       --muted-2: #515154;
-      --blue: #0071e3;
-      --blue-hover: #0077ed;
-      --blue-soft: rgba(0, 113, 227, 0.1);
+      --blue: #ff3b47;
+      --blue-hover: #ff5560;
+      --blue-soft: rgba(255, 59, 71, 0.1);
       --gold: #a57c35;
       --gold-soft: rgba(165, 124, 53, 0.12);
       --gold-border: rgba(165, 124, 53, 0.35);
@@ -239,7 +239,7 @@
     .rcover {
       aspect-ratio: 16/9.5; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 75% 20%, rgba(10,132,255,0.28), transparent 55%), linear-gradient(145deg, #161926, #0b0c12);
+      background: radial-gradient(circle at 75% 20%, rgba(255,59,71,0.28), transparent 55%), linear-gradient(145deg, #161926, #0b0c12);
     }
     .rcover.cat-mods { background: radial-gradient(circle at 25% 25%, rgba(212,175,106,0.3), transparent 55%), linear-gradient(145deg, #1f1b14, #0c0b0e); }
     .rcover.cat-apps { background: radial-gradient(circle at 75% 25%, rgba(48,209,88,0.24), transparent 55%), linear-gradient(145deg, #121f19, #0b0e0d); }
@@ -320,6 +320,8 @@
     }
     .foot-copy { font-size: 12px; color: var(--muted); }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/reskin.css" />
 </head>
 <body>
   <div class="ad-rail left ad-pending" id="ad-rail-left"></div>
