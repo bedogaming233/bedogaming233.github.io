@@ -541,27 +541,61 @@
         ${c.dev_reply ? `<div class="cm__reply"><b>Bedo:</b> ${esc(c.dev_reply)}</div>` : ""}
         <div class="cm__acts">
           <button type="button" class="like ${c.liked ? "on" : ""}" data-like="${c.id}"><svg width="15" height="15" viewBox="0 0 24 24" fill="${c.liked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="num">${c.likes}</span></button>
-          ${isAdmin ? `<button type="button" class="adm" data-adm="${c.pinned ? "unpin" : "pin"}" data-id="${c.id}">${c.pinned ? "Unpin" : "Pin"}</button>
+          ${isAdmin && !c._post ? `<button type="button" class="adm" data-adm="${c.pinned ? "unpin" : "pin"}" data-id="${c.id}">${c.pinned ? "Unpin" : "Pin"}</button>
             ${c.image_status === "pending" ? `<button type="button" class="adm" data-adm="approve_image" data-id="${c.id}">✓ IMG</button>` : ""}
             <button type="button" class="adm" data-adm="reply" data-id="${c.id}">${L("رد", "Reply")}</button>
             <button type="button" class="adm" data-adm="delete" data-id="${c.id}">${L("حذف", "Delete")}</button>` : ""}
-          <button type="button" class="rep" data-rep="${c.id}">${L("بلاغ", "Report")}</button>
+          ${c._post ? "" : `<button type="button" class="rep" data-rep="${c.id}">${L("بلاغ", "Report")}</button>`}
         </div></article>`;
     }
     function paintBoard() {
       const list = document.getElementById("cmList");
       list.innerHTML = state.comments.length ? state.comments.map(cmHtml).join("") : `<div class="empty">${L("لسه مفيش آراء هنا — كن أول واحد يكتب!", "No ideas here yet — be the first!")}</div>`;
     }
+    /* ---------- fallback: existing community "ideas" API (live on every gateway) ---------- */
+    let postsMode = false;
+    const TAG_RE = /^\[([^\]]{1,24})\]\s*/;
+    function tagFor(slug) { return "[" + (TOPIC_SHORT[slug] || TOPIC_SHORT.general)[0] + "]"; }
+    function topicFromTag(body) {
+      const m = String(body || "").match(TAG_RE); if (!m) return "general";
+      const hit = Object.keys(TOPIC_SHORT).find((k) => TOPIC_SHORT[k][0] === m[1]); return hit || "general";
+    }
+    function enablePostsMode() {
+      if (postsMode) return; postsMode = true;
+      const att = document.querySelector(".att"); if (att) att.style.display = "none";
+      clearImg();
+    }
+    async function loadPostsBoard(reset) {
+      const topic = state.tab === "all" ? "" : tagFor(state.tab);
+      const qs = new URLSearchParams({ type: "idea", sort: state.sort === "new" ? "newest" : "top", limit: "20", offset: String(state.offset) });
+      if (topic) qs.set("q", topic);
+      const r = await fetch(`${API_BASE}/api/posts?${qs}`, { headers: apiHeaders() });
+      const j = await r.json(); if (!j.ok) throw new Error();
+      const voted = new Set((j.viewer_votes || []).map(Number));
+      const rows = (j.posts || []).map((p) => ({
+        id: Number(p.id), topic: topicFromTag(p.body), author: p.author, body: String(p.body || "").replace(TAG_RE, ""),
+        image_url: "", image_status: "none", likes: Number(p.votes || 0), pinned: Number(p.pinned || 0) === 1,
+        dev_reply: p.dev_reply || "", liked: voted.has(Number(p.id)), created_at: Number(p.created_at || 0), _post: true
+      }));
+      const seen = new Set(state.comments.map((c) => c.id));
+      state.comments = state.comments.concat(rows.filter((x) => !seen.has(x.id))); state.offset += rows.length;
+      document.getElementById("moreBtn").style.display = rows.length >= 20 ? "block" : "none";
+      const total = Number(j.stats?.total_ideas || state.comments.length);
+      document.getElementById("boardCount").textContent = L(`${total} رأي`, `${total} ideas`);
+      if (!topic) animateNum(document.getElementById("stIdeas"), total);
+      paintBoard();
+    }
+
     async function loadBoard(reset) {
       if (reset) { state.offset = 0; state.comments = []; }
       const topic = state.tab === "all" ? "all" : state.tab;
+      if (postsMode) {
+        try { await loadPostsBoard(reset); } catch (e) { if (reset) document.getElementById("cmList").innerHTML = `<div class="empty">${L("مش قادر أحمّل الآراء دلوقتي — جرّب كمان شوية.", "Couldn't load ideas — try again soon.")}</div>`; }
+        return;
+      }
       try {
         const r = await boardFetch(`/api/vote/board?topic=${topic}&sort=${state.sort}&limit=20&offset=${state.offset}`, { headers: apiHeaders() });
-        if (r.status === 404) {
-          document.getElementById("cmList").innerHTML = `<div class="empty">${L("قسم الآراء بيتجهز وهيفتح قريب جداً — صوّت فوق لحد ما يفتح 🔥", "The ideas board opens very soon — vote above meanwhile 🔥")}</div>`;
-          document.getElementById("fSend").disabled = true;
-          return;
-        }
+        if (r.status === 404) { enablePostsMode(); return loadBoard(reset); }
         const j = await r.json();
         if (!j.ok) throw new Error();
         document.getElementById("fSend").disabled = false;
@@ -582,7 +616,7 @@
         const id = Number(lk.dataset.like); const c = state.comments.find((x) => x.id === id); if (!c) return;
         c.liked = !c.liked; c.likes += c.liked ? 1 : -1; paintBoard();
         if (c.liked) { const b = document.querySelector(`[data-like="${id}"]`); b.classList.add("burst"); const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
-        try { const r = await fetch(`${boardBase}/api/vote/board/${id}/like`, { method: "POST", headers: apiHeaders() }); const j = await r.json(); if (j.ok) { c.liked = j.liked; c.likes = j.likes; paintBoard(); } } catch (err) {}
+        try { if (c._post) { const r = await fetch(`${API_BASE}/api/posts/${id}/vote`, { method: "POST", headers: apiHeaders() }); const j = await r.json(); if (j.ok) { c.liked = j.voted; c.likes = j.votes; paintBoard(); } } else { const r = await fetch(`${boardBase}/api/vote/board/${id}/like`, { method: "POST", headers: apiHeaders() }); const j = await r.json(); if (j.ok) { c.liked = j.liked; c.likes = j.likes; paintBoard(); } } } catch (err) {}
         return;
       }
       const rp = e.target.closest("[data-rep]");
@@ -664,6 +698,19 @@
       if (body.length < 3) { showToast(L("اكتب رأيك الأول", "Write your idea first")); return false; }
       const btn = document.getElementById("fSend"); btn.disabled = true;
       try {
+        if (postsMode) {
+          const r = await fetch(`${API_BASE}/api/posts`, { method: "POST", headers: apiHeaders(), body: JSON.stringify({ type: "idea", author: name, device: "", body: tagFor(topic) + " " + body }) });
+          const j = await r.json();
+          if (!j.ok) { showToast(L(j.error_ar || "حصل خطأ", j.error_en || "Error")); return false; }
+          try { localStorage.setItem("bedo_vote_name", name); } catch (e) {}
+          document.getElementById("fBody").value = ""; document.getElementById("fCount").textContent = "0";
+          showToast(L("اتنشر رأيك ✓", "Posted ✓"));
+          const rr = btn.getBoundingClientRect(); burst(rr.left + rr.width / 2, rr.top);
+          const p = j.post || {};
+          state.comments.unshift({ id: Number(p.id || Date.now()), topic, author: name, body, image_url: "", image_status: "none", likes: Number(p.votes || 1), pinned: false, dev_reply: "", liked: true, created_at: Date.now(), _post: true });
+          paintBoard();
+          return false;
+        }
         const r = await fetch(`${boardBase}/api/vote/board`, { method: "POST", headers: apiHeaders(), body: JSON.stringify({ author: name, body, topic, image_data: state.imgData || undefined, client_nsfw: state.imgScores || undefined }) });
         const j = await r.json();
         if (!j.ok) { showToast(L(j.error_ar || "حصل خطأ", j.error_en || "Error")); return false; }
