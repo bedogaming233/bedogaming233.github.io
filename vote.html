@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صوّت للتحديث الجاي — Bedo Gaming Football 2027</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="صوّت واختار التحديث الجاي في Bedo Gaming Football 2027: لاعيبة وأوجه 3D، استادات، بطولات، أطوار لعب وتصميمات — وشارك رأيك وصورك." />
+  <link rel="canonical" href="https://bedogaming.com/vote.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bedo Gaming" />
+  <meta property="og:title" content="صوّت للتحديث الجاي — Bedo Gaming Football 2027" />
+  <meta property="og:description" content="إنت اللي بتختار: لاعيبة، استادات، بطولات، أطوار وتصميمات التحديث الجاي." />
+  <meta property="og:url" content="https://bedogaming.com/vote.html" />
+  <meta property="og:image" content="https://bedogaming.com/update-v1120.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <!-- ADSTERRA POPUNDER (async) -->
+  <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("bedo_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var l = localStorage.getItem("bedo_lang");
+        if (l === "en" || l === "ar") { document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; }
+      } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/bedo3.css" />
+  <script src="./assets/bedo3.js" defer></script>
+  <script src="./assets/page-extras.js" defer></script>
+  <style>
+    /* ============ VOTE PAGE ============ */
+    .vt-hero { position: relative; overflow: hidden; padding: calc(var(--nav-h) + 56px) 0 64px; isolation: isolate; }
+    .vt-hero::before { content: ""; position: absolute; inset: -20% -10%; z-index: -2;
+      background: radial-gradient(40% 50% at 75% 30%, rgba(196,22,44,.28), transparent 70%),
+                  radial-gradient(35% 45% at 20% 70%, rgba(227,154,59,.18), transparent 70%);
+      animation: vtGlow 14s var(--ease) infinite alternate; }
+    .vt-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 44px 44px; mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 80%);
+      animation: vtGrid 22s linear infinite; }
+    @keyframes vtGlow { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-4%,3%,0) scale(1.08); } }
+    @keyframes vtGrid { to { background-position: 44px 44px, 44px 44px; } }
+    .vt-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .vt-hero h1 { font-size: var(--t-display); line-height: 1.02; font-weight: 800; letter-spacing: -.01em; margin: 10px 0 18px; }
+    .vt-hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .vt-hero .lead { color: var(--muted); font-size: var(--t-lg); max-width: 34ch; }
+    .vt-stats { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
+    .vt-stats b { display: block; font-family: var(--f-lat); font-size: clamp(28px, 3vw, 40px); font-weight: 800; }
+    .vt-stats span { color: var(--muted); font-size: var(--t-xs); }
+    .vt-live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 99px; font-size: 13px; color: var(--muted); }
+    .vt-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-hi); box-shadow: 0 0 0 0 rgba(200,22,45,.6); animation: vtPing 1.8s infinite; }
+    @keyframes vtPing { 70% { box-shadow: 0 0 0 10px rgba(200,22,45,0); } 100% { box-shadow: 0 0 0 0 rgba(200,22,45,0); } }
+
+    /* motion graphic: ballot box */
+    .vt-mg { position: relative; aspect-ratio: 1 / 1; max-width: 460px; width: 100%; margin-inline: auto; }
+    .vt-mg svg { width: 100%; height: 100%; overflow: visible; }
+    .vt-orbit { transform-origin: 230px 230px; animation: vtSpin 26s linear infinite; }
+    .vt-orbit.r2 { animation-duration: 40s; animation-direction: reverse; }
+    @keyframes vtSpin { to { transform: rotate(360deg); } }
+    .vt-card { animation: vtDrop 4.2s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
+    .vt-card.c2 { animation-delay: 1.4s; } .vt-card.c3 { animation-delay: 2.8s; }
+    @keyframes vtDrop {
+      0% { transform: translate(0,-150px) rotate(-14deg); opacity: 0; }
+      15% { opacity: 1; }
+      55% { transform: translate(0,-10px) rotate(0deg); opacity: 1; }
+      70%,100% { transform: translate(0,70px) rotate(0deg); opacity: 0; }
+    }
+    .vt-eq rect { animation: vtEq 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+    .vt-eq rect:nth-child(2) { animation-delay: .3s } .vt-eq rect:nth-child(3) { animation-delay: .6s } .vt-eq rect:nth-child(4) { animation-delay: .9s } .vt-eq rect:nth-child(5) { animation-delay: 1.2s }
+    @keyframes vtEq { 0%,100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
+    .vt-float { animation: vtFloat 6s ease-in-out infinite; }
+    @keyframes vtFloat { 50% { transform: translateY(-10px); } }
+
+    /* topic tabs */
+    .vt-tabs { position: sticky; top: var(--nav-h); z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .vt-tabs .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
+    .vt-tab { flex: 0 0 auto; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); font: 600 14px var(--f-ar); cursor: pointer; transition: background .25s, border-color .25s, transform .2s; }
+    .vt-tab:hover { transform: translateY(-1px); }
+    .vt-tab.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* polls */
+    .vt-sec { padding: 56px 0; }
+    .vt-sec h2 { font-size: var(--t-h2); font-weight: 800; margin: 6px 0 8px; }
+    .vt-sec .sub { color: var(--muted); margin-bottom: 28px; }
+    .vt-polls { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+    .poll { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; overflow: hidden;
+      opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .7s var(--ease), transform .7s var(--ease), border-color .3s, box-shadow .3s; }
+    .poll.in { opacity: 1; transform: none; }
+    .poll:hover { border-color: var(--line-2); box-shadow: 0 24px 60px -30px rgba(196,22,44,.45); }
+    .poll::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--grad); transform: scaleX(0); transform-origin: inline-start; transition: transform .9s var(--ease); }
+    .poll.in::before { transform: scaleX(1); }
+    .poll__head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .poll__ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--surface-2); flex: 0 0 auto; animation: vtFloat 5s ease-in-out infinite; }
+    .poll h3 { font-size: var(--t-lg); font-weight: 700; line-height: 1.35; }
+    .poll__meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: start; margin-top: 8px;
+      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 15px var(--f-ar); cursor: pointer; overflow: hidden;
+      transition: border-color .25s, transform .15s; isolation: isolate; }
+    .opt:hover { border-color: var(--line-2); }
+    .opt:active { transform: scale(.985); }
+    .opt__bar { position: absolute; inset: 0; z-index: -1; width: 0; background: linear-gradient(90deg, rgba(196,22,44,.16), rgba(227,154,59,.16)); transition: width 1.1s var(--ease); }
+    [dir="rtl"] .opt__bar { inset: 0 0 0 auto; background: linear-gradient(270deg, rgba(196,22,44,.16), rgba(227,154,59,.16)); }
+    .opt.mine { border-color: var(--accent); }
+    .opt.mine .opt__bar { background: linear-gradient(90deg, rgba(196,22,44,.38), rgba(227,154,59,.32)); }
+    .opt.top .opt__pct { color: var(--amber); }
+    .opt__pct { font-family: var(--f-lat); font-weight: 700; font-size: 14px; opacity: 0; transition: opacity .4s; min-width: 3.2em; text-align: end; }
+    .poll.voted .opt__pct { opacity: 1; }
+    .opt__lbl { display: flex; align-items: center; gap: 8px; }
+    .opt__lbl .chk { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; flex: 0 0 auto; transition: background .25s, border-color .25s; }
+    .opt.mine .chk { background: var(--accent); border-color: var(--accent); }
+    .opt.mine .chk::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+    .poll__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: var(--muted); font-size: 13px; }
+    .poll__foot button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .poll.hide { display: none; }
+    .shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.08) 50%, transparent 70%); transform: translateX(-120%); }
+    .poll.pop .shine { animation: vtShine .9s var(--ease); }
+    @keyframes vtShine { to { transform: translateX(120%); } }
+
+    /* opinions */
+    .vt-board { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+    .composer { position: sticky; top: calc(var(--nav-h) + 70px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+    .composer h3 { font-size: var(--t-lg); font-weight: 700; margin-bottom: 4px; }
+    .composer p.muted { font-size: 13px; margin-bottom: 14px; }
+    .fld { width: 100%; margin-bottom: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: 500 15px var(--f-ar); outline: none; transition: border-color .2s, box-shadow .2s; }
+    .fld:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(196,22,44,.18); }
+    textarea.fld { min-height: 110px; resize: vertical; }
+    .count { font-size: 12px; color: var(--muted); text-align: end; margin: -6px 0 8px; font-family: var(--f-lat); }
+    .att { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .att label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; border: 1px dashed var(--line-2); cursor: pointer; font-size: 14px; color: var(--muted); transition: border-color .2s, color .2s; }
+    .att label:hover { border-color: var(--accent); color: var(--ink); }
+    .att input { display: none; }
+    .att-prev { position: relative; display: none; }
+    .att-prev.on { display: block; }
+    .att-prev img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line-2); }
+    .att-prev button { position: absolute; top: -8px; inset-inline-end: -8px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; font-size: 12px; }
+    .att-state { font-size: 12px; color: var(--muted); }
+    .rules { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+    .board-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 99px; padding: 3px; }
+    .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 99px; font: 600 13px var(--f-ar); cursor: pointer; transition: background .2s, color .2s; }
+    .seg button.on { background: var(--surface-2); color: var(--ink); }
+    .cm-list { display: grid; gap: 12px; }
+    .cm { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; animation: vtRise .55s var(--ease) both; }
+    @keyframes vtRise { from { opacity: 0; transform: translateY(14px); } }
+    .cm.pinned { border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
+    .cm__top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff; flex: 0 0 auto; }
+    .cm__name { font-weight: 700; font-size: 15px; }
+    .cm__when { color: var(--muted); font-size: 12px; }
+    .cm__tag { margin-inline-start: auto; font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+    .cm__body { font-size: 15px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+    .cm__img { margin-top: 10px; max-width: 100%; max-height: 380px; border-radius: 12px; border: 1px solid var(--line); cursor: zoom-in; display: block; }
+    .cm__reply { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14px; border-inline-start: 3px solid var(--accent); }
+    .cm__acts { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
+    .cm__acts button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 99px; font: 600 13px var(--f-ar); cursor: pointer; transition: color .2s, border-color .2s, transform .15s; }
+    .cm__acts button:hover { color: var(--ink); border-color: var(--line-2); }
+    .cm__acts .like.on { color: var(--accent-hi); border-color: var(--accent); }
+    .cm__acts .like.burst svg { animation: vtHeart .5s var(--ease); }
+    @keyframes vtHeart { 40% { transform: scale(1.45); } }
+    .cm__acts .rep { margin-inline-start: auto; border: 0; padding: 6px 4px; font-weight: 500; font-size: 12px; }
+    .cm__acts .adm { border-color: var(--accent); color: var(--accent-hi); }
+    .empty { text-align: center; padding: 40px 10px; color: var(--muted); border: 1px dashed var(--line-2); border-radius: var(--r); }
+    .more { display: block; margin: 16px auto 0; }
+    .lightbox { position: fixed; inset: 0; z-index: 200; background: var(--scrim); display: none; place-items: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.on { display: grid; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+    .nav-vote-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-hi); margin-inline-start: 6px; vertical-align: middle; animation: vtPing 1.8s infinite; }
+    #vtFx { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
+    @media (max-width: 960px) {
+      .vt-hero__grid { grid-template-columns: 1fr; }
+      .vt-mg { max-width: 300px; order: -1; }
+      .vt-board { grid-template-columns: 1fr; }
+      .composer { position: static; }
+    }
+    html.still *, html.still *::before, html.still *::after { animation: none !important; }
+    html.still .poll { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .vt-hero::before, .vt-hero::after, .vt-orbit, .vt-card, .vt-eq rect, .vt-float, .poll__ico { animation: none !important; } .vt-card { opacity: 0; } .vt-card.c1 { opacity: 1; } .poll { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="pg-vote">
+  <a class="skip" href="#main" data-ar="تخطّى للمحتوى" data-en="Skip to content">تخطّى للمحتوى</a>
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="b-brand" href="./index.html"><img src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="ltr">Bedo Gaming</span></a>
+      <nav class="b-links" id="mainNav" aria-label="Main Navigation">
+        <a href="./index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="./library.html" data-ar="المكتبة" data-en="Library">المكتبة</a>
+        <a href="./community.html" data-ar="الورشة والمجتمع" data-en="Workshop">الورشة والمجتمع</a>
+        <a href="./vote.html" aria-current="page"><span data-ar="التصويت" data-en="Vote">التصويت</span><i class="nav-vote-dot" aria-hidden="true"></i></a>
+        <a href="./links.html" data-ar="الروابط" data-en="Links">الروابط</a>
+        <a href="./support.html" data-ar="الدعم" data-en="Support">الدعم</a>
+        <a href="https://vip.bedogaming.com" target="_blank" rel="noopener" class="vip-link">VIP</a>
+      </nav>
+      <div class="b-tools">
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button class="icon-btn lang-pill" type="button" onclick="toggleLang()">AR / EN</button>
+        <a class="btn btn--primary btn--sm" href="./download.html?id=1" data-ar="تحميل v11.2.0" data-en="Download v11.2.0">تحميل v11.2.0</a>
+        <button class="icon-btn b-menu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="vt-hero">
+      <div class="wrap vt-hero__grid">
+        <div>
+          <span class="vt-live"><i></i><span data-ar="التصويت شغال دلوقتي" data-en="Voting is live">التصويت شغال دلوقتي</span></span>
+          <h1><span data-ar="إنت اللي" data-en="You pick">إنت اللي</span><br /><span class="grad" data-ar="بتختار التحديث الجاي" data-en="the next update">بتختار التحديث الجاي</span></h1>
+          <p class="lead" data-ar="صوّت على اللاعيبة والاستادات والبطولات والأطوار والتصميمات اللي عايزها في التحديث الجاي، واكتب رأيك تحت." data-en="Vote for the players, stadiums, tournaments, modes and designs you want next — then drop your ideas below.">صوّت على اللاعيبة والاستادات والبطولات والأطوار والتصميمات اللي عايزها في التحديث الجاي، واكتب رأيك تحت.</p>
+          <div class="vt-stats">
+            <div><b class="num" id="stVotes" dir="ltr">0</b><span data-ar="صوت لحد دلوقتي" data-en="votes so far">صوت لحد دلوقتي</span></div>
+            <div><b class="num" id="stPolls" dir="ltr">6</b><span data-ar="تصويتات مفتوحة" data-en="open polls">تصويتات مفتوحة</span></div>
+            <div><b class="num" id="stIdeas" dir="ltr">0</b><span data-ar="رأي من المتابعين" data-en="fan ideas">رأي من المتابعين</span></div>
+          </div>
+          <div class="row" style="margin-top:28px;gap:12px">
+            <a class="btn btn--primary" href="#polls" data-ar="ابدأ التصويت" data-en="Start voting">ابدأ التصويت</a>
+            <a class="btn btn--ghost" href="#board" data-ar="اكتب رأيك" data-en="Share an idea">اكتب رأيك</a>
+          </div>
+        </div>
+        <div class="vt-mg" aria-hidden="true">
+          <svg viewBox="0 0 460 460">
+            <defs>
+              <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4162c" /><stop offset="1" stop-color="#e39a3b" /></linearGradient>
+              <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1f1f" /><stop offset="1" stop-color="#121212" /></linearGradient>
+            </defs>
+            <g class="vt-orbit"><circle cx="230" cy="230" r="200" fill="none" stroke="url(#gC)" stroke-opacity=".35" stroke-dasharray="2 10" stroke-width="2" /><circle cx="230" cy="30" r="6" fill="#e39a3b" /></g>
+            <g class="vt-orbit r2"><circle cx="230" cy="230" r="160" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1" /><circle cx="390" cy="230" r="4" fill="#c4162c" /><circle cx="70" cy="230" r="3" fill="#efefef" fill-opacity=".5" /></g>
+            <g class="vt-card c1"><rect x="185" y="150" width="90" height="60" rx="10" fill="#efefef" /><path d="M205 180l12 12 24-26" stroke="#c4162c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <g class="vt-card c2"><rect x="185" y="150" width="90" height="60" rx="10" fill="#efefef" /><circle cx="214" cy="180" r="9" fill="#e39a3b" /><rect x="230" y="174" width="32" height="12" rx="6" fill="#bdbdbd" /></g>
+            <g class="vt-card c3"><rect x="185" y="150" width="90" height="60" rx="10" fill="#efefef" /><path d="M215 168l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#c4162c" transform="translate(15 -5) scale(.9)" /></g>
+            <g class="vt-float">
+              <rect x="130" y="228" width="200" height="140" rx="22" fill="url(#gBox)" stroke="#ffffff" stroke-opacity=".14" />
+              <rect x="170" y="222" width="120" height="14" rx="7" fill="#0a0a0a" stroke="url(#gC)" stroke-width="2" />
+              <g class="vt-eq" fill="url(#gC)">
+                <rect x="170" y="290" width="16" height="56" rx="4" /><rect x="196" y="290" width="16" height="56" rx="4" /><rect x="222" y="290" width="16" height="56" rx="4" /><rect x="248" y="290" width="16" height="56" rx="4" /><rect x="274" y="290" width="16" height="56" rx="4" />
+              </g>
+              <text x="230" y="270" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="800" font-size="18" fill="#efefef" letter-spacing="3">VOTE 2027</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="vt-tabs"><div class="wrap" id="vtTabs" role="tablist"></div></div>
+
+    <section class="vt-sec" id="polls">
+      <div class="wrap">
+        <p class="eyebrow lat" dir="ltr">Next Update Polls</p>
+        <h2 data-ar="صوّت على كل حاجة" data-en="Vote on everything">صوّت على كل حاجة</h2>
+        <p class="sub" data-ar="اختار اللي عايزه، وتقدر تغيّر صوتك في أي وقت. النتايج بتتحدث لايف." data-en="Pick what you want — you can change your vote anytime. Results update live.">اختار اللي عايزه، وتقدر تغيّر صوتك في أي وقت. النتايج بتتحدث لايف.</p>
+        <div class="vt-polls" id="vtPolls"></div>
+        <div class="ad-slot ad-pending" id="ad-mid" data-label="Sponsored"></div>
+      </div>
+    </section>
+
+    <section class="vt-sec" id="board" style="padding-top:8px">
+      <div class="wrap">
+        <p class="eyebrow lat" dir="ltr">Fan Ideas</p>
+        <h2 data-ar="آراء المتابعين" data-en="Fan ideas">آراء المتابعين</h2>
+        <p class="sub" data-ar="مش لاقي اللي عايزه في التصويت؟ اكتبه هنا، وزوّد صورة لو حابب. أكتر الآراء إعجاباً بتطلع فوق." data-en="Didn't find what you want? Write it here, add a picture if you like. The most liked ideas rise to the top.">مش لاقي اللي عايزه في التصويت؟ اكتبه هنا، وزوّد صورة لو حابب. أكتر الآراء إعجاباً بتطلع فوق.</p>
+        <div class="vt-board">
+          <form class="composer" id="composer" onsubmit="return submitIdea(event)">
+            <h3 data-ar="اكتب رأيك" data-en="Share your idea">اكتب رأيك</h3>
+            <p class="muted" data-ar="الشتيمة والروابط والصور المخالفة بتترفض تلقائياً." data-en="Insults, links and inappropriate images are blocked automatically.">الشتيمة والروابط والصور المخالفة بتترفض تلقائياً.</p>
+            <input class="fld" id="fName" maxlength="32" autocomplete="nickname" data-ph-ar="اسمك" data-ph-en="Your name" placeholder="اسمك" />
+            <select class="fld" id="fTopic"></select>
+            <textarea class="fld" id="fBody" maxlength="500" data-ph-ar="عايز إيه في التحديث الجاي؟ لاعب، استاد، بطولة، طور، تصميم..." data-ph-en="What do you want next? A player, stadium, tournament, mode, design..." placeholder="عايز إيه في التحديث الجاي؟ لاعب، استاد، بطولة، طور، تصميم..."></textarea>
+            <div class="count"><span id="fCount">0</span>/500</div>
+            <div class="att">
+              <label for="fImg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span data-ar="ضيف صورة" data-en="Add image">ضيف صورة</span></label>
+              <input type="file" id="fImg" accept="image/png,image/jpeg,image/webp" />
+              <div class="att-prev" id="fPrev"><img id="fPrevImg" alt="" /><button type="button" onclick="clearImg()" aria-label="Remove">✕</button></div>
+              <span class="att-state" id="fImgState"></span>
+            </div>
+            <button class="btn btn--primary" style="width:100%" type="submit" id="fSend"><span data-ar="انشر رأيك" data-en="Post idea">انشر رأيك</span></button>
+            <p class="rules" data-ar="• صور ليها علاقة باللعبة بس (تصميمات، لاعيبة، أطقم، استادات). • تقدر تعمل بلاغ على أي تعليق مخالف وبيختفي تلقائياً." data-en="• Game-related images only (designs, players, kits, stadiums). • Report anything inappropriate — it hides automatically.">• صور ليها علاقة باللعبة بس (تصميمات، لاعيبة، أطقم، استادات). • تقدر تعمل بلاغ على أي تعليق مخالف وبيختفي تلقائياً.</p>
+          </form>
+          <div>
+            <div class="board-bar">
+              <div class="seg" id="sortSeg">
+                <button type="button" class="on" data-sort="top" data-ar="الأكثر إعجاباً" data-en="Top">الأكثر إعجاباً</button>
+                <button type="button" data-sort="new" data-ar="الأحدث" data-en="Newest">الأحدث</button>
+              </div>
+              <span class="muted" style="font-size:13px" id="boardCount"></span>
+            </div>
+            <div class="cm-list" id="cmList"></div>
+            <button class="btn btn--ghost more" id="moreBtn" type="button" style="display:none" onclick="loadBoard(false)" data-ar="عرض المزيد" data-en="Load more">عرض المزيد</button>
+          </div>
+        </div>
+        <div class="ad-slot ad-pending" id="ad-bottom" data-label="Sponsored"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-foot">
+    <div class="wrap">
+      <div class="b-foot__top">
+        <p class="b-foot__word" dir="ltr">Bedo Gaming</p>
+        <p class="muted"><span>Bedo Gaming Official •</span> <a href="./index.html" dir="ltr">bedogaming.com</a></p>
+      </div>
+      <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('on')"><img id="lightboxImg" alt="" /></div>
+  <canvas id="vtFx"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ADSTERRA SOCIAL BAR (async) -->
+  <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
+  <!-- SMART NON-INTRUSIVE BANNER ENGINE (sequential so atOptions never collide) -->
+  <script>
+    (function initVoteAds() {
+      const UNITS = { b728x90: { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90 }, b320x50: { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50 } };
+      function loadInto(slotEl, unit, srcUrl, timeoutMs) {
+        return new Promise((resolve) => {
+          let done = false;
+          const fin = (ok) => { if (done) return; done = true; clearTimeout(tm); mo.disconnect(); resolve(ok); };
+          const mo = new MutationObserver(() => { if (slotEl.querySelector("iframe")) fin(true); });
+          mo.observe(slotEl, { childList: true, subtree: true });
+          window.atOptions = { key: unit.key, format: "iframe", height: unit.h, width: unit.w, params: {} };
+          const s = document.createElement("script");
+          s.type = "text/javascript"; s.setAttribute("data-cfasync", "false"); s.src = srcUrl;
+          s.onerror = () => fin(false);
+          const tm = setTimeout(() => fin(!!slotEl.querySelector("iframe")), timeoutMs);
+          slotEl.appendChild(s);
+        });
+      }
+      async function fill(id) {
+        const el = document.getElementById(id); if (!el) return;
+        const unit = (window.innerWidth || 360) >= 780 ? UNITS.b728x90 : UNITS.b320x50;
+        let ok = await loadInto(el, unit, "https://bauval.org/22/" + unit.key, 4800);
+        if (!ok) { el.innerHTML = ""; ok = await loadInto(el, unit, "https://www.highperformanceformat.com/" + unit.key + "/invoke.js", 4200); }
+        el.classList.remove("ad-pending"); el.classList.add(ok ? "ad-ready" : "ad-collapsed");
+      }
+      (async () => { await fill("ad-mid"); await fill("ad-bottom"); })();
+    })();
+  </script>
+
+  <script>
+    const qsApi = new URLSearchParams(location.search).get("api");
+    const API_BASE = (qsApi && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? qsApi : "https://api.bedogaming.com";
+    // Opinions board lives on the Cloudflare Worker too; used automatically if the main gateway doesn't have it yet.
+    const BOARD_FALLBACK_BASE = "";
+    let boardBase = API_BASE;
+    async function boardFetch(path, opts) {
+      try {
+        const r = await fetch(boardBase + path, opts);
+        if (r.status !== 404 || !BOARD_FALLBACK_BASE || boardBase === BOARD_FALLBACK_BASE || !path.startsWith("/api/vote/board?")) return r;
+      } catch (e) {
+        if (!BOARD_FALLBACK_BASE || boardBase === BOARD_FALLBACK_BASE) throw e;
+      }
+      boardBase = BOARD_FALLBACK_BASE;
+      return fetch(boardBase + path, opts);
+    }
+    let lang = document.documentElement.lang === "en" ? "en" : "ar";
+    const studioToken = sessionStorage.getItem("bedo_studio_token") || "";
+    const adminKey = sessionStorage.getItem("bedo_admin_key") || "";
+    const isAdmin = Boolean(studioToken || adminKey);
+    const L = (ar, en) => (lang === "ar" ? ar : en);
+
+    const POLLS = [
+      { slug: "nx27_focus", ico: "🎯", q: ["التحديث الجاي يركز على إيه أكتر؟", "What should the next update focus on?"], opts: [
+        ["players", "لاعيبة وأوجه 3D جديدة", "New players & 3D faces"], ["stadiums", "استادات جديدة", "New stadiums"],
+        ["tournaments", "بطولات ودوريات", "Tournaments & leagues"], ["modes", "أطوار لعب جديدة", "New game modes"],
+        ["designs", "أطقم وتصميمات", "Kits & designs"], ["graphics", "جرافيكس وأداء أحسن", "Better graphics & performance"] ] },
+      { slug: "nx27_players", ico: "⚽", q: ["عايز أوجه 3D لأنهي لاعيبة؟", "Which players need 3D faces?"], opts: [
+        ["ahly", "نجوم الأهلي", "Al Ahly stars"], ["zamalek", "نجوم الزمالك", "Zamalek stars"],
+        ["egy_league", "نجوم باقي الدوري المصري", "Rest of the Egyptian league"], ["eg_legends", "أساطير مصر (أبو تريكة، بركات، حسام حسن)", "Egypt legends (Aboutrika, Barakat, Hossam Hassan)"],
+        ["saudi", "نجوم الدوري السعودي", "Saudi league stars"], ["world_legends", "أساطير العالم", "World legends"] ] },
+      { slug: "nx27_tournaments", ico: "🏆", q: ["أنهي بطولة تتضاف؟", "Which tournament should be added?"], opts: [
+        ["caf_cl", "دوري أبطال إفريقيا", "CAF Champions League"], ["afcon", "كأس الأمم الإفريقية", "Africa Cup of Nations"],
+        ["wc2026", "كأس العالم 2026", "World Cup 2026"], ["egypt_cup", "كأس مصر والسوبر", "Egypt Cup & Super Cup"],
+        ["saudi_pro", "دوري روشن السعودي", "Saudi Pro League"], ["arab_cup", "كأس العرب", "Arab Cup"] ] },
+      { slug: "nx27_modes", ico: "🎮", q: ["عايز طور لعب إيه؟", "Which game mode do you want?"], opts: [
+        ["career", "مسيرة لاعب (Be a Legend)", "Player career (Be a Legend)"], ["ml_plus", "ماستر ليج أعمق بانتقالات", "Deeper Master League with transfers"],
+        ["online_cup", "بطولات أونلاين للمتابعين", "Online cups for fans"], ["street", "كورة شوارع 5×5", "5v5 street football"],
+        ["weekly", "تحديات أسبوعية بجوايز", "Weekly challenges with rewards"], ["skills", "ركلات جزاء وتحديات مهارات", "Penalties & skill challenges"] ] },
+      { slug: "nx27_stadiums", ico: "🏟️", q: ["أنهي استاد يتضاف؟", "Which stadium should be added?"], opts: [
+        ["cairo", "استاد القاهرة الدولي", "Cairo International Stadium"], ["borg", "استاد برج العرب", "Borg El Arab Stadium"],
+        ["new_capital", "استاد العاصمة الإدارية", "New Capital Stadium"], ["camp_nou", "كامب نو الجديد", "New Camp Nou"],
+        ["anfield", "أنفيلد", "Anfield"], ["jawhara", "الجوهرة المشعة (جدة)", "King Abdullah Sports City (Jeddah)"] ] },
+      { slug: "nx27_designs", ico: "🎨", q: ["عايز تصميمات إيه جديدة؟", "Which designs do you want?"], opts: [
+        ["kits27", "أطقم موسم 2027", "2027 season kits"], ["scoreboards", "سكوربورد قنوات جديدة", "New broadcast scoreboards"],
+        ["menus", "قوايم وواجهة جديدة", "New menus & UI"], ["balls", "كور جديدة", "New balls"],
+        ["boots", "جزم جديدة", "New boots"], ["celebrations", "احتفالات جديدة", "New celebrations"] ] }
+    ];
+    const TOPICS = [["general", "عام", "General"]].concat(POLLS.map((p) => [p.slug, p.q[0].replace(/[؟?]/g, ""), p.q[1].replace(/\?/g, "")]));
+    const TOPIC_SHORT = { general: ["عام", "General"], nx27_focus: ["التحديث الجاي", "Next update"], nx27_players: ["لاعيبة", "Players"], nx27_tournaments: ["بطولات", "Tournaments"], nx27_modes: ["أطوار", "Modes"], nx27_stadiums: ["استادات", "Stadiums"], nx27_designs: ["تصميمات", "Designs"] };
+    const state = { polls: {}, tab: "all", sort: "top", offset: 0, comments: [], imgData: "", imgScores: null };
+
+    function getClientId() {
+      let id = localStorage.getItem("bedo_client_id");
+      if (!id) { id = "c_" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("bedo_client_id", id); }
+      return id;
+    }
+    function apiHeaders() {
+      const h = { "Content-Type": "application/json", "X-Client-Id": getClientId() };
+      if (studioToken) h["X-Admin-Token"] = studioToken; else if (adminKey) h["X-Admin-Key"] = adminKey;
+      return h;
+    }
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    let toastTimer = null;
+    function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2800); }
+
+    function animateNum(el, to) {
+      const from = Number(el.dataset.v || 0); el.dataset.v = to;
+      if (document.documentElement.classList.contains("still")) { el.textContent = to.toLocaleString("en-US"); return; }
+      const t0 = performance.now(), dur = 900;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+
+    /* ---------- tabs ---------- */
+    function renderTabs() {
+      const tabs = [["all", "الكل", "All"]].concat(POLLS.map((p) => [p.slug, p.ico + " " + TOPIC_SHORT[p.slug][0], p.ico + " " + TOPIC_SHORT[p.slug][1]]));
+      document.getElementById("vtTabs").innerHTML = tabs.map(([k, ar, en]) => `<button type="button" role="tab" class="vt-tab ${state.tab === k ? "on" : ""}" data-k="${k}">${esc(L(ar, en))}</button>`).join("");
+      document.querySelectorAll(".vt-tab").forEach((b) => b.onclick = () => {
+        state.tab = b.dataset.k; renderTabs();
+        document.querySelectorAll(".poll").forEach((p) => p.classList.toggle("hide", state.tab !== "all" && p.dataset.slug !== state.tab));
+        if (state.tab !== "all") document.getElementById("fTopic").value = state.tab;
+        loadBoard(true);
+        document.getElementById("polls").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    /* ---------- polls ---------- */
+    function renderPolls() {
+      const box = document.getElementById("vtPolls");
+      box.innerHTML = POLLS.map((p) => `
+        <article class="poll ${state.tab !== "all" && state.tab !== p.slug ? "hide" : ""}" data-slug="${p.slug}">
+          <span class="shine"></span>
+          <div class="poll__head"><span class="poll__ico">${p.ico}</span><div><h3>${esc(L(p.q[0], p.q[1]))}</h3><div class="poll__meta"><span class="num" data-total>0</span> ${L("صوت", "votes")}</div></div></div>
+          <div class="opts">${p.opts.map(([k, ar, en]) => `<button type="button" class="opt" data-opt="${k}"><span class="opt__bar"></span><span class="opt__lbl"><span class="chk"></span>${esc(L(ar, en))}</span><span class="opt__pct">0%</span></button>`).join("")}</div>
+          <div class="poll__foot"><span>${L("مش لاقي اللي عايزه؟", "Not listed?")}</span><button type="button" data-suggest="${p.slug}">${L("اكتبه في الآراء", "Suggest it below")}</button></div>
+        </article>`).join("");
+      box.querySelectorAll(".opt").forEach((b) => b.onclick = (e) => castVote(b.closest(".poll").dataset.slug, b.dataset.opt, e));
+      box.querySelectorAll("[data-suggest]").forEach((b) => b.onclick = () => { document.getElementById("fTopic").value = b.dataset.suggest; document.getElementById("board").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.getElementById("fBody").focus(), 600); });
+      const io = new IntersectionObserver((ents) => ents.forEach((en, i) => { if (en.isIntersecting) { setTimeout(() => en.target.classList.add("in"), i * 90); io.unobserve(en.target); } }), { threshold: .15 });
+      box.querySelectorAll(".poll").forEach((el) => io.observe(el));
+      POLLS.forEach((p) => state.polls[p.slug] && paintPoll(p.slug));
+    }
+    function paintPoll(slug) {
+      const data = state.polls[slug]; const card = document.querySelector(`.poll[data-slug="${slug}"]`);
+      if (!data || !card) return;
+      const total = Number(data.total || 0), counts = data.counts || {};
+      const max = Math.max(0, ...Object.values(counts).map(Number));
+      card.classList.toggle("voted", Boolean(data.viewer_choice) || total > 0);
+      animateNum(card.querySelector("[data-total]"), total);
+      card.querySelectorAll(".opt").forEach((o) => {
+        const c = Number(counts[o.dataset.opt] || 0), pct = total ? Math.round((c / total) * 100) : 0;
+        o.querySelector(".opt__bar").style.width = (data.viewer_choice || total ? pct : 0) + "%";
+        o.querySelector(".opt__pct").textContent = pct + "%";
+        o.classList.toggle("mine", data.viewer_choice === o.dataset.opt);
+        o.classList.toggle("top", c > 0 && c === max);
+      });
+      updateTotals();
+    }
+    function updateTotals() {
+      animateNum(document.getElementById("stVotes"), Object.values(state.polls).reduce((a, p) => a + Number(p.total || 0), 0));
+    }
+    async function loadPolls() {
+      await Promise.all(POLLS.map(async (p) => {
+        try { const r = await fetch(`${API_BASE}/api/poll/${p.slug}`, { headers: apiHeaders() }); const j = await r.json(); if (j.ok) { state.polls[p.slug] = j; paintPoll(p.slug); } } catch (e) {}
+      }));
+    }
+    async function castVote(slug, opt, ev) {
+      const card = document.querySelector(`.poll[data-slug="${slug}"]`);
+      const prev = state.polls[slug] || { counts: {}, total: 0, viewer_choice: "" };
+      if (prev.viewer_choice === opt) return;
+      // optimistic update
+      const counts = { ...prev.counts }; let total = Number(prev.total || 0);
+      if (prev.viewer_choice) counts[prev.viewer_choice] = Math.max(0, (counts[prev.viewer_choice] || 1) - 1); else total += 1;
+      counts[opt] = (counts[opt] || 0) + 1;
+      state.polls[slug] = { counts, total, viewer_choice: opt }; paintPoll(slug);
+      card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+      burst(ev.clientX, ev.clientY);
+      try {
+        const r = await fetch(`${API_BASE}/api/poll/${slug}`, { method: "POST", headers: apiHeaders(), body: JSON.stringify({ option: opt }) });
+        const j = await r.json();
+        if (j.ok) { state.polls[slug] = j; paintPoll(slug); showToast(L("تم تسجيل صوتك ✓", "Vote saved ✓")); }
+        else { state.polls[slug] = prev; paintPoll(slug); showToast(j.error_ar ? L(j.error_ar, j.error_en) : L("حصل خطأ", "Error")); }
+      } catch (e) { state.polls[slug] = prev; paintPoll(slug); showToast(L("مفيش اتصال — جرّب تاني", "Network error — try again")); }
+    }
+
+    /* ---------- vote burst particles ---------- */
+    const fx = document.getElementById("vtFx"), ctx = fx.getContext("2d"); let parts = [], fxRun = false;
+    function sizeFx() { fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+    addEventListener("resize", sizeFx); sizeFx();
+    function burst(x, y) {
+      if (document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const cols = ["#c4162c", "#e39a3b", "#efefef", "#c9a45a"];
+      for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 1, r: 2 + Math.random() * 3, c: cols[i % cols.length] }); }
+      if (!fxRun) { fxRun = true; requestAnimationFrame(tick); }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, fx.width, fx.height);
+      parts = parts.filter((p) => p.life > 0);
+      parts.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += .18; p.life -= .022; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+      ctx.globalAlpha = 1;
+      if (parts.length) requestAnimationFrame(tick); else { fxRun = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+    }
+
+    /* ---------- opinions board ---------- */
+    const AV = ["linear-gradient(135deg,#7a1020,#3a0810)", "linear-gradient(135deg,#8a5a1e,#3d270b)", "linear-gradient(135deg,#3b3b46,#1c1c22)", "linear-gradient(135deg,#5b2a44,#2a1320)", "linear-gradient(135deg,#2f4256,#151f2a)"];
+    function timeAgo(ts) {
+      const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
+      if (s < 60) return L("دلوقتي", "just now");
+      const m = Math.round(s / 60); if (m < 60) return L(`من ${m} دقيقة`, `${m}m ago`);
+      const h = Math.round(m / 60); if (h < 24) return L(`من ${h} ساعة`, `${h}h ago`);
+      const d = Math.round(h / 24); return L(`من ${d} يوم`, `${d}d ago`);
+    }
+    function renderTopicSelect() {
+      const sel = document.getElementById("fTopic"); const cur = sel.value || "general";
+      sel.innerHTML = TOPICS.map(([k, ar, en]) => `<option value="${k}">${esc(L("الموضوع: ", "Topic: ") + L(ar, en))}</option>`).join("");
+      sel.value = cur;
+    }
+    function cmHtml(c) {
+      const t = TOPIC_SHORT[c.topic] || TOPIC_SHORT.general;
+      const av = AV[(c.author.charCodeAt(0) || 0) % AV.length];
+      return `<article class="cm ${c.pinned ? "pinned" : ""}" data-id="${c.id}">
+        <div class="cm__top"><span class="av" style="background:${av}">${esc(c.author.trim().charAt(0).toUpperCase())}</span>
+          <div><div class="cm__name">${esc(c.author)}${c.pinned ? " 📌" : ""}</div><div class="cm__when">${timeAgo(c.created_at)}</div></div>
+          <span class="cm__tag">${esc(L(t[0], t[1]))}</span></div>
+        <div class="cm__body">${esc(c.body)}</div>
+        ${c.image_url ? `<img class="cm__img" loading="lazy" src="${esc(c.image_url)}" alt="" />` : ""}
+        ${isAdmin && c.image_status === "pending" ? `<div class="cm__reply">${L("صورة متعلقة (الفحص التلقائي ماكانش متاح)", "Image held (auto-check unavailable)")}</div>` : ""}
+        ${c.dev_reply ? `<div class="cm__reply"><b>Bedo:</b> ${esc(c.dev_reply)}</div>` : ""}
+        <div class="cm__acts">
+          <button type="button" class="like ${c.liked ? "on" : ""}" data-like="${c.id}"><svg width="15" height="15" viewBox="0 0 24 24" fill="${c.liked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="num">${c.likes}</span></button>
+          ${isAdmin ? `<button type="button" class="adm" data-adm="${c.pinned ? "unpin" : "pin"}" data-id="${c.id}">${c.pinned ? "Unpin" : "Pin"}</button>
+            ${c.image_status === "pending" ? `<button type="button" class="adm" data-adm="approve_image" data-id="${c.id}">✓ IMG</button>` : ""}
+            <button type="button" class="adm" data-adm="reply" data-id="${c.id}">${L("رد", "Reply")}</button>
+            <button type="button" class="adm" data-adm="delete" data-id="${c.id}">${L("حذف", "Delete")}</button>` : ""}
+          <button type="button" class="rep" data-rep="${c.id}">${L("بلاغ", "Report")}</button>
+        </div></article>`;
+    }
+    function paintBoard() {
+      const list = document.getElementById("cmList");
+      list.innerHTML = state.comments.length ? state.comments.map(cmHtml).join("") : `<div class="empty">${L("لسه مفيش آراء هنا — كن أول واحد يكتب!", "No ideas here yet — be the first!")}</div>`;
+    }
+    async function loadBoard(reset) {
+      if (reset) { state.offset = 0; state.comments = []; }
+      const topic = state.tab === "all" ? "all" : state.tab;
+      try {
+        const r = await boardFetch(`/api/vote/board?topic=${topic}&sort=${state.sort}&limit=20&offset=${state.offset}`, { headers: apiHeaders() });
+        if (r.status === 404) {
+          document.getElementById("cmList").innerHTML = `<div class="empty">${L("قسم الآراء بيتجهز وهيفتح قريب جداً — صوّت فوق لحد ما يفتح 🔥", "The ideas board opens very soon — vote above meanwhile 🔥")}</div>`;
+          document.getElementById("fSend").disabled = true;
+          return;
+        }
+        const j = await r.json();
+        if (!j.ok) throw new Error();
+        document.getElementById("fSend").disabled = false;
+        state.comments = state.comments.concat(j.comments); state.offset += j.comments.length;
+        document.getElementById("moreBtn").style.display = j.has_more ? "block" : "none";
+        document.getElementById("boardCount").textContent = L(`${j.total} رأي`, `${j.total} ideas`);
+        if (topic === "all") animateNum(document.getElementById("stIdeas"), j.total);
+        paintBoard();
+      } catch (e) {
+        if (reset) document.getElementById("cmList").innerHTML = `<div class="empty">${L("مش قادر أحمّل الآراء دلوقتي — جرّب كمان شوية.", "Couldn't load ideas — try again soon.")}</div>`;
+      }
+    }
+    document.getElementById("cmList").addEventListener("click", async (e) => {
+      const img = e.target.closest(".cm__img");
+      if (img) { document.getElementById("lightboxImg").src = img.src; document.getElementById("lightbox").classList.add("on"); return; }
+      const lk = e.target.closest("[data-like]");
+      if (lk) {
+        const id = Number(lk.dataset.like); const c = state.comments.find((x) => x.id === id); if (!c) return;
+        c.liked = !c.liked; c.likes += c.liked ? 1 : -1; paintBoard();
+        if (c.liked) { const b = document.querySelector(`[data-like="${id}"]`); b.classList.add("burst"); const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
+        try { const r = await fetch(`${boardBase}/api/vote/board/${id}/like`, { method: "POST", headers: apiHeaders() }); const j = await r.json(); if (j.ok) { c.liked = j.liked; c.likes = j.likes; paintBoard(); } } catch (err) {}
+        return;
+      }
+      const rp = e.target.closest("[data-rep]");
+      if (rp) {
+        if (!confirm(L("تبلّغ عن التعليق ده إنه مخالف؟", "Report this comment as inappropriate?"))) return;
+        try { await fetch(`${boardBase}/api/vote/board/${rp.dataset.rep}/report`, { method: "POST", headers: apiHeaders() }); } catch (err) {}
+        rp.textContent = L("تم البلاغ ✓", "Reported ✓"); rp.disabled = true; return;
+      }
+      const ad = e.target.closest("[data-adm]");
+      if (ad && isAdmin) {
+        const id = ad.dataset.id, act = ad.dataset.adm; let body = { action: act }, method = "POST";
+        if (act === "delete") { if (!confirm("Delete?")) return; method = "DELETE"; body = null; }
+        if (act === "reply") { const t = prompt(L("ردك:", "Reply:")); if (t == null) return; body.reply = t; }
+        await fetch(`${boardBase}/api/admin/vote/${id}`, { method, headers: apiHeaders(), body: body ? JSON.stringify(body) : undefined });
+        loadBoard(true);
+      }
+    });
+    document.querySelectorAll("#sortSeg button").forEach((b) => b.onclick = () => {
+      state.sort = b.dataset.sort; document.querySelectorAll("#sortSeg button").forEach((x) => x.classList.toggle("on", x === b)); loadBoard(true);
+    });
+    document.getElementById("fBody").addEventListener("input", (e) => document.getElementById("fCount").textContent = e.target.value.length);
+    try { document.getElementById("fName").value = localStorage.getItem("bedo_vote_name") || ""; } catch (e) {}
+
+    /* ---------- image: compress + on-device NSFW check ---------- */
+    let nsfwModelP = null;
+    function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+    function getNsfwModel() {
+      if (!nsfwModelP) nsfwModelP = (async () => {
+        await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js");
+        await loadScript("https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/dist/browser/nsfwjs.min.js");
+        await loadScript("https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/dist/models/mobilenet_v2/model.min.js");
+        await loadScript("https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/dist/models/mobilenet_v2/group1-shard1of1.min.js");
+        return await window.nsfwjs.load("MobileNetV2");
+      })().catch(() => null);
+      return nsfwModelP;
+    }
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file); const im = new Image();
+        im.onload = () => {
+          const max = 960; let w = im.naturalWidth, h = im.naturalHeight; const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+          const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(im, 0, 0, w, h);
+          let q = .82, out = cv.toDataURL("image/webp", q);
+          if (!out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", q);
+          while (out.length > 400000 && q > .4) { q -= .12; out = cv.toDataURL(out.startsWith("data:image/webp") ? "image/webp" : "image/jpeg", q); }
+          URL.revokeObjectURL(url); resolve({ data: out, canvas: cv });
+        };
+        im.onerror = () => { URL.revokeObjectURL(url); reject(); };
+        im.src = url;
+      });
+    }
+    document.getElementById("fImg").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0]; e.target.value = "";
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { showToast(L("الصورة لازم تكون JPG أو PNG أو WebP", "Use JPG, PNG or WebP")); return; }
+      if (file.size > 12 * 1024 * 1024) { showToast(L("الصورة كبيرة أوي", "Image too large")); return; }
+      const st = document.getElementById("fImgState"); st.textContent = L("بفحص الصورة...", "Checking image...");
+      document.getElementById("fSend").disabled = true;
+      try {
+        const { data, canvas } = await compressImage(file);
+        const model = await getNsfwModel(); let scores = null;
+        if (model) {
+          const preds = await model.classify(canvas); scores = {};
+          preds.forEach((p) => scores[p.className.toLowerCase()] = p.probability);
+          if ((scores.porn || 0) + (scores.hentai || 0) + (scores.sexy || 0) > .35) { clearImg(); st.textContent = ""; showToast(L("الصورة دي مرفوضة تلقائياً — ارفع صورة ليها علاقة باللعبة", "Image rejected automatically")); return; }
+        }
+        state.imgData = data; state.imgScores = scores;
+        document.getElementById("fPrevImg").src = data; document.getElementById("fPrev").classList.add("on");
+        st.textContent = L("الصورة جاهزة ✓", "Image ready ✓");
+      } catch (err) { clearImg(); st.textContent = ""; showToast(L("مش قادر أقرأ الصورة", "Couldn't read image")); }
+      finally { document.getElementById("fSend").disabled = false; }
+    });
+    function clearImg() { state.imgData = ""; state.imgScores = null; document.getElementById("fPrev").classList.remove("on"); document.getElementById("fImgState").textContent = ""; }
+
+    async function submitIdea(ev) {
+      ev.preventDefault();
+      const name = document.getElementById("fName").value.trim(), body = document.getElementById("fBody").value.trim(), topic = document.getElementById("fTopic").value;
+      if (name.length < 2) { showToast(L("اكتب اسمك الأول", "Enter your name")); return false; }
+      if (body.length < 3) { showToast(L("اكتب رأيك الأول", "Write your idea first")); return false; }
+      const btn = document.getElementById("fSend"); btn.disabled = true;
+      try {
+        const r = await fetch(`${boardBase}/api/vote/board`, { method: "POST", headers: apiHeaders(), body: JSON.stringify({ author: name, body, topic, image_data: state.imgData || undefined, client_nsfw: state.imgScores || undefined }) });
+        const j = await r.json();
+        if (!j.ok) { showToast(L(j.error_ar || "حصل خطأ", j.error_en || "Error")); return false; }
+        try { localStorage.setItem("bedo_vote_name", name); } catch (e) {}
+        document.getElementById("fBody").value = ""; document.getElementById("fCount").textContent = "0"; clearImg();
+        showToast(j.image_pending ? L("اتنشر رأيك ✓ (الصورة هتظهر بعد الفحص)", "Posted ✓ (image shows after check)") : L("اتنشر رأيك ✓", "Posted ✓"));
+        const rr = btn.getBoundingClientRect(); burst(rr.left + rr.width / 2, rr.top);
+        state.sort = "new"; document.querySelectorAll("#sortSeg button").forEach((x) => x.classList.toggle("on", x.dataset.sort === "new"));
+        loadBoard(true);
+      } catch (e) { showToast(L("مفيش اتصال — جرّب تاني", "Network error — try again")); }
+      finally { btn.disabled = false; }
+      return false;
+    }
+
+    /* ---------- language / theme ---------- */
+    function applyLang() {
+      document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-ar][data-en]").forEach((el) => el.textContent = el.getAttribute(lang === "ar" ? "data-ar" : "data-en"));
+      document.querySelectorAll("[data-ph-ar]").forEach((el) => el.placeholder = el.getAttribute(lang === "ar" ? "data-ph-ar" : "data-ph-en"));
+      renderTabs(); renderTopicSelect(); renderPolls(); paintBoard();
+      document.querySelectorAll(".poll").forEach((p) => p.classList.add("in"));
+    }
+    function toggleLang() { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("bedo_lang", lang); } catch (e) {} applyLang(); }
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      document.getElementById("themeIco").innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+    function toggleTheme() { const n = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", n); try { localStorage.setItem("bedo_theme", n); } catch (e) {} syncThemeIcon(); }
+
+    syncThemeIcon(); renderTabs(); renderTopicSelect(); renderPolls();
+    loadPolls(); loadBoard(true);
+    setInterval(() => { if (!document.hidden) loadPolls(); }, 45000);
+  </script>
+</body>
+</html>
