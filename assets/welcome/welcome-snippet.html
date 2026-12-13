@@ -1,0 +1,66 @@
+<!-- Bedo Gaming welcome video overlay. Paste the <style> in <head>, the <div> right after <body>, and the <script> before </body>.
+     Put the video files in assets/welcome/ (or change the paths below). -->
+
+<style>
+.bw-welcome{position:fixed;inset:0;z-index:9999;background:#050302;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s ease}
+.bw-welcome.bw-hide{opacity:0;pointer-events:none}
+.bw-welcome video{width:100%;height:100%;object-fit:contain;background:#050302}
+.bw-bar{position:absolute;inset:auto 0 0 0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:16px 18px calc(16px + env(safe-area-inset-bottom));direction:rtl;font-family:inherit}
+.bw-btn{appearance:none;border:1px solid rgba(255,240,228,.28);background:rgba(20,8,4,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff6ee;font:600 15px/1 inherit;padding:11px 18px;border-radius:999px;cursor:pointer}
+.bw-btn:hover,.bw-btn:focus-visible{border-color:#ff7a12;outline:none}
+.bw-skip{background:#b01125;border-color:#b01125}
+.bw-prog{position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#ffc84f,#ff7a12,#ff4d0a);transform-origin:right;transform:scaleX(0)}
+</style>
+
+<div class="bw-welcome" id="bwWelcome" hidden aria-label="فيديو ترحيبي من بيدو جيمنج">
+  <div class="bw-prog" id="bwProg"></div>
+  <video id="bwVideo" muted playsinline preload="auto"></video>
+  <div class="bw-bar">
+    <button class="bw-btn bw-skip" id="bwSkip" type="button">دخول الموقع</button>
+    <button class="bw-btn" id="bwSound" type="button">🔊 شغّل الصوت</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BASE = 'assets/welcome/';            // folder with the files
+  var ONCE_KEY = 'bedoWelcomeSeen';         // shows once per visit (tab session)
+  var el = document.getElementById('bwWelcome');
+  if (!el) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  try { if (sessionStorage.getItem(ONCE_KEY)) return; } catch (e) {}
+  if (reduce || save) return;               // calm/low-data visitors go straight to the site
+
+  var v = document.getElementById('bwVideo');
+  var portrait = matchMedia('(orientation: portrait)').matches;
+  var name = portrait ? 'bedo-welcome-vertical' : 'bedo-welcome-720';
+  v.poster = BASE + (portrait ? 'bedo-welcome-poster-vertical.webp' : 'bedo-welcome-poster.webp');
+  [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (f) {
+    var s = document.createElement('source'); s.src = BASE + name + '.' + f[0]; s.type = f[1]; v.appendChild(s);
+  });
+  el.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+
+  function close() {
+    try { sessionStorage.setItem(ONCE_KEY, '1'); } catch (e) {}
+    el.classList.add('bw-hide');
+    document.documentElement.style.overflow = '';
+    setTimeout(function () { v.pause(); el.remove(); }, 650);
+  }
+  var p = v.play(); if (p && p.catch) p.catch(function () {});   // muted autoplay works on all modern phones
+  v.addEventListener('ended', close);
+  v.addEventListener('error', close);
+  setTimeout(function () { if (v.readyState < 2) close(); }, 6000);   // slow network: don't block the site
+  var prog = document.getElementById('bwProg');
+  v.addEventListener('timeupdate', function () { if (v.duration) prog.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; });
+  document.getElementById('bwSkip').onclick = close;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); }, { once: true });
+  var snd = document.getElementById('bwSound');
+  snd.onclick = function () {
+    v.muted = !v.muted;
+    snd.textContent = v.muted ? '🔊 شغّل الصوت' : '🔇 اقفل الصوت';
+    if (v.paused) v.play();
+  };
+})();
+</script>
