@@ -324,7 +324,12 @@
   <!-- SMART NON-INTRUSIVE BANNER ENGINE (sequential so atOptions never collide) -->
   <script>
     (function initVoteAds() {
-      const UNITS = { b728x90: { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90 }, b320x50: { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50 } };
+      const UNITS = {
+        b728x90:  { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90 },
+        b468x60:  { key: "8b0180759a56b656456966784cb6806d", w: 468, h: 60 },
+        b300x250: { key: "a366400364de720a4182bd803580077b", w: 300, h: 250 },
+        b320x50:  { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50 }
+      };
       function loadInto(slotEl, unit, srcUrl, timeoutMs) {
         return new Promise((resolve) => {
           let done = false;
@@ -339,14 +344,17 @@
           slotEl.appendChild(s);
         });
       }
-      async function fill(id) {
-        const el = document.getElementById(id); if (!el) return;
-        const unit = (window.innerWidth || 360) >= 780 ? UNITS.b728x90 : UNITS.b320x50;
+      async function fill(id, unit) {
+        const el = document.getElementById(id); if (!el || !unit) return;
         let ok = await loadInto(el, unit, "https://bauval.org/22/" + unit.key, 4800);
         if (!ok) { el.innerHTML = ""; ok = await loadInto(el, unit, "https://www.highperformanceformat.com/" + unit.key + "/invoke.js", 4200); }
         el.classList.remove("ad-pending"); el.classList.add(ok ? "ad-ready" : "ad-collapsed");
       }
-      (async () => { await fill("ad-mid"); await fill("ad-bottom"); })();
+      const vw = window.innerWidth || 360;
+      (async () => {
+        await fill("ad-mid", vw >= 780 ? UNITS.b728x90 : UNITS.b320x50);
+        await fill("ad-bottom", vw >= 780 ? UNITS.b468x60 : UNITS.b300x250);
+      })();
     })();
   </script>
 
