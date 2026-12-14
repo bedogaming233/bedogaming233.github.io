@@ -156,6 +156,9 @@
       </div>
     </section>
 
+    <!-- 300x250 sits right after the first content screen, where phone visitors still are -->
+    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
+
     <!-- 3. Features -->
     <section class="sec sec--surface" id="features">
       <div class="wrap">
@@ -207,8 +210,6 @@
         </div>
       </div>
     </section>
-
-    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
 
     <!-- 4. Moment: the frame opens to the full stadium -->
     <section id="thursday">
@@ -363,6 +364,16 @@
         });
       }
 
+      // Load a banner only once its slot comes near the screen, so every impression
+      // Adsterra counts is one a visitor can actually see (unseen ones pay almost nothing).
+      function whenNear(el, fn) {
+        if (!("IntersectionObserver" in window)) return fn();
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+        }, { rootMargin: "250px 0px" });
+        io.observe(el);
+      }
+
       function enqueueBanner(slotId, unit) {
         const slotEl = document.getElementById(slotId);
         if (!slotEl || !unit || usedKeys.has(unit.key)) {
@@ -370,6 +381,10 @@
           return;
         }
         usedKeys.add(unit.key);
+        whenNear(slotEl, () => queueBanner(slotEl, unit));
+      }
+
+      function queueBanner(slotEl, unit) {
         queue.push(async () => {
           slotEl.innerHTML = "";
           const antiUrl = "https://bauval.org/22/" + unit.key;

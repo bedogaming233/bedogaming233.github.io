@@ -222,18 +222,27 @@
           slotEl.appendChild(s);
         });
       }
+      // Load a banner only once its slot comes near the screen, so every impression
+      // Adsterra counts is one a visitor can actually see (unseen ones pay almost nothing).
+      function whenNear(el, fn) {
+        if (!("IntersectionObserver" in window)) return fn();
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+        }, { rootMargin: "250px 0px" });
+        io.observe(el);
+      }
       function enqueueBanner(slotId, unit) {
         const slotEl = document.getElementById(slotId);
         if (!slotEl || !unit || usedKeys.has(unit.key)) { if (slotEl) slotEl.classList.add("ad-collapsed"); return; }
         usedKeys.add(unit.key);
-        queue.push(async () => {
+        whenNear(slotEl, () => { queue.push(async () => {
           slotEl.innerHTML = "";
           let ok = await loadScriptInto(slotEl, unit, "https://bauval.org/22/" + unit.key, 5000);
           if (!ok) { slotEl.innerHTML = ""; ok = await loadScriptInto(slotEl, unit, "https://www.highperformanceformat.com/" + unit.key + "/invoke.js", 4500); }
           slotEl.classList.remove("ad-pending", ok ? "ad-collapsed" : "ad-ready");
           slotEl.classList.add(ok ? "ad-ready" : "ad-collapsed");
         });
-        runQueue();
+        runQueue(); });
       }
       const vw = window.innerWidth || document.documentElement.clientWidth || 360;
       enqueueBanner("ad-top", vw >= 760 ? UNITS.b728x90 : UNITS.b320x50);
