@@ -19,7 +19,7 @@
   <meta property="og:title" content="تحميل مباشر — Bedo Gaming Official" />
   <meta property="og:description" content="صفحة التحميل المباشر الرسمية من Bedo Gaming — روابط سريعة مفحوصة بدون VPN مع تقييمات وتعليقات اللاعبين." />
   <meta property="og:url" content="https://bedogaming.com/download.html" />
-  <meta property="og:image" content="https://bedogaming.com/update-v1120.jpg?v=34" />
+  <meta property="og:image" content="https://bedogaming.com/update-v1120.jpg?v=3430" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="gaming" />
@@ -892,7 +892,7 @@
       const safeId = String(id).replace(/[^0-9a-zA-Z_-]/g, "");
       try {
         if (!new URLSearchParams(location.search).has("live")) {
-          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=34`, { cache: "no-store" });
+          const fbRes = await fetch(`./fallback_data/item_${safeId}.json?v=3430`, { cache: "no-store" });
           if (fbRes.ok) {
             const data = await fbRes.json();
             if (data && data.ok && data.item) {
