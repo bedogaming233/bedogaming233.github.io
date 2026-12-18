@@ -24,7 +24,7 @@
     })();
   </script>
   <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-buy-vip.css" />
+  <link rel="stylesheet" href="./assets/page-buy-vip.css?v=20261218" />
   <script src="./assets/bedo3.js" defer></script>
 </head>
 <body>
@@ -63,9 +63,15 @@
           <p class="eyebrow lat enter" dir="ltr">Bedo VIP</p>
           <h1 class="shim enter">اشترك في <span class="gold" dir="ltr">Bedo VIP</span> واستلم كودك فوراً</h1>
           <p class="chip enter">🇪🇬 فودافون كاش فقط داخل مصر (لا يوجد إنستا باي) • تسليم تلقائي فور التأكيد</p>
-          <p class="lead enter">حوّل قيمة الباقة على رقم فودافون كاش الرسمي بالأسفل، واكتب رقم موبايلك اللي حوّلت منه — وأول ما التحويل يتأكد بيظهرلك كود التفعيل الشخصي هنا تلقائياً!</p>
+          <p class="lead enter"><b>ادفع الأول، والكود بيطلعلك بعدها أوتوماتيك.</b> حوّل قيمة الباقة فودافون كاش، واكتب الرقم اللي حوّلت منه، وأول ما الفلوس توصل الكود بيظهرلك على نفس الصفحة.</p>
+          <ol class="how enter" aria-label="خطوات الشراء">
+            <li><b>1</b><span>اختار الباقة</span></li>
+            <li class="how--key"><b>2</b><span>حوّل الفلوس</span></li>
+            <li><b>3</b><span>اكتب الرقم اللي حوّلت منه</span></li>
+            <li><b>4</b><span>الكود يظهرلك هنا</span></li>
+          </ol>
           <div class="row enter">
-            <a class="btn btn--primary" href="#plans">اختار باقتك</a>
+            <a class="btn btn--primary" href="#plans">ابدأ: اختار باقتك</a>
             <a class="btn btn--ghost" href="./vip.html">🔑 معاك كود بالفعل؟</a>
           </div>
         </div>
@@ -82,7 +88,10 @@
           <div id="tr-meta">—</div>
 
           <div class="tr-box" id="tr-pending-box">
-            ⏳ <b>الصفحة بتفحص حالة التحويل تلقائياً كل 8 ثوانٍ</b> — سيب الصفحة مفتوحة (أو احفظ رقم الطلب)، وأول ما يتأكد استلام المبلغ هيظهرلك كود الـ VIP فوراً في نفس المكان!
+            ⏳ <b>الصفحة بتفحص التحويل لوحدها كل 8 ثواني.</b> سيب الصفحة مفتوحة، وأول ما الفلوس توصل الكود هيظهرلك هنا.
+            <div class="tr-paynow" id="tr-paynow">
+              💡 <b>لسه ما حوّلتش؟</b> الكود مش هيطلع غير بعد التحويل. حوّل <b class="num" id="tr-amt">—</b> ج.م فودافون كاش على <b class="num" dir="ltr">01036080766</b> من نفس الرقم اللي كتبته، والطلب هيتأكد لوحده.
+            </div>
             <div class="tr-actions">
               <button type="button" class="btn btn--ghost btn--sm" onclick="pollOrderNow(true)">🔄 تحديث الحالة الآن</button>
               <a class="btn btn--ghost btn--sm" href="https://t.me/Bedogaming211" target="_blank" rel="noopener">💬 لو اتأخر كلمنا @Bedogaming211</a>
@@ -170,31 +179,54 @@
           <div class="pay-grid">
             <div class="pay-card">
               <p class="step-no" dir="ltr">02</p>
-              <h2 class="step-title">حوّل المبلغ فودافون كاش فقط على الرقم ده</h2>
-              <div class="vf-meta">رقم فودافون كاش الرسمي (باسم: <b>بدر أحمد</b>)</div>
-              <div class="pay-row">
-                <div class="vf-num num" id="vfNum" dir="ltr">01036080766</div>
+              <h2 class="step-title">حوّل الفلوس الأول</h2>
+              <div class="pay-first">💸 <b>الدفع قبل الطلب.</b> الكود مش بيطلع غير بعد ما الفلوس توصل، والطلب من غير تحويل بيترفض لوحده.</div>
+
+              <div class="pay-box">
+                <div class="pay-box__row">
+                  <span class="pay-box__lbl">حوّل على الرقم</span>
+                  <div class="vf-num num" id="vfNum" dir="ltr">01036080766</div>
+                  <button type="button" class="btn btn--ghost btn--sm" onclick="copyText('01036080766', this)">📋 نسخ</button>
+                </div>
+                <div class="pay-box__row">
+                  <span class="pay-box__lbl">المبلغ بالظبط</span>
+                  <div class="pay-amt"><span class="num" id="payAmt">500</span> <small>ج.م</small></div>
+                  <button type="button" class="btn btn--ghost btn--sm" onclick="copyText(String(PLANS[selectedPlan].amount), this)">📋 نسخ</button>
+                </div>
+                <div class="pay-box__plan">الباقة: <b id="paySummary">مدى الحياة ♾️</b> · باسم: <b>بدر أحمد</b></div>
               </div>
-              <div class="pay-row">
-                <button type="button" class="btn btn--primary btn--sm" onclick="copyVfNumber(this)">📋 نسخ الرقم</button>
-              </div>
-              <div class="vf-meta">المطلوب تحويله للباقة المختارة: <b id="paySummary">500 ج.م — مدى الحياة ♾️</b></div>
-              <div class="pay-note">
-                ⚠️ <b>مهم:</b> الدفع داخل مصر عبر <b>فودافون كاش فقط</b> (لا يوجد إنستا باي). حوّل نفس المبلغ بالظبط من أي محفظة أو سنترال أو فوري لـ <b class="num" dir="ltr">01036080766</b>.
-              </div>
+
+              <a class="btn btn--primary pay-ussd" id="ussdBtn" href="tel:*9*7*01036080766*500%23">📲 حوّل دلوقتي بكود فودافون كاش</a>
+              <p class="pay-ussd__hint">لو خطّك فودافون: الزرار بيفتح الاتصال وفيه كود التحويل جاهز، اتصل واكتب الرقم السري بتاع المحفظة.</p>
+              <div class="ussd-code" dir="ltr" id="ussdTxt">*9*7*01036080766*500#</div>
+
+              <ol class="pay-ways">
+                <li><b>من تطبيق أنا فودافون:</b> فودافون كاش ← تحويل أموال ← الرقم والمبلغ.</li>
+                <li><b>من محفظة تانية أو فوري أو سنترال:</b> حوّل نفس المبلغ بالظبط، واكتب وقت التحويل في الملاحظة.</li>
+              </ol>
+              <div class="pay-note">⚠️ داخل مصر <b>فودافون كاش بس</b> (مفيش إنستا باي). من بره مصر (USDT / PayPal) كلّمنا <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener" dir="ltr">@Bedogaming211</a>.</div>
             </div>
 
-            <div class="form-card">
+            <div class="form-card is-locked" id="formCard">
               <p class="step-no" dir="ltr">03</p>
-              <h2 class="step-title">سجّل بيانات التحويل عشان يطلعلك الكود أوتوماتيك</h2>
-              <div class="fgrid">
+              <h2 class="step-title">حوّلت؟ اكتب بياناتك والكود يطلعلك</h2>
+
+              <label class="gate" for="paidChk">
+                <input type="checkbox" id="paidChk" onchange="setPaid(this.checked)" />
+                <span class="gate__box" aria-hidden="true"></span>
+                <span class="gate__txt">أيوه، <b>حوّلت <span class="num" id="gateAmt">500</span> ج.م</b> على <b class="num" dir="ltr">01036080766</b> خلاص</span>
+              </label>
+              <p class="gate__hint" id="gateHint">⬆️ حوّل الأول من الخطوة 2، وبعدها علّم هنا عشان الخانات تتفتح.</p>
+
+              <div class="fgrid" id="formFields">
                 <div class="fg">
                   <label class="lbl" for="inpName">اسمك *</label>
                   <input id="inpName" class="inp" maxlength="60" placeholder="مثلاً: أحمد محمد" autocomplete="name" />
                 </div>
                 <div class="fg">
-                  <label class="lbl" for="inpPhone">رقم فودافون كاش اللي حوّلت منه * (11 رقم)</label>
+                  <label class="lbl" for="inpPhone">الرقم اللي الفلوس اتحوّلت منه * (11 رقم)</label>
                   <input id="inpPhone" class="inp num" maxlength="15" inputmode="tel" placeholder="010xxxxxxxx" autocomplete="tel" />
+                  <small class="fhint">مهم: نفس رقم المحفظة اللي حوّلت منها، مش رقم تاني. ده اللي بيطابق التحويل أوتوماتيك.</small>
                 </div>
                 <div class="fg">
                   <label class="lbl" for="inpRef">رقم العملية / ملاحظة (اختياري)</label>
@@ -205,9 +237,28 @@
                   <input id="inpContact" class="inp" maxlength="60" placeholder="@username أو 010..." />
                 </div>
               </div>
-              <button type="button" class="btn btn--primary" id="submitBtn" onclick="submitVfOrder()">⚡ تم التحويل — أرسل الطلب وولّد كودي</button>
+              <button type="button" class="btn btn--primary" id="submitBtn" onclick="submitVfOrder()" disabled>✅ حوّلت، ابعت الطلب</button>
               <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
             </div>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>ممكن آخد الكود الأول وأحوّل بعدين؟</summary>
+              <p>لأ. الكود بيطلع أوتوماتيك <b>بعد</b> ما الفلوس توصل. الطلب من غير تحويل بيفضل مستني ويترفض لوحده.</p>
+            </details>
+            <details>
+              <summary>الكود بياخد قد إيه عشان يظهر؟</summary>
+              <p>عادةً دقايق بعد التحويل. سيب الصفحة مفتوحة، هي بتشيّك لوحدها كل 8 ثواني. لو قفلتها، ارجع لنفس الصفحة من نفس الموبايل وهتلاقي طلبك.</p>
+            </details>
+            <details>
+              <summary>عملت طلب وما حوّلتش، أعمل إيه؟</summary>
+              <p>حوّل المبلغ بالظبط على <b class="num" dir="ltr">01036080766</b> من نفس الرقم اللي كتبته في الطلب، والطلب هيتأكد لوحده من غير ما تعمل طلب جديد.</p>
+            </details>
+            <details>
+              <summary>حوّلت مبلغ غلط أو من رقم تاني؟</summary>
+              <p>كلّمنا على تليجرام <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener" dir="ltr">@Bedogaming211</a> وابعت صورة التحويل ورقم الطلب.</p>
+            </details>
           </div>
         </div>
       </section>
@@ -284,19 +335,37 @@
 
     function selectPlan(id) {
       if (!PLANS[id]) return;
+      const changed = id !== selectedPlan;
       selectedPlan = id;
       document.querySelectorAll(".plan").forEach(b => b.classList.toggle("active", b.dataset.id === id));
       const p = PLANS[id];
-      document.getElementById("paySummary").textContent = `${p.amount} ج.م — ${p.label}`;
+      document.getElementById("paySummary").textContent = p.label;
+      document.getElementById("payAmt").textContent = p.amount;
+      document.getElementById("gateAmt").textContent = p.amount;
+      const ussd = `*9*7*01036080766*${p.amount}#`;
+      document.getElementById("ussdTxt").textContent = ussd;
+      document.getElementById("ussdBtn").setAttribute("href", "tel:" + ussd.replace(/#/g, "%23"));
+      /* a new plan means a new amount: ask again that this amount was sent */
+      if (changed && document.getElementById("paidChk").checked) { document.getElementById("paidChk").checked = false; setPaid(false); }
     }
 
-    function copyVfNumber(btn) {
-      navigator.clipboard?.writeText("01036080766").then(() => {
-        const old = btn.textContent;
-        btn.textContent = "✓ تم النسخ";
-        setTimeout(() => { btn.textContent = old; }, 1800);
-      }).catch(() => {});
+    /* the order form stays locked until the buyer confirms they already transferred */
+    function setPaid(on) {
+      const card = document.getElementById("formCard");
+      card.classList.toggle("is-locked", !on);
+      document.querySelectorAll("#formFields input").forEach(i => { i.disabled = !on; });
+      document.getElementById("submitBtn").disabled = !on;
+      document.getElementById("gateHint").textContent = on
+        ? "✓ تمام. اكتب نفس الرقم اللي حوّلت منه، والكود هيظهرلك أول ما الفلوس توصل."
+        : "⬆️ حوّل الأول من الخطوة 2، وبعدها علّم هنا عشان الخانات تتفتح.";
+      if (on) setTimeout(() => document.getElementById("inpName").focus({ preventScroll: true }), 80);
     }
+
+    function copyText(text, btn) {
+      const done = () => { const old = btn.textContent; btn.textContent = "✓ اتنسخ"; setTimeout(() => { btn.textContent = old; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(() => {});
+    }
+    function copyVfNumber(btn) { copyText("01036080766", btn); }
 
     function showFormMsg(kind, text) {
       const el = document.getElementById("formMsg");
@@ -312,6 +381,10 @@
       const btn = document.getElementById("submitBtn");
       document.getElementById("formMsg").className = "msg";
 
+      if (!document.getElementById("paidChk").checked) {
+        showFormMsg("err", "حوّل الفلوس الأول، وبعدها علّم على \"أيوه، حوّلت\".");
+        return;
+      }
       if (buyer_name.length < 2) {
         showFormMsg("err", "اكتب اسمك الأول عشان نربط الطلب بيك.");
         return;
@@ -349,8 +422,8 @@
       } catch {
         showFormMsg("err", "تعذر الاتصال بالسيرفر حالياً، تأكد من الإنترنت وحاول تاني.");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "⚡ تم التحويل — أرسل الطلب وولّد كودي";
+        btn.disabled = !document.getElementById("paidChk").checked;
+        btn.textContent = "✅ حوّلت، ابعت الطلب";
       }
     }
 
@@ -371,6 +444,8 @@
       mPhone.textContent = o.sender_phone || "";
       meta.textContent = "";
       meta.append("الباقة: ", mPlan, " (", mAmount, " ج.م) • محوَّل من: ", mPhone);
+      const trAmt = document.getElementById("tr-amt");
+      if (trAmt) trAmt.textContent = String(o.amount_egp || "—");
 
       const badge = document.getElementById("tr-badge");
       const pend = document.getElementById("tr-pending-box");
@@ -445,7 +520,10 @@
       try { localStorage.removeItem("bedo_vf_order"); } catch {}
       document.getElementById("tracker-card").style.display = "none";
       document.getElementById("checkout-wrap").style.display = "block";
+      document.getElementById("paidChk").checked = false;
+      setPaid(false);
     }
+    setPaid(false);
 
     // Resume saved order if exists
     try {

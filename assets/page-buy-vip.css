@@ -130,3 +130,74 @@ html.vip[data-theme="light"] .b-hero, html.vip[data-theme="light"] .vault, html.
 [dir="rtl"] .step-no { text-align: right; }
 .vf-num { font-size: clamp(30px, 8.4vw, 52px); }
 @media (min-width: 1024px) { .vf-num { font-size: clamp(36px, 3.4vw, 52px); } }
+
+/* =========================================================
+   2026-12-18: pay first, then order (people were sending the
+   form before transferring, thinking the code comes first)
+   ========================================================= */
+/* 4-step path in the hero */
+.how { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; counter-reset: none; }
+.how li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 12px; border-radius: 14px; background: rgba(10,10,10,.55); border: 1px solid rgba(255,255,255,.14); color: #e9e9e9; font-size: 13px; font-weight: 600; line-height: 1.35;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.how li b { font-family: var(--f-lat); font-size: 13px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #fff; }
+.how li.how--key { border-color: rgba(201,164,90,.7); background: rgba(40,30,10,.7); }
+.how li.how--key b { background: var(--gold); color: #120d03; }
+.how li.how--key span::after { content: " أولاً"; color: #ecd49a; }
+@media (max-width: 639px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* step 2 */
+.pay-first { padding: 12px 14px; border-radius: 14px; background: rgba(201,164,90,.12); border: 1px solid rgba(201,164,90,.45); font-size: 14.5px; line-height: 1.7; color: var(--ink); }
+.pay-box { border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; background: var(--surface); }
+.pay-box__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.pay-box__lbl { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.pay-box .vf-num { font-size: clamp(26px, 6.6vw, 40px); }
+.pay-amt { font-family: var(--f-lat); font-stretch: 112%; font-weight: 700; font-size: clamp(26px, 6.6vw, 40px); line-height: 1; color: var(--ink); }
+.pay-amt small { font-family: var(--f-ar); font-size: 14px; color: var(--muted); font-weight: 600; }
+.pay-box__plan { padding: 10px 16px; font-size: 13px; color: var(--muted); }
+.pay-box__plan b { color: var(--ink); }
+.pay-ussd { width: 100%; text-align: center; white-space: normal; }
+.pay-ussd__hint { margin-top: -4px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.pay-ussd__hint b { color: var(--ink); }
+.pay-ways { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.pay-ways b { color: var(--ink); }
+@media (max-width: 420px) { .pay-box__row { grid-template-columns: 1fr auto; } .pay-box__lbl { grid-column: 1 / -1; } }
+@media (max-width: 1023px) { .pay-grid { grid-template-columns: minmax(0, 1fr); } }
+.pay-card, .form-card, .pay-box, .pay-box__row > * { min-width: 0; }
+.pay-box .vf-num { font-size: clamp(24px, 8vw, 44px); letter-spacing: 0; max-width: 100%; }
+/* phones: label + copy button on top, the big number / amount on its own full line */
+.pay-box__row { grid-template-columns: 1fr auto; grid-template-areas: "lbl btn" "val val"; }
+.pay-box__row .pay-box__lbl { grid-area: lbl; grid-column: auto; }
+.pay-box__row > .btn { grid-area: btn; }
+.pay-box__row > .vf-num, .pay-box__row > .pay-amt { grid-area: val; }
+@media (min-width: 1024px) { .pay-box .vf-num, .pay-amt { font-size: clamp(32px, 2.9vw, 44px); } }
+.ussd-code { direction: ltr; unicode-bidi: isolate; text-align: center; font-family: ui-monospace, Consolas, monospace; font-size: 16px; font-weight: 700; letter-spacing: .04em; color: var(--ink); padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px dashed var(--line-2); margin-top: -6px; }
+
+/* step 3: locked until "I already transferred" is ticked */
+.gate { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; cursor: pointer; border: 2px dashed rgba(201,164,90,.6); background: rgba(201,164,90,.07); transition: border-color .2s, background .2s; }
+.gate input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gate__box { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--gold); display: grid; place-items: center; transition: background .2s, transform .25s var(--ease); }
+.gate input:checked + .gate__box { background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23120d03' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 16px no-repeat; transform: scale(1.06); }
+.gate input:focus-visible + .gate__box { outline: 3px solid rgba(201,164,90,.5); outline-offset: 2px; }
+.gate__txt { font-size: 15px; line-height: 1.6; color: var(--ink); }
+.form-card:not(.is-locked) .gate { border-style: solid; background: rgba(201,164,90,.14); }
+.gate__hint { margin-top: -4px; font-size: 13px; color: var(--muted); }
+.form-card.is-locked #formFields { opacity: .38; filter: grayscale(.6); pointer-events: none; }
+.form-card #formFields { transition: opacity .3s, filter .3s; }
+.fhint { font-size: 12px; line-height: 1.6; color: #e3c98f; }
+html[data-theme="light"] .fhint { color: #8a6a26; }
+#submitBtn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* tracker: reminder for orders sent before paying */
+.tr-paynow { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(201,164,90,.10); border: 1px solid rgba(201,164,90,.35); color: #ecd49a; }
+.tr-paynow b { color: #fff; }
+
+/* FAQ */
+.faq { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.faq details { border: 1px solid var(--line); border-radius: 16px; background: var(--bg); padding: 0 16px; }
+.faq summary { cursor: pointer; list-style: none; padding: 15px 0; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; gap: 10px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); font-size: 20px; line-height: 1; transition: transform .25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 15px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.faq details p b { color: var(--ink); }
+@media (max-width: 1023px) { .faq { grid-template-columns: 1fr; } }
