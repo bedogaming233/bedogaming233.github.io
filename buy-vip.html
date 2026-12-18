@@ -24,7 +24,7 @@
     })();
   </script>
   <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-buy-vip.css?v=20261218" />
+  <link rel="stylesheet" href="./assets/page-buy-vip.css?v=20261218b" />
   <script src="./assets/bedo3.js" defer></script>
 </head>
 <body>
@@ -207,7 +207,7 @@
               <div class="pay-note">⚠️ داخل مصر <b>فودافون كاش بس</b> (مفيش إنستا باي). من بره مصر (USDT / PayPal) كلّمنا <a href="https://t.me/Bedogaming211" target="_blank" rel="noopener" dir="ltr">@Bedogaming211</a>.</div>
             </div>
 
-            <div class="form-card is-locked" id="formCard">
+            <div class="form-card" id="formCard">
               <p class="step-no" dir="ltr">03</p>
               <h2 class="step-title">حوّلت؟ اكتب بياناتك والكود يطلعلك</h2>
 
@@ -216,7 +216,7 @@
                 <span class="gate__box" aria-hidden="true"></span>
                 <span class="gate__txt">أيوه، <b>حوّلت <span class="num" id="gateAmt">500</span> ج.م</b> على <b class="num" dir="ltr">01036080766</b> خلاص</span>
               </label>
-              <p class="gate__hint" id="gateHint">⬆️ حوّل الأول من الخطوة 2، وبعدها علّم هنا عشان الخانات تتفتح.</p>
+              <p class="gate__hint" id="gateHint">حوّل الأول من الخطوة 2، وبعدها علّم هنا قبل ما تبعت.</p>
 
               <div class="fgrid" id="formFields">
                 <div class="fg">
@@ -237,7 +237,7 @@
                   <input id="inpContact" class="inp" maxlength="60" placeholder="@username أو 010..." />
                 </div>
               </div>
-              <button type="button" class="btn btn--primary" id="submitBtn" onclick="submitVfOrder()" disabled>✅ حوّلت، ابعت الطلب</button>
+              <button type="button" class="btn btn--primary" id="submitBtn" onclick="submitVfOrder()">✅ حوّلت، ابعت الطلب</button>
               <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
             </div>
           </div>
@@ -350,15 +350,15 @@
     }
 
     /* the order form stays locked until the buyer confirms they already transferred */
+    /* fields are never locked (a greyed-out form made buyers think the page was broken);
+       the "I transferred" tick is only checked when they press send */
     function setPaid(on) {
       const card = document.getElementById("formCard");
-      card.classList.toggle("is-locked", !on);
-      document.querySelectorAll("#formFields input").forEach(i => { i.disabled = !on; });
-      document.getElementById("submitBtn").disabled = !on;
+      card.classList.remove("is-locked");
+      card.classList.remove("gate-miss");
       document.getElementById("gateHint").textContent = on
         ? "✓ تمام. اكتب نفس الرقم اللي حوّلت منه، والكود هيظهرلك أول ما الفلوس توصل."
-        : "⬆️ حوّل الأول من الخطوة 2، وبعدها علّم هنا عشان الخانات تتفتح.";
-      if (on) setTimeout(() => document.getElementById("inpName").focus({ preventScroll: true }), 80);
+        : "حوّل الأول من الخطوة 2، وبعدها علّم هنا قبل ما تبعت.";
     }
 
     function copyText(text, btn) {
@@ -382,7 +382,10 @@
       document.getElementById("formMsg").className = "msg";
 
       if (!document.getElementById("paidChk").checked) {
-        showFormMsg("err", "حوّل الفلوس الأول، وبعدها علّم على \"أيوه، حوّلت\".");
+        showFormMsg("err", "علّم على مربع \"أيوه، حوّلت\" اللي فوق الأول، بعد ما تحوّل الفلوس.");
+        const card = document.getElementById("formCard");
+        card.classList.remove("gate-miss"); void card.offsetWidth; card.classList.add("gate-miss");
+        document.querySelector("label.gate").scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
       if (buyer_name.length < 2) {
@@ -422,7 +425,7 @@
       } catch {
         showFormMsg("err", "تعذر الاتصال بالسيرفر حالياً، تأكد من الإنترنت وحاول تاني.");
       } finally {
-        btn.disabled = !document.getElementById("paidChk").checked;
+        btn.disabled = false;
         btn.textContent = "✅ حوّلت، ابعت الطلب";
       }
     }

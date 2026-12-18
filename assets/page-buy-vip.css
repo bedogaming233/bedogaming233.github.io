@@ -186,6 +186,9 @@ html.vip[data-theme="light"] .b-hero, html.vip[data-theme="light"] .vault, html.
 .fhint { font-size: 12px; line-height: 1.6; color: #e3c98f; }
 html[data-theme="light"] .fhint { color: #8a6a26; }
 #submitBtn:disabled { opacity: .45; cursor: not-allowed; }
+.form-card.gate-miss .gate { border-color: #e39a3b; background: rgba(227,154,59,.16); animation: gate-nudge .5s ease 2; }
+@keyframes gate-nudge { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+html.still .form-card.gate-miss .gate { animation: none; }
 
 /* tracker: reminder for orders sent before paying */
 .tr-paynow { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(201,164,90,.10); border: 1px solid rgba(201,164,90,.35); color: #ecd49a; }
