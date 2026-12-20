@@ -80,6 +80,10 @@
     .vt-float { animation: vtFloat 6s ease-in-out infinite; }
     @keyframes vtFloat { 50% { transform: translateY(-10px); } }
 
+    /* 3D trophy: the drawing stays until the first 3D frame, and if WebGL is missing */
+    .vt-mg.has-trophy { max-width: 560px; }
+    .vt-mg.has-trophy .vt-card, .vt-mg.has-trophy .vt-float { display: none; }
+
     /* topic tabs */
     .vt-tabs { position: sticky; top: var(--nav-h); z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
     .vt-tabs .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
@@ -177,7 +181,7 @@
     #vtFx { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
     @media (max-width: 960px) {
       .vt-hero__grid { grid-template-columns: 1fr; }
-      .vt-mg { max-width: 300px; order: -1; }
+      .vt-mg { max-width: 300px; order: -1; } .vt-mg.has-trophy { max-width: 300px; }
       .vt-board { grid-template-columns: 1fr; }
       .composer { position: static; }
     }
@@ -230,7 +234,7 @@
             <a class="btn btn--ghost" href="#board" data-ar="اكتب رأيك" data-en="Share an idea">اكتب رأيك</a>
           </div>
         </div>
-        <div class="vt-mg" aria-hidden="true">
+        <div class="vt-mg" data-trophy aria-hidden="true">
           <svg viewBox="0 0 460 460">
             <defs>
               <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4162c" /><stop offset="1" stop-color="#e39a3b" /></linearGradient>
@@ -754,5 +758,6 @@
     loadPolls(); loadBoard(true);
     setInterval(() => { if (!document.hidden) loadPolls(); }, 45000);
   </script>
+  <script src="./assets/trophy3d.js?v=20261220" defer></script>
 </body>
 </html>
