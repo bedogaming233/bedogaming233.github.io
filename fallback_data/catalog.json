@@ -4,31 +4,31 @@
     {
       "id": 1,
       "slug": "bedo-football-2027-slim",
-      "title_ar": "BEDO FOOTBALL 2027 — النسخة الموحّدة (v11.2.0 • Build 43 الهوية الجديدة)",
-      "title_en": "BEDO FOOTBALL 2027 — Universal Edition (v11.2.0 • Build 43 Full UI Rebrand)",
+      "title_ar": "BEDO FOOTBALL 2027 — النسخة الموحّدة (v11.2.0 • Build 45 إصلاح الدوري والتتويج)",
+      "title_en": "BEDO FOOTBALL 2027 — Universal Edition (v11.2.0 • Build 45 My League Trophy & Season Fix)",
       "category": "games",
-      "version": "v11.2.0 (Build 43 • Rev 31)",
+      "version": "v11.2.0 (Build 45 • Rev 32)",
       "file_size": "144.4 MB",
       "host_label": "Cloudflare R2 Direct",
-      "summary_ar": "إطلاق الهوية الجديدة الكاملة BEDO FOOTBALL 2027 (Build 43 / Rev 31 • 144.4 MB): تغيير شامل 100% لشكل اللعبة، أيقونة جديدة، شاشة استوديو BEDO GAMING، شاشة بداية أسطورية، كل القوائم والخلفيات والكروت وملعب الخطة بألوان Obsidian × Gold × Crimson + كامل تحديث 17 ديسمبر (باكس جوارديولا + 314 لاعب + الأطقم الحقيقية + حل اللينك أب)!",
-      "summary_en": "All-New BEDO FOOTBALL 2027 Full Visual Rebrand (Build 43 / Rev 31 • 144.4 MB): Complete 100% AAA redesign of App Icon, BEDO GAMING Studio Splash, Hero Title Screen, Obsidian × Gold Menus, Home Tiles, Mode Cards & Game Plan Pitch + Full 17 Dec Live Update (Pep Pack + 314 Players + Real Kits + Link-Up Fix)!",
+      "summary_ar": "تحديث BEDO FOOTBALL 2027 (Build 45 / Rev 32 • 144.4 MB): إصلاح نهائي لظهور احتفالية التتويج ورفع درع الدوري 3D في My League (الدوري المصري ORA والدوريات) + حل جذري لمشاكل نهاية الموسم (بدء موسم جديد وتغيير النادي بدون تكرار آخر مباراة) + الهوية البصرية الكاملة وتحديث 17 ديسمبر!",
+      "summary_en": "BEDO FOOTBALL 2027 Update (Build 45 / Rev 32 • 144.4 MB): Complete 3D League Trophy & Shield Lift Ceremony Fix in My League (Egyptian League ORA & Leagues) + Permanent Season-End Fix (clean new season & club switch, zero final-match replay loop) + Full AAA UI & 17 Dec Live Update!",
       "features_ar": "",
       "features_en": "",
       "install_ar": "",
       "install_en": "",
-      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build43_Universal.apk",
+      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build45_Universal.apk",
       "mirror_url": "",
-      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=4331",
+      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=4532",
       "has_cover_data": false,
       "featured": 1,
       "published": 1,
-      "downloads": 68510,
-      "works_count": 1309,
-      "broken_reports": 975,
-      "comment_count": 429,
+      "downloads": 68560,
+      "works_count": 1748,
+      "broken_reports": 1320,
+      "comment_count": 570,
       "avg_rating": 4.7,
       "created_at": 1795550000000,
-      "updated_at": 1797564641000
+      "updated_at": 1797746757000
     },
     {
       "id": 2,
@@ -52,10 +52,10 @@
       "featured": 0,
       "published": 1,
       "downloads": 606,
-      "works_count": 16,
-      "broken_reports": 12,
-      "comment_count": 3,
-      "avg_rating": 4.7,
+      "works_count": 29,
+      "broken_reports": 21,
+      "comment_count": 4,
+      "avg_rating": 3.8,
       "created_at": 1795561663183,
       "updated_at": 1795561663183
     }
@@ -66,6 +66,6 @@
     "mods": 0,
     "apps": 0,
     "files": 0,
-    "total_downloads": 69116
+    "total_downloads": 69166
   }
 }
