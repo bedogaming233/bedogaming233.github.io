@@ -50,8 +50,8 @@
     @keyframes vtGlow { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-4%,3%,0) scale(1.08); } }
     @keyframes vtGrid { to { background-position: 44px 44px, 44px 44px; } }
     .vt-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
-    .vt-hero h1 { font-size: var(--t-display); line-height: 1.02; font-weight: 800; letter-spacing: -.01em; margin: 10px 0 18px; }
-    .vt-hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .vt-hero h1 { font-size: clamp(44px, 4.4vw, 66px); line-height: 1.5; font-weight: 800; letter-spacing: -.01em; margin: 10px 0 18px; }
+    .vt-hero h1 .grad { display: inline-block; padding-block: .14em .22em; margin-bottom: -.12em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .vt-hero .lead { color: var(--muted); font-size: var(--t-lg); max-width: 34ch; }
     .vt-stats { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
     .vt-stats b { display: block; font-family: var(--f-lat); font-size: clamp(28px, 3vw, 40px); font-weight: 800; }
