@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>👑 شراء اشتراك Bedo VIP — فودافون كاش (تفعيل فوري)</title>
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="gaming" />
   <meta name="description" content="اشترك في Bedo VIP بفودافون كاش واستلم كود التفعيل الشخصي على نفس الصفحة أول ما التحويل يتأكد." />
@@ -13,8 +13,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/img/floodlight-rush.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/gate.webp" media="(min-width: 1024px)" />
+  <link rel="preload" as="image" href="./assets/arena/gate-p.webp" media="(max-width: 1023px)" />
   <script>
     (function(){
       try {
@@ -23,9 +24,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-buy-vip.css?v=20261218b" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-buy-vip.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
 </head>
 <body>
   <!-- Bedo 3 / gaming, VIP checkout (gold accent): hero = floodlights + words box + live order tracker; moment = the Vodafone Cash number set large -->
@@ -54,10 +56,8 @@
 
   <main id="main">
     <!-- 1. Hero: the offer, and the live order tracker beside it once an order exists -->
-    <section class="b-hero buy-hero" id="top" data-enter>
-      <div class="b-hero__media">
-        <img src="./assets/img/floodlight-rush.jpg" alt="كشافات استاد منورة والملعب في النص بالليل" width="1600" height="1138" fetchpriority="high" />
-      </div>
+    <section class="b-hero buy-hero ar" id="top" data-enter>
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/gate-p.webp" /><img src="./assets/arena/gate.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="gate"></canvas></div></div>
       <div class="wrap buy-hero__grid">
         <div class="b-hero__box">
           <p class="eyebrow lat enter" dir="ltr">Bedo VIP</p>
@@ -297,7 +297,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photo: floodlight-rush via Unsplash (Unsplash License).</p>
       <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
     </div>
   </footer>
@@ -541,5 +540,6 @@
       }
     } catch {}
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

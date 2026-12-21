@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="description" content="صوّت واختار التحديث الجاي في Bedo Gaming Football 2027: لاعيبة وأوجه 3D، استادات، بطولات، أطوار لعب وتصميمات — وشارك رأيك وصورك." />
   <link rel="canonical" href="https://bedogaming.com/vote.html" />
   <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- ADSTERRA POPUNDER (async) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -33,8 +33,9 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <script src="./assets/page-extras.js" defer></script>
   <style>
     /* ============ VOTE PAGE ============ */
@@ -218,7 +219,8 @@
   </header>
 
   <main id="main">
-    <section class="vt-hero">
+    <section class="vt-hero ar">
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/ballot-p.webp" /><img src="./assets/arena/ballot.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="ballot"></canvas></div></div>
       <div class="wrap vt-hero__grid">
         <div>
           <span class="vt-live"><i></i><span data-ar="التصويت شغال دلوقتي" data-en="Voting is live">التصويت شغال دلوقتي</span></span>
@@ -234,24 +236,24 @@
             <a class="btn btn--ghost" href="#board" data-ar="اكتب رأيك" data-en="Share an idea">اكتب رأيك</a>
           </div>
         </div>
-        <div class="vt-mg" data-trophy aria-hidden="true">
+        <div class="vt-mg" aria-hidden="true">
           <svg viewBox="0 0 460 460">
             <defs>
               <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4162c" /><stop offset="1" stop-color="#e39a3b" /></linearGradient>
-              <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1f1f" /><stop offset="1" stop-color="#121212" /></linearGradient>
+              <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1f1f" /><stop offset="1" stop-color="#1b1512" /></linearGradient>
             </defs>
             <g class="vt-orbit"><circle cx="230" cy="230" r="200" fill="none" stroke="url(#gC)" stroke-opacity=".35" stroke-dasharray="2 10" stroke-width="2" /><circle cx="230" cy="30" r="6" fill="#e39a3b" /></g>
-            <g class="vt-orbit r2"><circle cx="230" cy="230" r="160" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1" /><circle cx="390" cy="230" r="4" fill="#c4162c" /><circle cx="70" cy="230" r="3" fill="#efefef" fill-opacity=".5" /></g>
-            <g class="vt-card c1"><rect x="185" y="150" width="90" height="60" rx="10" fill="#efefef" /><path d="M205 180l12 12 24-26" stroke="#c4162c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
-            <g class="vt-card c2"><rect x="185" y="150" width="90" height="60" rx="10" fill="#efefef" /><circle cx="214" cy="180" r="9" fill="#e39a3b" /><rect x="230" y="174" width="32" height="12" rx="6" fill="#bdbdbd" /></g>
-            <g class="vt-card c3"><rect x="185" y="150" width="90" height="60" rx="10" fill="#efefef" /><path d="M215 168l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#c4162c" transform="translate(15 -5) scale(.9)" /></g>
+            <g class="vt-orbit r2"><circle cx="230" cy="230" r="160" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1" /><circle cx="390" cy="230" r="4" fill="#c4162c" /><circle cx="70" cy="230" r="3" fill="#f4eee5" fill-opacity=".5" /></g>
+            <g class="vt-card c1"><rect x="185" y="150" width="90" height="60" rx="10" fill="#f4eee5" /><path d="M205 180l12 12 24-26" stroke="#c4162c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <g class="vt-card c2"><rect x="185" y="150" width="90" height="60" rx="10" fill="#f4eee5" /><circle cx="214" cy="180" r="9" fill="#e39a3b" /><rect x="230" y="174" width="32" height="12" rx="6" fill="#bdbdbd" /></g>
+            <g class="vt-card c3"><rect x="185" y="150" width="90" height="60" rx="10" fill="#f4eee5" /><path d="M215 168l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#c4162c" transform="translate(15 -5) scale(.9)" /></g>
             <g class="vt-float">
               <rect x="130" y="228" width="200" height="140" rx="22" fill="url(#gBox)" stroke="#ffffff" stroke-opacity=".14" />
-              <rect x="170" y="222" width="120" height="14" rx="7" fill="#0a0a0a" stroke="url(#gC)" stroke-width="2" />
+              <rect x="170" y="222" width="120" height="14" rx="7" fill="#0b090a" stroke="url(#gC)" stroke-width="2" />
               <g class="vt-eq" fill="url(#gC)">
                 <rect x="170" y="290" width="16" height="56" rx="4" /><rect x="196" y="290" width="16" height="56" rx="4" /><rect x="222" y="290" width="16" height="56" rx="4" /><rect x="248" y="290" width="16" height="56" rx="4" /><rect x="274" y="290" width="16" height="56" rx="4" />
               </g>
-              <text x="230" y="270" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="800" font-size="18" fill="#efefef" letter-spacing="3">VOTE 2027</text>
+              <text x="230" y="270" text-anchor="middle" font-family="Anybody, sans-serif" font-weight="800" font-size="18" fill="#f4eee5" letter-spacing="3">VOTE 2027</text>
             </g>
           </svg>
         </div>
@@ -514,7 +516,7 @@
     addEventListener("resize", sizeFx); sizeFx();
     function burst(x, y) {
       if (document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const cols = ["#c4162c", "#e39a3b", "#efefef", "#c9a45a"];
+      const cols = ["#c4162c", "#e39a3b", "#f4eee5", "#c9a45a"];
       for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, life: 1, r: 2 + Math.random() * 3, c: cols[i % cols.length] }); }
       if (!fxRun) { fxRun = true; requestAnimationFrame(tick); }
     }
@@ -758,6 +760,6 @@
     loadPolls(); loadBoard(true);
     setInterval(() => { if (!document.hidden) loadPolls(); }, 45000);
   </script>
-  <script src="./assets/trophy3d.js?v=20261220" defer></script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

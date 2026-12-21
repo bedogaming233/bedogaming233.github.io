@@ -149,5 +149,10 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
+  // the Vote link and the tour cards carry both languages; follow <html lang> on every page
+  function words() { var en = root.lang === "en"; document.querySelectorAll("#n-vote [data-en], .cards [data-en]").forEach(function (e) { e.textContent = e.getAttribute(en ? "data-en" : "data-ar"); }); }
+  new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", words); else words();
+
   window.BedoUI = { resplit: function () { if (!still) frame(); } };
 })();

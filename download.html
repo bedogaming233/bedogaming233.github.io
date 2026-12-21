@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="description" content="صفحة التحميل المباشر الرسمية من Bedo Gaming — روابط سريعة مفحوصة بدون VPN مع تقييمات وتعليقات اللاعبين." />
   <link rel="canonical" href="https://bedogaming.com/download.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -25,8 +25,9 @@
   <meta name="site-kind" content="gaming" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/img/stadium-night.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/phone.webp" media="(min-width: 1024px)" />
+  <link rel="preload" as="image" href="./assets/arena/phone-p.webp" media="(max-width: 1023px)" />
   <!-- ADSTERRA POPUNDER (bedogaming.com Anti-AdBlock, async) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -42,9 +43,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-download.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-download.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <script src="./assets/page-extras.js" defer></script>
 </head>
 <body class="pg-dl" data-count="#dlCountVal, #worksCnt">
@@ -100,11 +102,8 @@
 
   <main id="main">
     <!-- 1. Stage: the file itself (cover, size, download), over the night stadium -->
-    <section class="dl-stage" data-enter>
-      <div class="dl-stage__media" aria-hidden="true">
-        <img src="./assets/img/stadium-night.jpg" alt="" width="2000" height="1333" fetchpriority="high" />
-        <span class="dl-sweep"></span>
-      </div>
+    <section class="dl-stage ar" data-enter>
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/phone-p.webp" /><img src="./assets/arena/phone.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="phone"></canvas></div></div>
       <div class="wrap dl-stage__body">
         <a class="crumb enter" href="./library.html" id="crumbBack">→ العودة للمكتبة الرسمية</a>
         <!-- DYNAMIC ITEM CONTENT -->
@@ -145,7 +144,7 @@
     <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
 
     <!-- Moment: giant type, the stadium passes through the letters -->
-    <section class="sec dl-moment" data-gtype="./assets/img/floodlight-rush.jpg">
+    <section class="sec dl-moment" data-gtype="./assets/arena/crowd.webp">
       <div class="wrap">
         <p class="gtype lat" dir="ltr" aria-hidden="true">Bedo Gaming</p>
         <div class="gtype-row">
@@ -201,7 +200,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photos: stadium-night and floodlight-rush via Unsplash (Unsplash License).</p>
       <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
     </div>
   </footer>
@@ -992,5 +990,6 @@
     applyLang();
     loadItem();
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

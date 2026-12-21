@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="gaming" />
   <meta name="description" content="الصفحة الرسمية للدعم والتبرع وجميع حسابات Bedo Gaming (بدر أحمد) — فودافون كاش، باي بال، باينانس، باي بيت، ويوتيوب وتليجرام وتيك توك وفيسبوك." />
@@ -28,8 +28,9 @@
   <meta name="twitter:image" content="https://bedogaming.com/favicon-512x512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./hero-stage.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/tifo.webp" media="(min-width: 1024px)" />
+  <link rel="preload" as="image" href="./assets/arena/tifo-p.webp" media="(max-width: 1023px)" />
   <script>
     (function(){
       try {
@@ -43,9 +44,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-support.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-support.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <script src="./assets/page-motion.js" defer></script>
 </head>
 <body>
@@ -84,10 +86,8 @@
 
   <main id="main">
     <!-- 1. Hero: who runs the channel, and the three ways in -->
-    <section class="b-hero sup-hero" id="top" data-enter>
-      <div class="b-hero__media">
-        <img src="./hero-stage.jpg" alt="لاعب كورة بيجري بالكورة تحت كشافين في ملعب ضلمة" width="1280" height="714" fetchpriority="high" />
-      </div>
+    <section class="b-hero sup-hero ar" id="top" data-enter>
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/tifo-p.webp" /><img src="./assets/arena/tifo.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="tifo"></canvas></div></div>
       <div class="wrap b-hero__body">
         <div class="b-hero__box">
           <div class="who enter">
@@ -220,7 +220,7 @@
     </section>
 
     <!-- 3. Moment + all official channels -->
-    <section class="sec" id="socials" data-gtype="./assets/img/stadium-night.jpg">
+    <section class="sec" id="socials" data-gtype="./assets/arena/crowd.webp">
       <div class="wrap">
         <h2 class="gtype" id="x-big">تابعنا.</h2>
         <div class="gtype-row">
@@ -359,7 +359,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photo: stadium-night via Unsplash (Unsplash License).</p>
       <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
     </div>
   </footer>
@@ -574,5 +573,6 @@
 
     applyLang();
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

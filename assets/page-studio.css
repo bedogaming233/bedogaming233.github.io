@@ -3,11 +3,11 @@
    (no green: "success" reads as bright ink, "danger" as a lighter crimson). */
 
 :root {
-  --bg: #0a0a0a;
-  --surface: #151515; --surface-2: #1c1c1c; --surface-3: #262626;
+  --bg: #0b090a;
+  --surface: #171314; --surface-2: #221c1d; --surface-3: #262626;
   --border: rgba(255, 255, 255, .09); --border-strong: rgba(255, 255, 255, .17);
   --spec: inset 0 1px 0 rgba(255, 255, 255, .05);
-  --ink: #efefef; --muted: #9a9a9a; --muted-2: #b4b4b4;
+  --ink: #f4eee5; --muted: #b7aca3; --muted-2: #b4b4b4;
   /* action = crimson (bright variant only where it is text on black) */
   --blue: #e8475a; --blue-hover: #c8162d; --blue-soft: rgba(177, 18, 38, .16); --blue-border: rgba(232, 71, 90, .42);
   --gold: #c9a45a; --gold-soft: rgba(201, 164, 90, .13); --gold-border: rgba(201, 164, 90, .4);
@@ -47,7 +47,7 @@ body.st::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-e
 .app { display: none; }
 .app.open { display: block; animation: b3-fade .4s var(--ease) both; }
 
-.nav { position: sticky; top: 0; z-index: 50; background: rgba(10, 10, 10, .78); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--border); }
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(11, 9, 10, .78); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--border); }
 .nav-in { max-width: 1240px; margin: 0 auto; min-height: 60px; padding: 8px clamp(14px, 3vw, 28px); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-lat); font-stretch: 115%; font-weight: 700; font-size: 15px; min-width: 0; white-space: nowrap; }
 .shield { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--f-lat); font-weight: 800; font-size: 11px; flex-shrink: 0; }
@@ -123,7 +123,7 @@ body.st::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-e
 .cov-preview { display: none; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #070707; position: relative; }
 .cov-preview.has { display: block; animation: b3-fade .3s var(--ease) both; }
 .cov-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cov-size-tag { position: absolute; bottom: 8px; inset-inline-end: 8px; padding: 3px 9px; border-radius: 99px; background: rgba(10, 10, 10, .85); border: 1px solid rgba(255, 255, 255, .14); color: #efefef; font-size: 11px; font-weight: 700; }
+.cov-size-tag { position: absolute; bottom: 8px; inset-inline-end: 8px; padding: 3px 9px; border-radius: 99px; background: rgba(11, 9, 10, .85); border: 1px solid rgba(255, 255, 255, .14); color: #f4eee5; font-size: 11px; font-weight: 700; }
 .cov-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .file-lbl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px;
   background: var(--blue-soft); border: 1px solid var(--blue-border); color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer;

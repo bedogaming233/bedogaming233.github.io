@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="description" content="ورشة مبدعي Bedo Gaming Football 2027 — شارك وحمّل الأوجه الـ 3D بصيغة GLB مع معاينة تفاعلية 360°، الكروت، الأطقم، الشعارات، الاستادات، وسكوربورد البث + المجتمع الحي وتصويت تحديث الخميس." />
   <link rel="canonical" href="https://bedogaming.com/community.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -25,8 +25,9 @@
   <meta name="site-kind" content="gaming" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/img/floodlight-rush.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/workshop.webp" media="(min-width: 1024px)" />
+  <link rel="preload" as="image" href="./assets/arena/workshop-p.webp" media="(max-width: 1023px)" />
   <!-- ADSTERRA POPUNDER (bedogaming.com Anti-AdBlock, async — zero render blocking) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -42,9 +43,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-community.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-community.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <script src="./assets/page-extras.js" defer></script>
 </head>
 <body class="pg-cm" data-mobile-view="workshop" data-count="#pollTotalLbl">
@@ -78,11 +80,8 @@
 
   <main id="main">
     <!-- 1. Hero: the workshop name + upload, over the floodlights -->
-    <section class="cm-hero" data-enter>
-      <div class="cm-hero__media" aria-hidden="true">
-        <img src="./assets/img/floodlight-rush.jpg" alt="" width="1600" height="1138" fetchpriority="high" />
-        <span class="cm-beams"><i></i><i></i><i></i></span>
-      </div>
+    <section class="cm-hero ar" data-enter>
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/workshop-p.webp" /><img src="./assets/arena/workshop.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="workshop"></canvas></div></div>
       <div class="wrap cm-hero__body">
         <div class="ws-header">
           <div class="ws-title-box">
@@ -287,7 +286,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photo: floodlight-rush via Unsplash (Unsplash License).</p>
       <button class="admin-trigger" onclick="openAdminModal()">دخول المطور (Admin)</button>
     </div>
   </footer>
@@ -2290,5 +2288,6 @@
     fetchThursdayPoll();
     fetchPosts(false);
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

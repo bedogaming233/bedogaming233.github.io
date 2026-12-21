@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="gaming" />
   <meta name="description" content="حمّل BEDO FOOTBALL 2027 التطبيق الموحّد v11.2.0 (Build 45 • 144.4 MB) أوفلاين بالكامل: تطبيق واحد للجميع + نظام إشعارات وتحديثات ذكي + شعارات الأندية الصحيحة + الجرافيك العالي 1080p!" />
@@ -47,8 +47,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/img/stadium-night.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/home.webp" media="(min-width: 1024px)" />
   <!-- ADSTERRA POPUNDER (bedogaming.com Anti-AdBlock, async — zero render blocking) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -64,8 +64,9 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <style>
     /* index only: features bento and explore grid sizing */
     #features .tile { min-height: 300px; }
@@ -112,12 +113,9 @@
 
   <main id="main">
     <!-- 1. Hero -->
-    <section class="b-hero" id="overview" data-enter>
-      <div class="b-hero__media">
-        <img src="./assets/img/stadium-night.jpg" alt="استاد كورة بالليل والكشافات منورة على الملعب" width="2000" height="1333" fetchpriority="high" data-parallax="90" />
-      </div>
-      <div class="wrap b-hero__body">
-        <div class="b-hero__box">
+    <div class="ar tour" id="overview" data-tour>
+      <div class="ar-media"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/home-p.webp" /><img src="./assets/arena/home.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="home"></canvas><nav class="dots" aria-label="Tour"><a href="#c0" aria-label="1"></a><a href="#c1" aria-label="2"></a><a href="#c2" aria-label="3"></a><a href="#c3" aria-label="4"></a><a href="#c4" aria-label="5"></a></nav></div></div>
+      <section class="ch on" id="c0" data-enter><div class="wrap"><div>
           <p class="eyebrow lat enter" dir="ltr">Bedo Gaming</p>
           <h1 class="display lat enter"><span dir="ltr">Football<br />2027</span></h1>
           <p class="lead enter" id="t-sub">الدوري المصري والبريميرليج في جيبك، شغالين أوفلاين، وتحديث جديد كل خميس.</p>
@@ -128,25 +126,25 @@
             </button>
             <a class="btn btn--ghost" data-magnetic href="#features" id="t-seefeat">شوف المميزات</a>
           </div>
-          <p class="fine enter"><a id="mirrorLink" href="./download.html?id=1"><span id="mirrorTxt">صفحة التحميل والتقييمات</span></a></p>
-        </div>
-      </div>
-      <div class="b-hero__facts">
-        <div class="wrap">
-          <ul class="facts">
+          <p class="fine enter"><a id="mirrorLink" href="./download.html?id=1"><span id="mirrorTxt">صفحة التحميل والتقييمات</span></a></p></div></div></section>
+<div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div></div>
+      <section class="ch" id="c1"><div class="wrap"><div><h2 id="tr1h">نجوم الدوري المصري</h2><p id="tr1p">180 وش 3D للاعيبة، والباكدج بتاعهم بيتفتح بإعلان.</p><div class="cards">
+  <div class="card"><b>9</b><i data-ar="مهاجم" data-en="Striker">مهاجم</i><svg viewBox="0 0 100 84"><path d="M4 84c2-25 14-34 33-37l1-8c-6-5-9-12-8-21C31 7 39 1 50 1s19 6 20 17c1 9-2 16-8 21l1 8c19 3 31 12 33 37z" fill="#1b0408"/><path d="M37 47c7 7 19 7 26 0l3 1c-6 13-26 13-32 0z" fill="#e39a3b"/></svg></div>
+  <div class="card"><b>10</b><i data-ar="صانع ألعاب" data-en="Playmaker">صانع ألعاب</i><svg viewBox="0 0 100 84"><path d="M4 84c2-25 14-34 33-37l1-8c-6-5-9-12-8-21C27 5 41-3 52 2c14-3 22 9 18 18 0 8-3 14-8 19l1 8c19 3 31 12 33 37z" fill="#3b210a"/><path d="M37 47c7 7 19 7 26 0l3 1c-6 13-26 13-32 0z" fill="#c4162c"/></svg></div>
+  <div class="card"><b>1</b><i data-ar="حارس" data-en="Keeper">حارس</i><svg viewBox="0 0 100 84"><path d="M4 84c2-25 14-34 33-37l1-8c-6-5-9-12-8-21C31 7 39 1 50 1s19 6 20 17c1 9-2 16-8 21l1 8c19 3 31 12 33 37z" fill="#2c2522"/><path d="M37 47c7 7 19 7 26 0l3 1c-6 13-26 13-32 0z" fill="#c4162c"/></svg></div></div></div></section>
+      <section class="ch" id="c2"><div class="wrap"><div><h2 id="tr2h">سكوربورد زي التلفزيون</h2><p id="tr2p">النتيجة والوقت بشكل البث الحقيقي، طول الماتش.</p><div class="tv"><span style="--c:#c4162c">AHL</span><b>2 - 1</b><span style="--c:#8b8178">ZAM</span><time id="clk">67:12</time></div></div></div></section>
+      <section class="ch" id="c3"><div class="wrap"><div><h2 id="tr3h">كل كرسي في مكانه</h2><p id="tr3p">مدرجات وكشافات وجمهور، والماتش بالليل ليه طعم تاني.</p><a class="btn btn--ghost" href="#grounds" id="tr3b">شوف الاستادات</a></div></div></section>
+      <section class="ch" id="c4"><div class="wrap"><div><h2 id="tr4h">التحديث الجاي بإيدك</h2><p id="tr4p">الناس بتصوّت على اللي ينزل بعد كده، وصوتك محسوب معاهم.</p><a class="btn btn--primary" href="./vote.html" id="tr4b">صوّت دلوقتي</a></div></div></section>
+    </div>
+    <div class="tour-facts"><div class="wrap"><ul class="facts">
             <li><b class="num" dir="ltr"><span data-count="20">20</span></b><span id="fx1">نادي في الدوري المصري ORA</span></li>
             <li><b class="num" dir="ltr"><span data-count="180">180</span></b><span id="fx2">وش 3D للاعيبة</span></li>
             <li><b class="num" dir="ltr"><span data-count="144.4">144.4</span><small>MB</small></b><span id="fx3">حجم Build 45</span></li>
             <li><b class="num" dir="ltr"><span data-count="120">120</span></b><span id="fx4">FPS على الموبايلات اللي بتدعمها</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div></div>
+          </ul></div></div>
 
     <!-- 2. Moment: giant type, the stadium passes through the letters -->
-    <section class="sec" id="pitch" data-gtype="./assets/img/stadium-night.jpg">
+    <section class="sec" id="pitch" data-gtype="./assets/arena/crowd.webp">
       <div class="wrap">
         <h2 class="gtype" id="t-big">ملعبك. بتاعك.</h2>
         <div class="gtype-row">
@@ -159,6 +157,9 @@
     <!-- 300x250 sits right after the first content screen, where phone visitors still are -->
     <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
 
+
+    <section class="sec sec--tight" id="grounds"><div class="wrap"><div class="sec-head"><h2 class="h2" id="gr-h">6 استادات في النسخة المجانية.</h2><p class="lead muted" id="gr-p">كل ماتش في ملعب بشكل وجو مختلف.</p></div><div class="shelf"><figure><img src="./assets/arena/m0.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m1.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m2.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m3.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m4.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m5.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure></div></div></section>
+
     <!-- 3. Features -->
     <section class="sec sec--surface" id="features">
       <div class="wrap">
@@ -168,7 +169,7 @@
         </div>
         <div class="grid-6">
           <article class="tile tile--photo span-4 full-md">
-            <img src="./assets/img/stadium-aerial-960.webp" srcset="./assets/img/stadium-aerial-500.webp 500w, ./assets/img/stadium-aerial-960.webp 960w" sizes="(max-width: 1023px) 100vw, 66vw" width="960" height="716" alt="استاد منور بالليل من فوق ونص المدينة حواليه" class="px-room" data-parallax="50" loading="lazy" decoding="async" />
+            <img src="./assets/arena/above.webp" width="1600" height="900" alt="مجسم الاستاد من فوق والملعب منور" class="px-room" data-parallax="50" loading="lazy" decoding="async" />
             <span class="chip lat" dir="ltr">My League</span>
             <p class="t-title" id="f1t">الدوري المصري ORA كامل، بدرع الدوري 3D وأطقم وشعارات الأندية.</p>
             <p class="t-text muted" id="f1d">العب الموسم كله جوه My League، من أول جولة لحد رفع الدرع.</p>
@@ -211,10 +212,13 @@
       </div>
     </section>
 
+
+    <section class="sec deck" id="layers"><div class="wrap"><div><h2 class="h2" id="ly-h">الماتش متركّب طبقة فوق طبقة.</h2><p class="lead" id="ly-p">النجيلة، وبعدها اللعيبة، وبعدها الإضاءة، وفوقهم شاشة البث.</p><ul><li><i style="background:#f4eee5"></i><span id="ly1">شاشة البث والنتيجة</span></li><li><i style="background:#e39a3b"></i><span id="ly2">إضاءة الليل</span></li><li><i style="background:#c4162c"></i><span id="ly3">اللعيبة والتشكيل</span></li><li><i style="background:#4a403d"></i><span id="ly4">أرضية الملعب</span></li></ul></div><div class="pile" id="pile" aria-hidden="true"></div></div></section>
+
     <!-- 4. Moment: the frame opens to the full stadium -->
     <section id="thursday">
       <div class="m-expand" data-expand>
-        <img src="./assets/img/floodlight-rush.jpg" alt="كشافات استاد منورة والملعب في النص بالليل" width="1600" height="1138" loading="lazy" decoding="async" />
+        <img src="./assets/arena/above.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
         <div class="wrap m-expand__body">
           <p class="eyebrow muted" id="t-ota-eye">التحديثات</p>
           <h2 class="h2" id="t-ota-h">كل خميس.</h2>
@@ -247,12 +251,12 @@
           <h2 class="h2" id="t-explore">كمّل في الموقع.</h2>
         </div>
         <div class="grid-6">
-          <a class="tile tile--link span-2" href="./library.html"><p class="t-title" id="d1t">المكتبة</p><p class="t-text" id="d1d">ألعاب ومودات وملفات بروابط مباشرة من غير VPN.</p><span class="link-arrow" id="d1m">افتح المكتبة</span></a>
-          <a class="tile tile--link span-2" href="./community.html"><p class="t-title" id="d2t">الورشة والمجتمع</p><p class="t-text" id="d2d">وشوش 3D وأطقم وكروت من المبدعين، وصوّت على تحديث الخميس.</p><span class="link-arrow" id="d2m">ادخل الورشة</span></a>
-          <a class="tile tile--link span-2" href="./vip.html"><p class="t-title lat" dir="ltr">Bedo VIP</p><p class="t-text" id="d4d">نسخة من غير إعلانات، وفيها استاد وثيمات بث زيادة.</p><span class="link-arrow" id="d4m">اعرف الـ VIP</span></a>
-          <a class="tile tile--link span-2" href="./links.html"><p class="t-title" id="d5t">الروابط</p><p class="t-text" id="d5d">كل روابط القناة الرسمية في مكان واحد.</p><span class="link-arrow" id="d5m">كل الروابط</span></a>
-          <a class="tile tile--link span-2" href="./support.html"><p class="t-title" id="d3t">الدعم</p><p class="t-text" id="d3d">قنوات تليجرام ويوتيوب وطرق دعم القناة.</p><span class="link-arrow" id="d3m">ادخل الدعم</span></a>
-          <a class="tile tile--link span-2" href="./download.html?id=1"><p class="t-title" id="d6t">صفحة التحميل</p><p class="t-text" id="d6d">رابط التحميل المباشر، والتقييمات، وخطوات التثبيت.</p><span class="link-arrow" id="d6m">روح لصفحة التحميل</span></a>
+          <a class="tile tile--link span-2" href="./library.html"><img src="./assets/arena/shop.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><p class="t-title" id="d1t">المكتبة</p><p class="t-text" id="d1d">ألعاب ومودات وملفات بروابط مباشرة من غير VPN.</p><span class="link-arrow" id="d1m">افتح المكتبة</span></a>
+          <a class="tile tile--link span-2" href="./community.html"><img src="./assets/arena/workshop.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><p class="t-title" id="d2t">الورشة والمجتمع</p><p class="t-text" id="d2d">وشوش 3D وأطقم وكروت من المبدعين، وصوّت على تحديث الخميس.</p><span class="link-arrow" id="d2m">ادخل الورشة</span></a>
+          <a class="tile tile--link span-2" href="./vip.html"><img src="./assets/arena/vip.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><p class="t-title lat" dir="ltr">Bedo VIP</p><p class="t-text" id="d4d">نسخة من غير إعلانات، وفيها استاد وثيمات بث زيادة.</p><span class="link-arrow" id="d4m">اعرف الـ VIP</span></a>
+          <a class="tile tile--link span-2" href="./links.html"><img src="./assets/arena/plaza.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><p class="t-title" id="d5t">الروابط</p><p class="t-text" id="d5d">كل روابط القناة الرسمية في مكان واحد.</p><span class="link-arrow" id="d5m">كل الروابط</span></a>
+          <a class="tile tile--link span-2" href="./support.html"><img src="./assets/arena/tifo.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><p class="t-title" id="d3t">الدعم</p><p class="t-text" id="d3d">قنوات تليجرام ويوتيوب وطرق دعم القناة.</p><span class="link-arrow" id="d3m">ادخل الدعم</span></a>
+          <a class="tile tile--link span-2" href="./download.html?id=1"><img src="./assets/arena/phone.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><p class="t-title" id="d6t">صفحة التحميل</p><p class="t-text" id="d6d">رابط التحميل المباشر، والتقييمات، وخطوات التثبيت.</p><span class="link-arrow" id="d6m">روح لصفحة التحميل</span></a>
         </div>
       </div>
     </section>
@@ -292,7 +296,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photos: stadium-night and floodlight-rush via Unsplash (Unsplash License); stadium aerial by Emmasento, <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view_of_Hamz_Stadium_in_Nakivubo_Kampala_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
       <p class="fine" id="footCopy" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
     </div>
   </footer>
@@ -517,6 +520,7 @@
     const L = {
       ar: {
         langBtn: "EN", skipLink: "تخطّى للمحتوى", "n-lib": "المكتبة", "n-comm": "الورشة والمجتمع", "n-links": "الروابط", "n-sup": "الدعم", "n-vip": "VIP", navDl: "تحميل",
+        "tr3b": "شوف الاستادات", "tr4b": "صوّت دلوقتي", "gr-h": "6 استادات في النسخة المجانية.", "gr-p": "كل ماتش في ملعب بشكل وجو مختلف.", "ly-h": "الماتش متركّب طبقة فوق طبقة.", "ly-p": "النجيلة، وبعدها اللعيبة، وبعدها الإضاءة، وفوقهم شاشة البث.", "ly1": "شاشة البث والنتيجة", "ly2": "إضاءة الليل", "ly3": "اللعيبة والتشكيل", "ly4": "أرضية الملعب", "tr1h": "نجوم الدوري المصري", "tr1p": "180 وش 3D للاعيبة، والباكدج بتاعهم بيتفتح بإعلان.", "tr2h": "سكوربورد زي التلفزيون", "tr2p": "النتيجة والوقت بشكل البث الحقيقي، طول الماتش.", "tr3h": "كل كرسي في مكانه", "tr3p": "مدرجات وكشافات وجمهور، والماتش بالليل ليه طعم تاني.", "tr4h": "التحديث الجاي بإيدك", "tr4p": "الناس بتصوّت على اللي ينزل بعد كده، وصوتك محسوب معاهم.",
         "t-sub": "الدوري المصري والبريميرليج في جيبك، شغالين أوفلاين، وتحديث جديد كل خميس.",
         dl: "تحميل مجاني", "t-seefeat": "شوف المميزات", mirrorTxt: "صفحة التحميل والتقييمات",
         fx1: "نادي في الدوري المصري ORA", fx2: "وش 3D للاعيبة", fx3: "حجم Build 45", fx4: "FPS على الموبايلات اللي بتدعمها",
@@ -548,6 +552,7 @@
       },
       en: {
         langBtn: "العربية", skipLink: "Skip to content", "n-lib": "Library", "n-comm": "Workshop", "n-links": "Links", "n-sup": "Support", "n-vip": "VIP", navDl: "Download",
+        "tr3b": "See the stadiums", "tr4b": "Vote now", "gr-h": "6 stadiums in the free edition.", "gr-p": "Every match in a ground with its own shape and mood.", "ly-h": "A match, built layer by layer.", "ly-p": "The turf, then the players, then the lights, with the broadcast on top.", "ly1": "Broadcast and score", "ly2": "Night lights", "ly3": "Players and formation", "ly4": "The pitch", "tr1h": "Egyptian League stars", "tr1p": "180 3D player faces, and their pack opens with an ad.", "tr2h": "A scoreboard like TV", "tr2p": "The score and the clock in a real broadcast style, all match long.", "tr3h": "Every seat in its place", "tr3p": "Stands, floodlights and a full crowd. Night matches feel different.", "tr4h": "The next update is yours", "tr4p": "Fans vote on what comes next, and your vote counts.",
         "t-sub": "The Egyptian League and the Premier League in your pocket, fully offline, with a new update every Thursday.",
         dl: "Download free", "t-seefeat": "See the features", mirrorTxt: "Download page and reviews",
         fx1: "Egyptian ORA League clubs", fx2: "3D player faces", fx3: "Build 45 size", fx4: "FPS on phones that support it",
@@ -624,5 +629,18 @@
     syncThemeIcon();
     document.addEventListener("DOMContentLoaded", applyLang);
   </script>
+  <script>
+(()=>{const L='<rect x="18" y="18" width="564" height="364"/><path d="M300 18v364M18 92h92v216H18M582 92h-92v216h92M18 152h34v96H18M582 152h-34v96h34"/><circle cx="300" cy="200" r="52"/>';
+let turf='';for(let i=0;i<12;i++)turf+=`<rect x="${i*50}" width="50" height="400" fill="${i%2?'#2c2624':'#241f1e'}"/>`;
+const A=[[60,200],[150,80],[135,160],[135,240],[150,320],[240,120],[215,200],[240,280],[350,90],[370,200],[350,310]],men=A.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="17" fill="#c4162c" stroke="#fff" stroke-width="2"/><text text-anchor="middle" y="6" fill="#fff" font-size="16" font-weight="700" font-family="Alexandria">${i+1}</text></g>`).join('')+A.map(([x,y])=>`<circle cx="${600-x+24}" cy="${y+16}" r="13" fill="#f4eee5" opacity=".9"/>`).join('');
+const runs='<g fill="none" stroke="#ffc57a" stroke-width="3" stroke-dasharray="8 8"><path d="M240 120q60-70 110-30"/><path d="M215 200q80 40 155 0"/><path d="M370 200q90-40 190-4"/></g>';
+const light='<defs><radialGradient id="g"><stop stop-color="#ffd79a" stop-opacity=".75"/><stop offset="1" stop-color="#e39a3b" stop-opacity="0"/></radialGradient></defs>'+[[60,50],[540,50],[60,350],[540,350]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="210" fill="url(#g)"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff3dc"/>`).join('');
+const tv='<rect x="30" y="28" width="330" height="54" rx="8" fill="#f4eee5"/><rect x="145" y="28" width="100" height="54" fill="#c4162c"/><g font-family="Alexandria" font-weight="700" font-size="24" text-anchor="middle"><text x="88" y="64" fill="#171314">AHL</text><text x="195" y="64" fill="#fff">2 - 1</text><text x="302" y="64" fill="#171314">ZAM</text></g><rect x="30" y="88" width="90" height="34" rx="6" fill="#171314"/><text x="75" y="112" text-anchor="middle" font-family="Alexandria" font-weight="700" font-size="18" fill="#ffc57a">67:12</text><g transform="translate(410 250)"><rect width="162" height="112" rx="10" fill="#171314cc"/><g fill="none" stroke="#f4eee5" stroke-width="1.5"><rect x="10" y="10" width="142" height="92"/><path d="M81 10v92"/><circle cx="81" cy="56" r="16"/></g><g fill="#ff5a6b"><circle cx="40" cy="36" r="4"/><circle cx="62" cy="62" r="4"/><circle cx="98" cy="48" r="4"/><circle cx="44" cy="80" r="4"/></g></g>';
+const S=[[turf+`<g fill="none" stroke="#efe6d6" stroke-width="3">${L}</g>`,'#241f1e'],[runs+men,'#c4162c14'],[light,'#e39a3b0d'],[tv,'#ffffff0d']],P=document.getElementById('pile');
+P.innerHTML=S.map(([s,b],i)=>`<div style="--i:${i};background:${b}"><svg viewBox="0 0 600 400">${s}</svg></div>`).join('');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,open=()=>{const r=P.getBoundingClientRect();P.style.setProperty('--o',calm?1:Math.min(1,Math.max(0,(innerHeight-r.top-120)/(innerHeight*.75))).toFixed(3))};addEventListener('scroll',open,{passive:true});open();
+let s=4032;setInterval(()=>{s++;document.getElementById('clk').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)})();
+  </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

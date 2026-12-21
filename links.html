@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://bedogaming.com/favicon-512x512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function(){
       try {
@@ -39,10 +39,12 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-links.css" />
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-links.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
 </head>
 <body class="lk">
+  <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/plaza-p.webp" /><img src="./assets/arena/plaza.webp" alt="" width="1600" height="900" /></picture><canvas data-arena="plaza"></canvas></div></div>
   <div class="lk-ground" aria-hidden="true"><div class="lk-pitch"></div></div>
   <main class="shell" id="main">
     <div class="top-bar lk-in" style="--i:0">
@@ -58,7 +60,7 @@
 
     <header class="profile lk-in" style="--i:1">
       <div class="profile__media" aria-hidden="true">
-        <img src="./assets/img/stadium-aerial-960.webp" srcset="./assets/img/stadium-aerial-500.webp 500w, ./assets/img/stadium-aerial-960.webp 960w" sizes="(max-width: 640px) 100vw, 600px" alt="" width="960" height="720" fetchpriority="high" />
+        <img src="./assets/arena/plaza.webp" alt="" width="1600" height="900" fetchpriority="high" />
       </div>
       <div class="avatar-wrap">
         <img src="./favicon-192x192.png" alt="Bedo Gaming" width="112" height="112" />
@@ -166,7 +168,6 @@
 
     <footer class="foot lk-in" style="--i:17">
       <p><a href="./index.html">bedogaming.com</a> • <span id="t-foot">Bedo Gaming Official</span></p>
-      <p class="lk-credit" dir="ltr">Photo: stadium aerial by Emmasento, <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view_of_Hamz_Stadium_in_Nakivubo_Kampala_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
     </footer>
   </main>
 
@@ -293,5 +294,6 @@
 
     applyLang();
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

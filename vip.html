@@ -9,14 +9,15 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="gaming" />
   <meta name="description" content="بوابة Bedo VIP: اكتب كود الـ VIP المدفوع وحمّل التطبيق الموحّد Build 45 من غير إعلانات جوه اللعبة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/img/stadium-night.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/vip.webp" media="(min-width: 1024px)" />
+  <link rel="preload" as="image" href="./assets/arena/vip-p.webp" media="(max-width: 1023px)" />
   <!-- ADSTERRA POPUNDER (Website download portal only — 0% in-game ads for VIP!) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -27,9 +28,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-vip.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-vip.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <script src="./assets/page-motion.js" defer></script>
 </head>
 <body>
@@ -38,7 +40,7 @@
 
   <header class="b-nav">
     <div class="wrap">
-      <a class="b-brand" href="./index.html"><img src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="auto" id="t-brand">Bedo Gaming • بوابة VIP الحصرية</span></a>
+      <a class="b-brand" href="./index.html"><img src="./favicon-96x96.png" alt="" width="26" height="26" /><span id="t-brand">Bedo Gaming • بوابة VIP الحصرية</span></a>
       <nav class="b-links" id="mainNav" aria-label="Main">
         <a href="./index.html" dir="ltr">Football 2027</a>
         <a href="./library.html" id="n-lib">المكتبة</a>
@@ -63,10 +65,8 @@
 
   <main id="main">
     <!-- 1. Hero: the words, and the vault console where the code goes -->
-    <section class="b-hero vip-hero" id="vault" data-enter>
-      <div class="b-hero__media">
-        <img src="./assets/img/stadium-night.jpg" alt="استاد كورة بالليل والكشافات منورة على الملعب" width="2000" height="1333" fetchpriority="high" />
-      </div>
+    <section class="b-hero vip-hero ar" id="vault" data-enter>
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/vip-p.webp" /><img src="./assets/arena/vip.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="vip"></canvas></div></div>
       <div class="wrap vip-hero__grid">
         <div class="b-hero__box">
           <p class="eyebrow lat enter" dir="ltr">Bedo VIP</p>
@@ -196,7 +196,7 @@
     </section>
 
     <!-- 3. Moment: giant type, the stadium passes through the letters -->
-    <section class="sec" id="bernabeu" data-gtype="./assets/img/stadium-night.jpg">
+    <section class="sec" id="bernabeu" data-gtype="./assets/arena/crowd-gold.webp">
       <div class="wrap">
         <h2 class="gtype" id="x-big">برنابيو.</h2>
         <div class="gtype-row">
@@ -266,7 +266,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photo: stadium-night via Unsplash (Unsplash License).</p>
       <p class="fine" dir="ltr">Bedo Gaming Studio, v11.2.0</p>
     </div>
   </footer>
@@ -644,5 +643,6 @@
       }
     } catch(e){}
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0b090a" />
   <meta name="description" content="المكتبة الرسمية لقناة Bedo Gaming — تحميل مباشر وسريع للألعاب، المودات، الباتشات، التطبيقات، والملفات الحصرية بدون VPN." />
   <link rel="canonical" href="https://bedogaming.com/library.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -25,8 +25,9 @@
   <meta name="site-kind" content="gaming" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Anybody:wdth,wght@100..150,600..800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/img/stadium-aerial-960.webp" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/arena/shop.webp" media="(min-width: 1024px)" />
+  <link rel="preload" as="image" href="./assets/arena/shop-p.webp" media="(max-width: 1023px)" />
   <!-- ADSTERRA POPUNDER (bedogaming.com Anti-AdBlock, async) -->
   <script async data-cfasync="false" src="https://abscloud.org/1/be6d8db0c5273941014d36262eaa6bd9"></script>
   <script>
@@ -42,9 +43,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css" />
-  <link rel="stylesheet" href="./assets/page-library.css" />
-  <script src="./assets/bedo3.js" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/page-library.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221b" />
+  <script src="./assets/bedo3.js?v=20261221b" defer></script>
   <script src="./assets/page-extras.js" defer></script>
 </head>
 <body class="pg-lib" data-count=".sp-art-tag.num">
@@ -80,20 +82,22 @@
 
   <main id="main">
     <!-- 1. Hero: the featured release (spotlight) over the stadium from above -->
-    <section class="lib-hero" data-enter>
-      <div class="lib-hero__media" aria-hidden="true">
-        <img src="./assets/img/stadium-aerial-960.webp" srcset="./assets/img/stadium-aerial-500.webp 500w, ./assets/img/stadium-aerial-960.webp 960w" sizes="100vw" alt="" width="960" height="716" fetchpriority="high" />
-        <span class="lib-grid-lines"></span>
-      </div>
+    <section class="lib-hero ar" data-enter>
+      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/shop-p.webp" /><img src="./assets/arena/shop.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="shop"></canvas></div></div>
       <div class="wrap lib-hero__body">
         <div class="lib-hero__head enter">
           <p class="eyebrow lat" dir="ltr">Bedo Gaming Library</p>
+          <p class="lib-title" data-ar="المكتبة" data-en="The library">المكتبة</p>
           <p class="lib-hero__lead" data-ar="ألعاب ومودات وملفات بروابط مباشرة من غير VPN." data-en="Games, mods and files with direct links, no VPN.">ألعاب ومودات وملفات بروابط مباشرة من غير VPN.</p>
+          <div class="row"><a class="btn btn--primary" href="#catalog" data-ar="شوف كل الملفات" data-en="See all files">شوف كل الملفات</a></div>
         </div>
-        <!-- DYNAMIC FEATURED SPOTLIGHT (Loaded from D1) -->
-        <section id="spotlightWrap" class="enter"></section>
       </div>
     </section>
+
+    <div class="lib-pick"><div class="wrap">
+        <!-- DYNAMIC FEATURED SPOTLIGHT (Loaded from D1) -->
+        <section id="spotlightWrap" class="enter"></section>
+    </div></div>
 
     <!-- AD ZONE 1 -->
     <div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div></div>
@@ -131,7 +135,7 @@
     <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
 
     <!-- 3. Moment: giant type, the stadium passes through the letters -->
-    <section class="sec lib-moment" data-gtype="./assets/img/stadium-night.jpg">
+    <section class="sec lib-moment" data-gtype="./assets/arena/crowd.webp">
       <div class="wrap">
         <p class="gtype" aria-hidden="true" data-ar="حمّل. والعب." data-en="Get it. Play.">حمّل. والعب.</p>
         <div class="gtype-row">
@@ -185,7 +189,6 @@
           </ul>
         </div>
       </div>
-      <p class="b-foot__credit" dir="ltr">Photos: stadium-night via Unsplash (Unsplash License); stadium aerial by Emmasento, <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view_of_Hamz_Stadium_in_Nakivubo_Kampala_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
       <p class="fine" dir="ltr">Bedo Gaming Official Platform • Verified Downloads</p>
     </div>
   </footer>
@@ -541,5 +544,6 @@
     applyLang();
     fetchCatalog();
   </script>
+  <script src="./assets/arena.js?v=20261221b" defer></script>
 </body>
 </html>
