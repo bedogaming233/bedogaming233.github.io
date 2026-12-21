@@ -43,10 +43,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221c" />
-  <link rel="stylesheet" href="./assets/page-download.css?v=20261221c" />
-  <link rel="stylesheet" href="./assets/arena.css?v=20261221c" />
-  <script src="./assets/bedo3.js?v=20261221c" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221d" />
+  <link rel="stylesheet" href="./assets/page-download.css?v=20261221d" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221d" />
+  <script src="./assets/bedo3.js?v=20261221d" defer></script>
   <script src="./assets/page-extras.js" defer></script>
 </head>
 <body class="pg-dl" data-count="#dlCountVal, #worksCnt">
@@ -71,8 +71,6 @@
     </div>
   </div>
 
-  <div class="ad-rail left ad-pending" id="ad-rail-left"></div>
-  <div class="ad-rail right ad-pending" id="ad-rail-right"></div>
 
   <a class="skip" href="#main" data-ar="تخطّى للمحتوى" data-en="Skip to content">تخطّى للمحتوى</a>
   <header class="b-nav">
@@ -141,7 +139,12 @@
     </section>
 
     <!-- AD ZONE 2 -->
-    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
+    <div class="wrap ad-wrap">
+      <div class="ad-slot native-box ad-pending" id="ad-native" data-label="Sponsored">
+        <script id="nativeAdScript" async onerror="this.dataset.err=1" fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
+        <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+      </div>
+    </div>
 
     <!-- Moment: giant type, the stadium passes through the letters -->
     <section class="sec dl-moment" data-gtype="./assets/arena/crowd.webp">
@@ -155,12 +158,7 @@
     </section>
 
     <!-- AD ZONE 3: NATIVE -> AUTO-FALLBACK -->
-    <div class="wrap ad-wrap">
-      <div class="ad-slot native-box ad-pending" id="ad-native" data-label="Sponsored">
-        <script id="nativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
-        <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
-      </div>
-    </div>
+    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
 
     <!-- RELATED RELEASES -->
     <div class="wrap rel-wrap" id="relatedWrap"></div>
@@ -212,11 +210,8 @@
     (function initBedoSmartAds() {
       const UNITS = {
         b728x90:  { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90,  anti: false },
-        b468x60:  { key: "8b0180759a56b656456966784cb6806d", w: 468, h: 60,  anti: false },
         b300x250: { key: "a366400364de720a4182bd803580077b", w: 300, h: 250, anti: false },
-        b320x50:  { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50,  anti: false },
-        b160x600: { key: "e3d74ea1816e393e5be9a65b372a4006", w: 160, h: 600, anti: false },
-        b160x300: { key: "9352003e840eb2dd4c3c46bfb781f637", w: 160, h: 300, anti: false }
+        b320x50:  { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50,  anti: false }
       };
       const queue = []; let busy = false; const usedKeys = new Set();
       function runQueue() { if (busy || !queue.length) return; busy = true; queue.shift()().finally(() => { busy = false; runQueue(); }); }
@@ -258,24 +253,19 @@
       }
       const vw = window.innerWidth || document.documentElement.clientWidth || 360;
       enqueueBanner("ad-top", vw >= 760 ? UNITS.b728x90 : UNITS.b320x50);
-      enqueueBanner("ad-mid", UNITS.b300x250);
-      if (vw >= 1360) { enqueueBanner("ad-rail-left", UNITS.b160x600); enqueueBanner("ad-rail-right", UNITS.b160x300); }
       const nativeSlot = document.getElementById("ad-native"), nativeBox = document.getElementById("container-bfb811b971c8b4ed8eb8e2a9111f0e57"), nativeScript = document.getElementById("nativeAdScript");
-      let nativeResolved = false, obs = null;
-      function mountBottom(ok) {
-        const el = document.getElementById("ad-bottom"); if (!el) return;
-        if (vw >= 760) enqueueBanner("ad-bottom", ok ? UNITS.b468x60 : UNITS.b320x50);
-        else if (vw >= 490) enqueueBanner("ad-bottom", ok ? UNITS.b468x60 : UNITS.b160x300);
-        else if (ok) enqueueBanner("ad-bottom", UNITS.b160x300);
-        else el.classList.add("ad-collapsed");
+      let nt = 0; let nativeResolved = false, obs = null;
+      function mountBottom() {
+        if (vw >= 760) enqueueBanner("ad-bottom", UNITS.b320x50);
+        else document.getElementById("ad-bottom")?.classList.add("ad-collapsed");
       }
-      function onOk() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove("ad-pending","ad-collapsed"); nativeSlot.classList.add("ad-ready"); mountBottom(true); }
-      function onFail() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner("ad-native", vw >= 490 ? UNITS.b468x60 : UNITS.b160x300); mountBottom(false); }
+      function onOk() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove("ad-pending","ad-collapsed"); nativeSlot.classList.add("ad-ready"); enqueueBanner("ad-mid", UNITS.b300x250); mountBottom(); }
+      function onFail() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner("ad-native", UNITS.b300x250); enqueueBanner("ad-mid", UNITS.b300x250); mountBottom(); }
       if (nativeBox && nativeSlot) {
         if (nativeBox.children.length > 0) onOk();
-        else { obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); }); obs.observe(nativeBox, { childList: true, subtree: true }); if (nativeScript) nativeScript.addEventListener("error", onFail); }
+        else { obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); }); obs.observe(nativeBox, { childList: true, subtree: true }); if (nativeScript && nativeScript.dataset.err) onFail(); else if (nativeScript) nativeScript.addEventListener("error", onFail); }
       }
-      const nt = setTimeout(() => { if (!nativeResolved) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 3800);
+      if (!nativeResolved) nt = setTimeout(() => { if (!nativeResolved) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 12000);
     })();
   </script>
 
@@ -990,6 +980,6 @@
     applyLang();
     loadItem();
   </script>
-  <script src="./assets/arena.js?v=20261221c" defer></script>
+  <script src="./assets/arena.js?v=20261221d" defer></script>
 </body>
 </html>

@@ -28,10 +28,10 @@
       } catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221c" />
-  <link rel="stylesheet" href="./assets/page-vip.css?v=20261221c" />
-  <link rel="stylesheet" href="./assets/arena.css?v=20261221c" />
-  <script src="./assets/bedo3.js?v=20261221c" defer></script>
+  <link rel="stylesheet" href="./assets/bedo3.css?v=20261221d" />
+  <link rel="stylesheet" href="./assets/page-vip.css?v=20261221d" />
+  <link rel="stylesheet" href="./assets/arena.css?v=20261221d" />
+  <script src="./assets/bedo3.js?v=20261221d" defer></script>
   <script src="./assets/page-motion.js" defer></script>
 </head>
 <body>
@@ -229,7 +229,7 @@
     <!-- WEBSITE-ONLY AD SLOT 3 (NATIVE BANNER -> AUTO-FALLBACK) -->
     <div class="wrap ad-wrap">
       <div class="ad-slot native-box ad-pending" id="ad-vip-native" data-label="Sponsored">
-        <script id="vipNativeAdScript" async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
+        <script id="vipNativeAdScript" async onerror="this.dataset.err=1" fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
         <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
       </div>
     </div>
@@ -278,7 +278,6 @@
     (function initVipPortalAds() {
       const UNITS = {
         b728x90:  { key: '8dd14a56d0b184604838d8fa37be8632', w: 728, h: 90 },
-        b468x60:  { key: '8b0180759a56b656456966784cb6806d', w: 468, h: 60 },
         b300x250: { key: 'a366400364de720a4182bd803580077b', w: 300, h: 250 },
         b320x50:  { key: '59de8e1ee54581358c7e3737b343cf8a', w: 320, h: 50 }
       };
@@ -322,18 +321,18 @@
       const nativeSlot = document.getElementById('ad-vip-native');
       const nativeBox = document.getElementById('container-bfb811b971c8b4ed8eb8e2a9111f0e57');
       const nativeScript = document.getElementById('vipNativeAdScript');
-      let nativeDone = false, obs = null;
+      let nt = 0; let nativeDone = false, obs = null;
       function onOk() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove('ad-pending', 'ad-collapsed'); nativeSlot.classList.add('ad-ready'); }
-      function onFail() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner('ad-vip-native', vw >= 490 ? UNITS.b468x60 : UNITS.b320x50); }
+      function onFail() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner('ad-vip-native', UNITS.b320x50); }
       if (nativeBox && nativeSlot) {
         if (nativeBox.children.length > 0) onOk();
         else {
           obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); });
           obs.observe(nativeBox, { childList: true, subtree: true });
-          if (nativeScript) nativeScript.addEventListener('error', onFail);
+          if (nativeScript && nativeScript.dataset.err) onFail(); else if (nativeScript) nativeScript.addEventListener('error', onFail);
         }
       }
-      const nt = setTimeout(() => { if (!nativeDone) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 3800);
+      if (!nativeDone) nt = setTimeout(() => { if (!nativeDone) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 12000);
     })();
   </script>
 
@@ -643,6 +642,6 @@
       }
     } catch(e){}
   </script>
-  <script src="./assets/arena.js?v=20261221c" defer></script>
+  <script src="./assets/arena.js?v=20261221d" defer></script>
 </body>
 </html>

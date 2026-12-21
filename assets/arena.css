@@ -154,3 +154,6 @@ html.vip[data-theme="light"] .gtype { background-image: linear-gradient(rgba(74,
   html.vip .ar:not(.tour) .ar-stick::after { background: linear-gradient(to left, rgb(var(--stage)) 0, rgba(var(--stage), .93) 46%, rgba(var(--stage), 0) 72%); }
   html.vip[dir="ltr"] .ar:not(.tour) .ar-stick::after { background: linear-gradient(to right, rgb(var(--stage)) 0, rgba(var(--stage), .93) 46%, rgba(var(--stage), 0) 72%); }
 }
+
+/* the native ad fills its box instead of shrinking to its text */
+.native-box > [id^="container-"] { width: 100%; min-width: 0; }
