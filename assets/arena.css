@@ -142,7 +142,9 @@ html[dir="rtl"] .ch h2 { line-height: 1.35; }
 html[data-theme="light"] .b-nav { background: rgba(var(--stage), .94); }
 html[data-theme="light"] .gtype { background-image: linear-gradient(rgba(60, 6, 14, .62), rgba(60, 6, 14, .62)), var(--gimg, none); }
 html.vip[data-theme="light"] .gtype { background-image: linear-gradient(rgba(74, 48, 8, .55), rgba(74, 48, 8, .55)), var(--gimg, none); }
-.dl-stage.ar .lower { grid-template-columns: minmax(0, 1fr); }
+/* desktop: the two detail boxes sit side by side, so the ads below stay close */
+@media (min-width: 1024px) { .dl-stage.ar .dl-stage__body > #itemRoot { width: 100%; } .dl-stage.ar #itemRoot > :not(.lower) { width: min(560px, 100%); } }
+@media (max-width: 1023px) { .dl-stage.ar .lower { grid-template-columns: minmax(0, 1fr); } }
 @supports not (overflow: clip) { .ar:not(.tour) { overflow: hidden; } }
 /* the stage is dark in both themes */
 .ar, .tour-facts { --muted: #b7aca3; --muted-2: #cfc4b9; --line: #ffffff1a; --line-2: #ffffff33; }
