@@ -125,7 +125,6 @@
             <a class="btn btn--ghost" data-magnetic href="#features" id="t-seefeat">شوف المميزات</a>
           </div>
           <p class="fine enter"><a id="mirrorLink" href="./download.html?id=1"><span id="mirrorTxt">صفحة التحميل والتقييمات</span></a></p></div></div></section>
-<div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div></div>
       <section class="ch" id="c1"><div class="wrap"><div><h2 id="tr1h">نجوم الدوري المصري</h2><p id="tr1p">180 وش 3D للاعيبة، والباكدج بتاعهم بيتفتح بإعلان.</p><div class="cards">
   <div class="card"><b>9</b><i data-ar="مهاجم" data-en="Striker">مهاجم</i><svg viewBox="0 0 100 84"><path d="M4 84c2-25 14-34 33-37l1-8c-6-5-9-12-8-21C31 7 39 1 50 1s19 6 20 17c1 9-2 16-8 21l1 8c19 3 31 12 33 37z" fill="#1b0408"/><path d="M37 47c7 7 19 7 26 0l3 1c-6 13-26 13-32 0z" fill="#e39a3b"/></svg></div>
   <div class="card"><b>10</b><i data-ar="صانع ألعاب" data-en="Playmaker">صانع ألعاب</i><svg viewBox="0 0 100 84"><path d="M4 84c2-25 14-34 33-37l1-8c-6-5-9-12-8-21C27 5 41-3 52 2c14-3 22 9 18 18 0 8-3 14-8 19l1 8c19 3 31 12 33 37z" fill="#3b210a"/><path d="M37 47c7 7 19 7 26 0l3 1c-6 13-26 13-32 0z" fill="#c4162c"/></svg></div>
@@ -148,8 +147,6 @@
             <li><b class="num" dir="ltr"><span data-count="120">120</span></b><span id="fx4">FPS على الموبايلات اللي بتدعمها</span></li>
           </ul></div></div>
 
-    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
-
     <!-- 2. Moment: giant type, the stadium passes through the letters -->
     <section class="sec" id="pitch" data-gtype="./assets/arena/crowd.webp">
       <div class="wrap">
@@ -163,9 +160,6 @@
 
 
 
-    <div class="wrap ad-wrap">
-      <div class="ad-slot banner-bottom ad-pending" id="ad-bottom" data-label="Sponsored"></div>
-    </div>
     <section class="sec sec--tight" id="grounds"><div class="wrap"><div class="sec-head"><h2 class="h2" id="gr-h">6 استادات في النسخة المجانية.</h2><p class="lead muted" id="gr-p">كل ماتش في ملعب بشكل وجو مختلف.</p></div><div class="shelf"><figure><img src="./assets/arena/m0.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m1.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m2.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m3.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m4.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure><figure><img src="./assets/arena/m5.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /></figure></div></div></section>
 
     <!-- 3. Features -->
@@ -303,163 +297,30 @@
   <!-- ADSTERRA SOCIAL BAR (async) -->
   <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
 
-  <!-- BEDO SMART MULTI-BANNER & DUAL-DOMAIN FALLBACK ENGINE (unchanged) -->
+  <!-- NATIVE AD VISIBILITY OBSERVER (Weak iframe banners removed per Adsterra optimization: Popunder + Social Bar + Native + Smartlink) -->
   <script>
-    (function initBedoSmartAds() {
-      const UNITS = {
-        b728x90:  { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90,  anti: false },
-        b300x250: { key: "a366400364de720a4182bd803580077b", w: 300, h: 250, anti: false },
-        b320x50:  { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50,  anti: false }
-      };
-
-      const queue = [];
-      let busy = false;
-      const usedKeys = new Set();
-
-      function runQueue() {
-        if (busy || !queue.length) return;
-        busy = true;
-        const job = queue.shift();
-        job().finally(() => {
-          busy = false;
-          runQueue();
-        });
-      }
-
-      function loadScriptInto(slotEl, unit, srcUrl, timeoutMs) {
-        return new Promise((resolve) => {
-          let settled = false;
-          let postLoadTimer = null;
-          const finish = (ok) => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timer);
-            clearTimeout(postLoadTimer);
-            mo.disconnect();
-            resolve(ok);
-          };
-          const mo = new MutationObserver(() => {
-            if (slotEl.querySelector("iframe")) finish(true);
-          });
-          mo.observe(slotEl, { childList: true, subtree: true });
-
-          window.atOptions = {
-            key: unit.key,
-            format: "iframe",
-            height: unit.h,
-            width: unit.w,
-            params: {}
-          };
-          const s = document.createElement("script");
-          s.type = "text/javascript";
-          s.setAttribute("data-cfasync", "false");
-          s.src = srcUrl;
-          s.onload = () => {
-            if (slotEl.querySelector("iframe")) return finish(true);
-            postLoadTimer = setTimeout(() => finish(!!slotEl.querySelector("iframe")), 2200);
-          };
-          s.onerror = () => finish(false);
-          const timer = setTimeout(() => finish(!!slotEl.querySelector("iframe")), timeoutMs);
-          slotEl.appendChild(s);
-        });
-      }
-
-      // Load a banner only once its slot comes near the screen, so every impression
-      // Adsterra counts is one a visitor can actually see (unseen ones pay almost nothing).
-      function whenNear(el, fn) {
-        if (!("IntersectionObserver" in window)) return fn();
-        const io = new IntersectionObserver((entries) => {
-          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
-        }, { rootMargin: "250px 0px" });
-        io.observe(el);
-      }
-
-      function enqueueBanner(slotId, unit) {
-        const slotEl = document.getElementById(slotId);
-        if (!slotEl || !unit || usedKeys.has(unit.key)) {
-          if (slotEl) slotEl.classList.add("ad-collapsed");
-          return;
-        }
-        usedKeys.add(unit.key);
-        whenNear(slotEl, () => queueBanner(slotEl, unit));
-      }
-
-      function queueBanner(slotEl, unit) {
-        queue.push(async () => {
-          slotEl.innerHTML = "";
-          const antiUrl = "https://bauval.org/22/" + unit.key;
-          let ok = await loadScriptInto(slotEl, unit, antiUrl, 5000);
-          if (!ok) {
-            slotEl.innerHTML = "";
-            const hpfUrl = "https://www.highperformanceformat.com/" + unit.key + "/invoke.js";
-            ok = await loadScriptInto(slotEl, unit, hpfUrl, 4500);
-          }
-          if (ok) {
-            slotEl.classList.remove("ad-pending", "ad-collapsed");
-            slotEl.classList.add("ad-ready");
-          } else {
-            slotEl.classList.remove("ad-pending", "ad-ready");
-            slotEl.classList.add("ad-collapsed");
-          }
-        });
-        runQueue();
-      }
-
-      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-
-      enqueueBanner("ad-top", vw >= 760 ? UNITS.b728x90 : UNITS.b320x50);
-
-
+    (function initBedoNativeAd() {
       const nativeSlot = document.getElementById("ad-native");
       const nativeBox = document.getElementById("container-bfb811b971c8b4ed8eb8e2a9111f0e57");
       const nativeScript = document.getElementById("nativeAdScript");
-      let nativeTimer = 0; let nativeResolved = false;
-
-      function mountBottomSlot() {
-        if (vw >= 760) enqueueBanner("ad-bottom", UNITS.b320x50);
-        else document.getElementById("ad-bottom")?.classList.add("ad-collapsed");
-      }
-
-      function onNativeLoaded() {
-        if (nativeResolved) return;
-        nativeResolved = true;
-        clearTimeout(nativeTimer);
-        if (obs) obs.disconnect();
+      if (!nativeSlot || !nativeBox) return;
+      let resolved = false, obs = null, timer = 0;
+      function onOk() {
+        if (resolved) return; resolved = true; clearTimeout(timer); if (obs) obs.disconnect();
         nativeSlot.classList.remove("ad-pending", "ad-collapsed");
         nativeSlot.classList.add("ad-ready");
-        enqueueBanner("ad-mid", UNITS.b300x250);
-        mountBottomSlot();
       }
-
-      function onNativeBlocked() {
-        if (nativeResolved) return;
-        nativeResolved = true;
-        clearTimeout(nativeTimer);
-        if (obs) obs.disconnect();
-        // no native: the 300x250 takes its place and the lower slot closes
-        enqueueBanner("ad-native", UNITS.b300x250);
-        enqueueBanner("ad-mid", UNITS.b300x250);
-        mountBottomSlot();
+      function onFail() {
+        if (resolved) return; resolved = true; clearTimeout(timer); if (obs) obs.disconnect();
+        nativeSlot.classList.remove("ad-pending", "ad-ready");
+        nativeSlot.classList.add("ad-collapsed");
       }
-
-      let obs = null;
-      if (nativeBox && nativeSlot) {
-        if (nativeBox.children.length > 0) {
-          onNativeLoaded();
-        } else {
-          obs = new MutationObserver(() => {
-            if (nativeBox.children.length > 0) onNativeLoaded();
-          });
-          obs.observe(nativeBox, { childList: true, subtree: true });
-          if (nativeScript && nativeScript.dataset.err) onNativeBlocked(); else if (nativeScript) nativeScript.addEventListener("error", onNativeBlocked);
-        }
-      }
-      if (!nativeResolved) nativeTimer = setTimeout(() => {
-        if (!nativeResolved) {
-          if (nativeBox && nativeBox.children.length > 0) onNativeLoaded();
-          else onNativeBlocked();
-        }
-      }, 12000);
+      if (nativeBox.children.length > 0) return onOk();
+      obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); });
+      obs.observe(nativeBox, { childList: true, subtree: true });
+      if (nativeScript && nativeScript.dataset.err) onFail();
+      else if (nativeScript) nativeScript.addEventListener("error", onFail);
+      timer = setTimeout(() => { if (!resolved) (nativeBox.children.length > 0 ? onOk : onFail)(); }, 12000);
     })();
   </script>
 

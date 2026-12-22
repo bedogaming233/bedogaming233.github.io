@@ -111,9 +111,6 @@
       </div>
     </section>
 
-    <!-- AD ZONE 1 -->
-    <div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-top" data-label="Sponsored"></div></div>
-
     <!-- PER-FILE COMMENTS & RATINGS -->
     <section class="comm-sec" id="commentsSection" style="display:none;">
       <div class="wrap comm-grid">
@@ -157,17 +154,12 @@
       </div>
     </section>
 
-    <!-- AD ZONE 3: NATIVE -> AUTO-FALLBACK -->
-    <div class="wrap ad-wrap"><div class="ad-slot banner-300" id="ad-mid" data-label="Sponsored"></div></div>
-
     <!-- RELATED RELEASES -->
     <div class="wrap rel-wrap" id="relatedWrap"></div>
   </main>
 
   <footer class="b-foot">
     <div class="wrap">
-      <!-- AD ZONE 4 -->
-      <div class="ad-slot banner-bottom ad-pending" id="ad-bottom" data-label="Sponsored"></div>
       <div class="b-foot__top">
         <p class="b-foot__word" dir="ltr">Bedo Gaming</p>
         <p class="muted" data-ar="تحديث جديد كل خميس." data-en="A new update every Thursday.">تحديث جديد كل خميس.</p>
@@ -205,67 +197,19 @@
   <div class="toast" id="toast"></div>
   <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
 
-  <!-- SMART DUAL-DOMAIN ADSTERRA ENGINE -->
+  <!-- NATIVE AD VISIBILITY OBSERVER (Popunder + Social Bar + Native + Smartlink) -->
   <script>
-    (function initBedoSmartAds() {
-      const UNITS = {
-        b728x90:  { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90,  anti: false },
-        b300x250: { key: "a366400364de720a4182bd803580077b", w: 300, h: 250, anti: false },
-        b320x50:  { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50,  anti: false }
-      };
-      const queue = []; let busy = false; const usedKeys = new Set();
-      function runQueue() { if (busy || !queue.length) return; busy = true; queue.shift()().finally(() => { busy = false; runQueue(); }); }
-      function loadScriptInto(slotEl, unit, srcUrl, timeoutMs) {
-        return new Promise((resolve) => {
-          let settled = false, postLoadTimer = null;
-          const finish = (ok) => { if (settled) return; settled = true; clearTimeout(timer); clearTimeout(postLoadTimer); mo.disconnect(); resolve(ok); };
-          const mo = new MutationObserver(() => { if (slotEl.querySelector("iframe")) finish(true); });
-          mo.observe(slotEl, { childList: true, subtree: true });
-          window.atOptions = { key: unit.key, format: "iframe", height: unit.h, width: unit.w, params: {} };
-          const s = document.createElement("script"); s.type = "text/javascript"; s.setAttribute("data-cfasync", "false"); s.src = srcUrl;
-          s.onload = () => { if (slotEl.querySelector("iframe")) return finish(true); postLoadTimer = setTimeout(() => finish(!!slotEl.querySelector("iframe")), 2200); };
-          s.onerror = () => finish(false);
-          const timer = setTimeout(() => finish(!!slotEl.querySelector("iframe")), timeoutMs);
-          slotEl.appendChild(s);
-        });
-      }
-      // Load a banner only once its slot comes near the screen, so every impression
-      // Adsterra counts is one a visitor can actually see (unseen ones pay almost nothing).
-      function whenNear(el, fn) {
-        if (!("IntersectionObserver" in window)) return fn();
-        const io = new IntersectionObserver((entries) => {
-          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
-        }, { rootMargin: "250px 0px" });
-        io.observe(el);
-      }
-      function enqueueBanner(slotId, unit) {
-        const slotEl = document.getElementById(slotId);
-        if (!slotEl || !unit || usedKeys.has(unit.key)) { if (slotEl) slotEl.classList.add("ad-collapsed"); return; }
-        usedKeys.add(unit.key);
-        whenNear(slotEl, () => { queue.push(async () => {
-          slotEl.innerHTML = "";
-          let ok = await loadScriptInto(slotEl, unit, "https://bauval.org/22/" + unit.key, 5000);
-          if (!ok) { slotEl.innerHTML = ""; ok = await loadScriptInto(slotEl, unit, "https://www.highperformanceformat.com/" + unit.key + "/invoke.js", 4500); }
-          slotEl.classList.remove("ad-pending", ok ? "ad-collapsed" : "ad-ready");
-          slotEl.classList.add(ok ? "ad-ready" : "ad-collapsed");
-        });
-        runQueue(); });
-      }
-      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-      enqueueBanner("ad-top", vw >= 760 ? UNITS.b728x90 : UNITS.b320x50);
+    (function initBedoNativeAd() {
       const nativeSlot = document.getElementById("ad-native"), nativeBox = document.getElementById("container-bfb811b971c8b4ed8eb8e2a9111f0e57"), nativeScript = document.getElementById("nativeAdScript");
-      let nt = 0; let nativeResolved = false, obs = null;
-      function mountBottom() {
-        if (vw >= 760) enqueueBanner("ad-bottom", UNITS.b320x50);
-        else document.getElementById("ad-bottom")?.classList.add("ad-collapsed");
-      }
-      function onOk() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove("ad-pending","ad-collapsed"); nativeSlot.classList.add("ad-ready"); enqueueBanner("ad-mid", UNITS.b300x250); mountBottom(); }
-      function onFail() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner("ad-native", UNITS.b300x250); enqueueBanner("ad-mid", UNITS.b300x250); mountBottom(); }
-      if (nativeBox && nativeSlot) {
-        if (nativeBox.children.length > 0) onOk();
-        else { obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); }); obs.observe(nativeBox, { childList: true, subtree: true }); if (nativeScript && nativeScript.dataset.err) onFail(); else if (nativeScript) nativeScript.addEventListener("error", onFail); }
-      }
-      if (!nativeResolved) nt = setTimeout(() => { if (!nativeResolved) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 12000);
+      if (!nativeSlot || !nativeBox) return;
+      let nt = 0, nativeResolved = false, obs = null;
+      function onOk() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove("ad-pending","ad-collapsed"); nativeSlot.classList.add("ad-ready"); }
+      function onFail() { if (nativeResolved) return; nativeResolved = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove("ad-pending","ad-ready"); nativeSlot.classList.add("ad-collapsed"); }
+      if (nativeBox.children.length > 0) return onOk();
+      obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); });
+      obs.observe(nativeBox, { childList: true, subtree: true });
+      if (nativeScript && nativeScript.dataset.err) onFail(); else if (nativeScript) nativeScript.addEventListener("error", onFail);
+      nt = setTimeout(() => { if (!nativeResolved) (nativeBox.children.length > 0 ? onOk : onFail)(); }, 12000);
     })();
   </script>
 

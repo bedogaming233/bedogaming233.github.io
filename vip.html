@@ -114,9 +114,6 @@
             <ul class="feat-list" id="v-feats"></ul>
 
             <div class="dl-box">
-              <!-- WEBSITE-ONLY AD SLOT 2 (300x250 RIGHT DURING DOWNLOAD PREP) -->
-              <div class="ad-slot banner-300" id="ad-vip-dl-300" data-label="Sponsored • دعم سيرفرات التحميل السريع"></div>
-
               <button type="button" class="btn btn--primary dl-btn-big" id="v-dl-btn" onclick="startVipDownload()">⚡ <span id="t-dl-btn">تحميل التطبيق الموحّد Build 46 (VIP) الآن</span></button>
               <div class="dl-progress-wrap" id="dl-prog-wrap"><div class="dl-progress-bar" id="dl-prog-bar"></div></div>
               <div class="dl-direct-note" id="dl-direct-note"></div>
@@ -144,9 +141,6 @@
         </div>
       </div>
     </section>
-
-    <!-- WEBSITE-ONLY AD SLOT 1 (TOP BANNER) -->
-    <div class="wrap ad-wrap"><div class="ad-slot banner-top" id="ad-vip-top" data-label="Sponsored • يدعم سيرفرات Bedo VIP"></div></div>
 
     <!-- 2. What VIP holds -->
     <section class="sec sec--surface" id="inside">
@@ -273,66 +267,22 @@
   <!-- ADSTERRA SOCIAL BAR (Website download portal only — 0% in-game ads for VIP!) -->
   <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
 
-  <!-- SMART ADSTERRA BANNER LOADER (Auto-collapses cleanly if unfilled) -->
+  <!-- VIP PORTAL NATIVE AD OBSERVER (Website portal only — Popunder + Social Bar + Native + Smartlink; 0% in-game ads!) -->
   <script>
     (function initVipPortalAds() {
-      const UNITS = {
-        b728x90:  { key: '8dd14a56d0b184604838d8fa37be8632', w: 728, h: 90 },
-        b300x250: { key: 'a366400364de720a4182bd803580077b', w: 300, h: 250 },
-        b320x50:  { key: '59de8e1ee54581358c7e3737b343cf8a', w: 320, h: 50 }
-      };
-      const queue = []; let busy = false; const usedKeys = new Set();
-      function runQueue() { if (busy || !queue.length) return; busy = true; queue.shift()().finally(() => { busy = false; runQueue(); }); }
-      function loadUnitInto(slotEl, unit, srcUrl, timeoutMs) {
-        return new Promise((resolve) => {
-          let settled = false, postTimer = null;
-          const finish = (ok) => { if (settled) return; settled = true; clearTimeout(timer); clearTimeout(postTimer); mo.disconnect(); resolve(ok); };
-          const mo = new MutationObserver(() => { if (slotEl.querySelector('iframe')) finish(true); });
-          mo.observe(slotEl, { childList: true, subtree: true });
-          window.atOptions = { key: unit.key, format: 'iframe', height: unit.h, width: unit.w, params: {} };
-          const s = document.createElement('script');
-          s.type = 'text/javascript';
-          s.setAttribute('data-cfasync', 'false');
-          s.src = srcUrl;
-          s.onload = () => { if (slotEl.querySelector('iframe')) return finish(true); postTimer = setTimeout(() => finish(!!slotEl.querySelector('iframe')), 2200); };
-          s.onerror = () => finish(false);
-          const timer = setTimeout(() => finish(!!slotEl.querySelector('iframe')), timeoutMs);
-          slotEl.appendChild(s);
-        });
-      }
-      function enqueueBanner(slotId, unit) {
-        const slotEl = document.getElementById(slotId);
-        if (!slotEl || !unit || usedKeys.has(unit.key)) { if (slotEl) slotEl.classList.add('ad-collapsed'); return; }
-        usedKeys.add(unit.key);
-        queue.push(async () => {
-          slotEl.innerHTML = '';
-          let ok = await loadUnitInto(slotEl, unit, 'https://bauval.org/22/' + unit.key, 5000);
-          if (!ok) { slotEl.innerHTML = ''; ok = await loadUnitInto(slotEl, unit, 'https://www.highperformanceformat.com/' + unit.key + '/invoke.js', 4500); }
-          slotEl.classList.remove('ad-pending', ok ? 'ad-collapsed' : 'ad-ready');
-          slotEl.classList.add(ok ? 'ad-ready' : 'ad-collapsed');
-        });
-        runQueue();
-      }
-      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-      enqueueBanner('ad-vip-top', vw >= 760 ? UNITS.b728x90 : UNITS.b320x50);
-      window.__mountVipDlAd = function() {
-        enqueueBanner('ad-vip-dl-300', UNITS.b300x250);
-      };
+      window.__mountVipDlAd = function() {};
       const nativeSlot = document.getElementById('ad-vip-native');
       const nativeBox = document.getElementById('container-bfb811b971c8b4ed8eb8e2a9111f0e57');
       const nativeScript = document.getElementById('vipNativeAdScript');
-      let nt = 0; let nativeDone = false, obs = null;
+      if (!nativeSlot || !nativeBox) return;
+      let nt = 0, nativeDone = false, obs = null;
       function onOk() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove('ad-pending', 'ad-collapsed'); nativeSlot.classList.add('ad-ready'); }
-      function onFail() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); enqueueBanner('ad-vip-native', UNITS.b320x50); }
-      if (nativeBox && nativeSlot) {
-        if (nativeBox.children.length > 0) onOk();
-        else {
-          obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); });
-          obs.observe(nativeBox, { childList: true, subtree: true });
-          if (nativeScript && nativeScript.dataset.err) onFail(); else if (nativeScript) nativeScript.addEventListener('error', onFail);
-        }
-      }
-      if (!nativeDone) nt = setTimeout(() => { if (!nativeDone) { if (nativeBox && nativeBox.children.length > 0) onOk(); else onFail(); } }, 12000);
+      function onFail() { if (nativeDone) return; nativeDone = true; clearTimeout(nt); if (obs) obs.disconnect(); nativeSlot.classList.remove('ad-pending', 'ad-ready'); nativeSlot.classList.add('ad-collapsed'); }
+      if (nativeBox.children.length > 0) return onOk();
+      obs = new MutationObserver(() => { if (nativeBox.children.length > 0) onOk(); });
+      obs.observe(nativeBox, { childList: true, subtree: true });
+      if (nativeScript && nativeScript.dataset.err) onFail(); else if (nativeScript) nativeScript.addEventListener('error', onFail);
+      nt = setTimeout(() => { if (!nativeDone) (nativeBox.children.length > 0 ? onOk : onFail)(); }, 12000);
     })();
   </script>
 

@@ -268,7 +268,10 @@
         <h2 data-ar="صوّت على كل حاجة" data-en="Vote on everything">صوّت على كل حاجة</h2>
         <p class="sub" data-ar="اختار اللي عايزه، وتقدر تغيّر صوتك في أي وقت. النتايج بتتحدث لايف." data-en="Pick what you want — you can change your vote anytime. Results update live.">اختار اللي عايزه، وتقدر تغيّر صوتك في أي وقت. النتايج بتتحدث لايف.</p>
         <div class="vt-polls" id="vtPolls"></div>
-        <div class="ad-slot ad-pending" id="ad-mid" data-label="Sponsored"></div>
+        <div class="ad-slot native-box ad-pending" id="ad-native" data-label="Sponsored">
+          <script id="nativeAdScript" async onerror="this.dataset.err=1" fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bfb811b971c8b4ed8eb8e2a9111f0e57"></script>
+          <div id="container-bfb811b971c8b4ed8eb8e2a9111f0e57"></div>
+        </div>
       </div>
     </section>
 
@@ -306,7 +309,6 @@
             <button class="btn btn--ghost more" id="moreBtn" type="button" style="display:none" onclick="loadBoard(false)" data-ar="عرض المزيد" data-en="Load more">عرض المزيد</button>
           </div>
         </div>
-        <div class="ad-slot ad-pending" id="ad-bottom" data-label="Sponsored"></div>
       </div>
     </section>
   </main>
@@ -327,39 +329,25 @@
 
   <!-- ADSTERRA SOCIAL BAR (async) -->
   <script async data-cfasync="false" src="https://bauval.org/14/f911ea29c53eec85ab46d86bddb5e7b7"></script>
-  <!-- SMART NON-INTRUSIVE BANNER ENGINE (sequential so atOptions never collide) -->
+  <!-- NATIVE AD VISIBILITY OBSERVER (Popunder + Social Bar + Native) -->
   <script>
     (function initVoteAds() {
-      const UNITS = {
-        b728x90:  { key: "8dd14a56d0b184604838d8fa37be8632", w: 728, h: 90 },
-        b300x250: { key: "a366400364de720a4182bd803580077b", w: 300, h: 250 },
-        b320x50:  { key: "59de8e1ee54581358c7e3737b343cf8a", w: 320, h: 50 }
+      const nativeSlot = document.getElementById("ad-native");
+      const nativeBox = document.getElementById("container-bfb811b971c8b4ed8eb8e2a9111f0e57");
+      const nativeScript = document.getElementById("nativeAdScript");
+      if (!nativeSlot || !nativeBox) return;
+      let done = false, obs = null, tm = 0;
+      const fin = (ok) => {
+        if (done) return; done = true; clearTimeout(tm); if (obs) obs.disconnect();
+        nativeSlot.classList.remove("ad-pending", ok ? "ad-collapsed" : "ad-ready");
+        nativeSlot.classList.add(ok ? "ad-ready" : "ad-collapsed");
       };
-      function loadInto(slotEl, unit, srcUrl, timeoutMs) {
-        return new Promise((resolve) => {
-          let done = false;
-          const fin = (ok) => { if (done) return; done = true; clearTimeout(tm); mo.disconnect(); resolve(ok); };
-          const mo = new MutationObserver(() => { if (slotEl.querySelector("iframe")) fin(true); });
-          mo.observe(slotEl, { childList: true, subtree: true });
-          window.atOptions = { key: unit.key, format: "iframe", height: unit.h, width: unit.w, params: {} };
-          const s = document.createElement("script");
-          s.type = "text/javascript"; s.setAttribute("data-cfasync", "false"); s.src = srcUrl;
-          s.onerror = () => fin(false);
-          const tm = setTimeout(() => fin(!!slotEl.querySelector("iframe")), timeoutMs);
-          slotEl.appendChild(s);
-        });
-      }
-      async function fill(id, unit) {
-        const el = document.getElementById(id); if (!el || !unit) return;
-        let ok = await loadInto(el, unit, "https://bauval.org/22/" + unit.key, 4800);
-        if (!ok) { el.innerHTML = ""; ok = await loadInto(el, unit, "https://www.highperformanceformat.com/" + unit.key + "/invoke.js", 4200); }
-        el.classList.remove("ad-pending"); el.classList.add(ok ? "ad-ready" : "ad-collapsed");
-      }
-      const vw = window.innerWidth || 360;
-      (async () => {
-        await fill("ad-mid", vw >= 780 ? UNITS.b728x90 : UNITS.b320x50);
-        await fill("ad-bottom", UNITS.b300x250);
-      })();
+      if (nativeBox.children.length > 0) return fin(true);
+      obs = new MutationObserver(() => { if (nativeBox.children.length > 0) fin(true); });
+      obs.observe(nativeBox, { childList: true, subtree: true });
+      if (nativeScript && nativeScript.dataset.err) fin(false);
+      else if (nativeScript) nativeScript.addEventListener("error", () => fin(false));
+      tm = setTimeout(() => fin(nativeBox.children.length > 0), 12000);
     })();
   </script>
 
