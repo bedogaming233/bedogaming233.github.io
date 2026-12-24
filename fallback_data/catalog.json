@@ -16,19 +16,19 @@
       "features_en": "",
       "install_ar": "",
       "install_en": "",
-      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build48_Universal.apk",
+      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build48_Fix1_Universal.apk",
       "mirror_url": "",
-      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=4834",
+      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=4835",
       "has_cover_data": false,
       "featured": 1,
       "published": 1,
-      "downloads": 68651,
-      "works_count": 2663,
-      "broken_reports": 2072,
-      "comment_count": 868,
+      "downloads": 68656,
+      "works_count": 2697,
+      "broken_reports": 2089,
+      "comment_count": 876,
       "avg_rating": 4.7,
       "created_at": 1795550000000,
-      "updated_at": 1798109085000
+      "updated_at": 1798112362000
     },
     {
       "id": 2,
@@ -66,6 +66,6 @@
     "mods": 0,
     "apps": 0,
     "files": 0,
-    "total_downloads": 69257
+    "total_downloads": 69262
   }
 }
