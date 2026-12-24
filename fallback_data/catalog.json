@@ -4,31 +4,31 @@
     {
       "id": 1,
       "slug": "bedo-football-2027-slim",
-      "title_ar": "BEDO FOOTBALL 2027 — النسخة الموحّدة (v11.2.0 • Build 46 تصليح أخطاء وتحسين الاستقرار)",
-      "title_en": "BEDO FOOTBALL 2027 — Universal Edition (v11.2.0 • Build 46 In-Game Bug Fixes & Stability)",
+      "title_ar": "BEDO FOOTBALL 2027 — دوري أبطال أفريقيا وصل! (v11.2.0 • Build 48)",
+      "title_en": "BEDO FOOTBALL 2027 — The CAF Champions League is here! (v11.2.0 • Build 48)",
       "category": "games",
-      "version": "v11.2.0 (Build 46 • Rev 33)",
-      "file_size": "144.3 MB",
+      "version": "v11.2.0 (Build 48 • Rev 34)",
+      "file_size": "147.4 MB",
       "host_label": "Cloudflare R2 Direct",
-      "summary_ar": "تحديث BEDO FOOTBALL 2027 (Build 46 / Rev 33 • 144.3 MB): تصليح أخطاء داخل اللعبة وتحسين الاستقرار والأداء وتجربة أسرع على جميع الأجهزة + يشمل إصلاح احتفالية التتويج ودرع الدوري 3D ونهاية موسم My League والهوية الجديدة وتحديث 17 ديسمبر!",
-      "summary_en": "BEDO FOOTBALL 2027 Update (Build 46 / Rev 33 • 144.3 MB): In-game bug fixes, stability improvements & lighter memory footprint + complete 3D League Trophy & My League Season-End fixes + Full AAA UI & 17 Dec Live Update!",
+      "summary_ar": "تحديث BEDO FOOTBALL 2027 (Build 48 / Rev 34 • 147.4 MB): دوري أبطال أفريقيا كامل، هتافات الجماهير، استاد القاهرة الجديد واستاد العاصمة الإدارية، وأداء أسرع وأخف، مع باكدجات تحديث 24 ديسمبر!",
+      "summary_en": "BEDO FOOTBALL 2027 Update (Build 48 / Rev 34 • 147.4 MB): the full CAF Champions League, real crowd chants, the new Cairo and New Capital stadiums, a faster and lighter game, and the 24 Dec packs!",
       "features_ar": "",
       "features_en": "",
       "install_ar": "",
       "install_en": "",
-      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build46_Universal.apk",
+      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Build48_Universal.apk",
       "mirror_url": "",
-      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=4633",
+      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=4834",
       "has_cover_data": false,
       "featured": 1,
       "published": 1,
-      "downloads": 68586,
-      "works_count": 1979,
-      "broken_reports": 1494,
-      "comment_count": 664,
+      "downloads": 68651,
+      "works_count": 2663,
+      "broken_reports": 2072,
+      "comment_count": 868,
       "avg_rating": 4.7,
       "created_at": 1795550000000,
-      "updated_at": 1797831733000
+      "updated_at": 1798109085000
     },
     {
       "id": 2,
@@ -52,10 +52,10 @@
       "featured": 0,
       "published": 1,
       "downloads": 606,
-      "works_count": 34,
-      "broken_reports": 23,
-      "comment_count": 7,
-      "avg_rating": 4,
+      "works_count": 54,
+      "broken_reports": 40,
+      "comment_count": 9,
+      "avg_rating": 3.8,
       "created_at": 1795561663183,
       "updated_at": 1795561663183
     }
@@ -66,6 +66,6 @@
     "mods": 0,
     "apps": 0,
     "files": 0,
-    "total_downloads": 69192
+    "total_downloads": 69257
   }
 }
