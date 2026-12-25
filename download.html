@@ -615,6 +615,30 @@
       `;
     }
 
+    // Live download counter: the page itself is static-first, so the number is refreshed from (and reported to) the API.
+    // Neither call may ever delay or block the download.
+    function setLiveDownloads(id, n) {
+      n = Number(n) || 0;
+      if (!currentItem || Number(currentItem.id) !== Number(id) || n <= Number(currentItem.downloads || 0)) return;
+      currentItem.downloads = n;
+      const el = document.getElementById("dlCountVal");
+      if (el) el.textContent = n.toLocaleString();
+    }
+    function refreshLiveDownloads(id) {
+      fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (d && d.ok && d.item) setLiveDownloads(id, d.item.downloads); })
+        .catch(() => {});
+    }
+    function recordDownload(id) {
+      try {
+        fetch(`${API_BASE}/api/catalog/${encodeURIComponent(id)}/download`, { method: "POST", keepalive: true })
+          .then(r => r.ok ? r.json() : null)
+          .then(d => { if (d && d.ok) setLiveDownloads(id, d.downloads); })
+          .catch(() => {});
+      } catch {}
+    }
+
     async function startItemDownload() {
       if (!currentItem || counting) return;
       if (adBlockLocked) {
@@ -692,6 +716,7 @@
 
           txt.textContent = lang === "ar" ? "جاري توليد رابط Cloudflare R2 المحمي..." : "Generating protected R2 link...";
           if (fallbackDownloadUrl) {
+            recordDownload(currentItem.id);
             finishDirectUrl(fallbackDownloadUrl, fallbackMirrorUrl, currentItem.downloads);
             return;
           }
@@ -709,6 +734,7 @@
             if (d && d.ok && d.download_url) {
               finishDirectUrl(d.download_url, d.mirror_url || "", d.downloads);
             } else if (fallbackDownloadUrl) {
+              recordDownload(currentItem.id);
               finishDirectUrl(fallbackDownloadUrl, fallbackMirrorUrl, currentItem.downloads);
             } else {
               counting = false;
@@ -722,6 +748,7 @@
           })
           .catch(() => {
             if (fallbackDownloadUrl) {
+              recordDownload(currentItem.id);
               finishDirectUrl(fallbackDownloadUrl, fallbackMirrorUrl, currentItem.downloads);
               return;
             }
@@ -838,6 +865,7 @@
               viewerReacts = new Set();
               relatedItems = data.related || [];
               renderItem();
+              refreshLiveDownloads(currentItem.id);
               return;
             }
           }
