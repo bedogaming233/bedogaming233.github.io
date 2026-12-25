@@ -417,7 +417,7 @@
               <div class="spec"><span>${ar ? "حجم الملف" : "File Size"}</span><b class="num">${escapeHtml(it.file_size || "—")}</b></div>
               <div class="spec"><span>${ar ? "الإصدار" : "Version"}</span><b class="num">${escapeHtml(it.version)}</b></div>
               <div class="spec"><span>${ar ? "سيرفر التحميل" : "Server"}</span><b class="num">${escapeHtml(it.host_label || "Direct")}</b></div>
-              <div class="spec"><span>${ar ? "عدد التحميلات" : "Downloads"}</span><b class="num" id="dlCountVal" style="color:var(--green)">${Number(it.downloads || 0).toLocaleString()}</b></div>
+              <div class="spec"><span>${ar ? "عدد التحميلات (تقريبًا)" : "Downloads (approx.)"}</span><b class="num" id="dlCountVal" style="color:var(--green)">${Number(it.downloads || 0).toLocaleString()}</b></div>
             </div>
           </div>
 
