@@ -13,6 +13,11 @@
 .gm h3 { font-size: clamp(28px, 3vw, 44px); font-weight: 700; line-height: 1.15; }
 [dir="rtl"] .gm h3 { text-align: right; }
 .gm-line { font-size: var(--t-lg); line-height: 1.6; opacity: .82; max-width: 36ch; }
+.gm-live { display: block; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; font-size: 16px; font-weight: 600; line-height: 44px; text-decoration: underline 1px #ffffff4d; text-underline-offset: 7px; }
+.gm-live:hover { text-decoration-color: currentColor; }
+.gm-live.on::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 10px; border-radius: 50%; background: #d3b06a; vertical-align: 1px; animation: gmlive 1.8s ease-in-out infinite; }
+@keyframes gmlive { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .gm-live.on::before { animation: none; } }
 .gm-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--t-sm); opacity: .7; }
 .gm-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .gm--27 .btn--primary { background: #b11226; color: #fff; }

@@ -37,7 +37,7 @@
     var w = $("waitBox"), p = $("playBox"); w.replaceChildren(); p.replaceChildren(); $("waitN").textContent = $("playN").textContent = $("nowLine").textContent = "";
     if (!live) { var off = say("مش قادرين نوصل للسيرفر دلوقتي", "The server is not answering"), again = say("بنجرّب تاني لوحدنا كل شوية.", "We keep trying."); w.append(none(off, again)); p.append(none(off, again)); return; }
     $("nowLine").textContent = say(fmt(live.online_now) + " أونلاين دلوقتي من " + fmt(live.players_total) + " لاعب", fmt(live.online_now) + " online now out of " + fmt(live.players_total) + " players");
-    $("waitN").textContent = fmt(live.searching_now); $("playN").textContent = fmt(live.active_matches);
+    $("waitN").textContent = fmt(live.searching_now); $("playN").textContent = fmt(live.active_matches); p.parentNode.parentNode.classList.toggle("play", n(live.active_matches) > 0 && !n(live.searching_now));
     if (!n(live.searching_now)) w.append(none(say("محدش مستني دلوقتي.", "Nobody is waiting."), say("افتح اللعبة وابدأ إنت، واسمك يظهر هنا.", "Open the game, start a search, and your name shows here."), playBtn(say("ابدأ إنت", "Start one"))));
     (live.waiting || []).slice(0, 8).forEach(function (x) {
       var r = el("div", "c-row"), a = el("div"), e = el("div", "c-row__end");

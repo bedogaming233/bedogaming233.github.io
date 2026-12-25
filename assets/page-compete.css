@@ -31,6 +31,7 @@
 .c-row__end .num { color: var(--ink); font-size: 18px; font-weight: 600; }
 .c-vs { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
 .c-vs i { color: var(--muted); font: 600 14px/1 var(--f-lat); } .c-vs .num { color: var(--gold); font-size: 24px; font-weight: 700; white-space: nowrap; }
+.c-row.c-vs b, .c-vs b { white-space: normal; overflow-wrap: anywhere; }
 [dir="rtl"] .c-vs > div:last-child > * { text-align: left; } [dir="ltr"] .c-vs > div:last-child > * { text-align: right; }
 .c-more { padding-top: 14px; color: var(--muted); font-size: var(--t-sm); }
 #waitBox, #playBox { min-height: 152px; }
@@ -95,7 +96,7 @@
 @media (max-width: 767px) {
   .c-top { min-height: 100svh; }
   .c-top__act, .c-top__act .btn, .c-clock { width: 100%; } .c-clock { min-width: 0; padding: 18px 20px; }
-  .c-now__cols { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .c-now__cols { grid-template-columns: minmax(0, 1fr); gap: 44px; } .c-now__cols.play > :last-child { order: -1; } #playBox .c-vs b { font-size: 16px; }
   .c-find, .c-find input { width: 100%; }
   .c-pages .btn { flex: 1; } .c-pages span { order: -1; width: 100%; text-align: center; }
   .c-prizes .f-tab td { font-size: 17px; }

@@ -79,7 +79,7 @@
     .ota-size b { font-size: clamp(34px, 4vw, 56px); line-height: 1; }
     @media (max-width: 639px) { #features .tile, #explore .tile { min-height: 0; } #features .tile--photo { min-height: 340px; } }
   </style>
-<link rel="stylesheet" href="./assets/two-games.css?v=6" />
+<link rel="stylesheet" href="./assets/two-games.css?v=7" />
 </head>
 <body>
   <!-- Bedo 3 / gaming: hero = full-bleed stadium photo + solid box; moments = giant-type-pass (#pitch), expanding frame (#thursday) -->
@@ -131,6 +131,7 @@
         <div class="gm-body">
           <h3 class="lat" dir="ltr">Football 2020</h3>
           <p class="gm-line" data-ar="ماتشات أونلاين ضد ناس حقيقية، وترتيب للاعيبة." data-en="Online matches against real people, with a player ranking.">ماتشات أونلاين ضد ناس حقيقية، وترتيب للاعيبة.</p>
+          <a class="gm-live" href="./compete.html" data-live data-ar="شوف الترتيب والماتشات الشغالة" data-en="See the ranking and live matches">شوف الترتيب والماتشات الشغالة</a>
           
           <div class="gm-act"><a class="btn btn--primary" href="./download.html?id=2" data-ar="تحميل 2020" data-en="Get 2020">تحميل 2020</a><a class="btn btn--ghost" href="./football-2020.html" data-ar="شوف اللعبة" data-en="See the game">شوف اللعبة</a></div>
         </div>
@@ -516,6 +517,6 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,open=()=>{cons
 let s=4032;setInterval(()=>{s++;document.getElementById('clk').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)})();
   </script>
   <script src="./assets/arena.js?v=20261221d" defer></script>
-<script src="./assets/two-games.js?v=6" defer></script>
+<script src="./assets/two-games.js?v=7" defer></script>
 </body>
 </html>
