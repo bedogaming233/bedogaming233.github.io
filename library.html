@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="./assets/arena.css?v=20261221d" />
   <script src="./assets/bedo3.js?v=20261221d" defer></script>
   <script src="./assets/page-extras.js" defer></script>
+<link rel="stylesheet" href="./assets/two-games.css?v=6" />
 </head>
 <body class="pg-lib" data-count=".sp-art-tag.num">
 
@@ -57,6 +58,8 @@
       <a class="b-brand" href="./index.html" id="secretBrand"><img id="secretLogo" src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="ltr">Bedo Gaming</span></a>
       <nav class="b-links" id="mainNav" aria-label="Main">
         <a href="./index.html" id="n-main" dir="ltr">Football 2027</a>
+        <a href="./football-2020.html" dir="ltr">Football 2020</a>
+        <a href="./compete.html" data-ar="المنافسة" data-en="Compete">المنافسة</a>
         <a href="./library.html" id="n-lib">المكتبة والتحميلات</a>
         <a href="./community.html" id="n-comm">الورشة والمجتمع</a>
         <a href="./vote.html" id="n-vote"><span data-ar="التصويت" data-en="Vote">التصويت</span><i aria-hidden="true" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8162d;margin-inline-start:6px;vertical-align:middle"></i></a>
@@ -80,23 +83,29 @@
 
   <main id="main">
     <!-- 1. Hero: the featured release (spotlight) over the stadium from above -->
-    <section class="lib-hero ar" data-enter>
-      <div class="ar-media" aria-hidden="true"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/shop-p.webp" /><img src="./assets/arena/shop.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="shop"></canvas></div></div>
-      <div class="wrap lib-hero__body">
-        <div class="lib-hero__head enter">
-          <p class="eyebrow lat" dir="ltr">Bedo Gaming Library</p>
-          <p class="lib-title" data-ar="المكتبة" data-en="The library">المكتبة</p>
-          <p class="lib-hero__lead" data-ar="ألعاب ومودات وملفات بروابط مباشرة من غير VPN." data-en="Games, mods and files with direct links, no VPN.">ألعاب ومودات وملفات بروابط مباشرة من غير VPN.</p>
-          <div class="row"><a class="btn btn--primary" href="#catalog" data-ar="شوف كل الملفات" data-en="See all files">شوف كل الملفات</a></div>
+    <section class="gm-pick gm-pick--lib" id="games"><div class="wrap">
+      <h1 class="gm-h" data-ar="المكتبة. اختار لعبتك." data-en="The library. Pick your game.">المكتبة. اختار لعبتك.</h1>
+      <div class="gm-grid">
+      <article class="gm gm--27">
+        <div class="gm-film" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="./assets/f20/pick27-m.webp" /><img src="./assets/f20/film27-p.webp" alt="" width="760" height="940" /></picture><video muted loop playsinline preload="none" data-src="./assets/f20/film27-p.mp4"></video></div>
+        <div class="gm-body">
+          <h3 class="lat" dir="ltr">Football 2027</h3>
+          <p class="gm-line" data-ar="الدوري المصري وأبطال أفريقيا، أوفلاين." data-en="The Egyptian League and CAF Champions League, offline.">الدوري المصري وأبطال أفريقيا، أوفلاين.</p>
+          <p class="gm-meta"><span class="num" dir="ltr">147.4 MB</span><span data-dl-tag="1"></span></p>
+          <div class="gm-act"><a class="btn btn--primary" href="./download.html?id=1" data-ar="تحميل 2027" data-en="Get 2027">تحميل 2027</a><a class="btn btn--ghost" href="./index.html#overview" data-ar="شوف اللعبة" data-en="See the game">شوف اللعبة</a></div>
         </div>
-      </div>
-    </section>
-
-<div class="lib-pick"><div class="wrap">
-        <!-- DYNAMIC FEATURED SPOTLIGHT (Loaded from D1) -->
-        <section id="spotlightWrap" class="enter"></section>
-    </div></div>
-
+      </article>
+      <article class="gm gm--20">
+        <div class="gm-film" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="./assets/f20/pick20-m.webp" /><img src="./assets/f20/film20-p.webp" alt="" width="760" height="940" /></picture><video muted loop playsinline preload="none" data-src="./assets/f20/film20-p.mp4"></video></div>
+        <div class="gm-body">
+          <h3 class="lat" dir="ltr">Football 2020</h3>
+          <p class="gm-line" data-ar="ماتشات أونلاين ضد ناس حقيقية، وترتيب للاعيبة." data-en="Online matches against real people, with a player ranking.">ماتشات أونلاين ضد ناس حقيقية، وترتيب للاعيبة.</p>
+          <p class="gm-meta"><span class="num" dir="ltr">120.9 MB</span><span data-dl-tag="2"></span></p>
+          <div class="gm-act"><a class="btn btn--primary" href="./download.html?id=2" data-ar="تحميل 2020" data-en="Get 2020">تحميل 2020</a><a class="btn btn--ghost" href="./football-2020.html" data-ar="شوف اللعبة" data-en="See the game">شوف اللعبة</a></div>
+        </div>
+      </article>
+    </div>
+    </div></section>
     <!-- AD ZONE 1 -->
     
 
@@ -171,6 +180,7 @@
           <h3 data-ar="التطبيق" data-en="The app">التطبيق</h3>
           <ul>
             <li><a href="./index.html" id="m-main" dir="ltr">Football 2027</a></li>
+            <li><a href="./football-2020.html" dir="ltr">Football 2020</a></li>
             <li><a href="./download.html?id=1" id="f-main" data-ar="صفحة التحميل" data-en="Download page">صفحة التحميل</a></li>
             <li><a href="./vip.html" dir="ltr">Bedo VIP</a></li>
           </ul>
@@ -289,7 +299,7 @@
     function renderSpotlight(items) {
       const wrap = document.getElementById("spotlightWrap");
       const feat = items.find(x => x.featured === 1) || items[0];
-      if (!feat || searchQ || currentCat !== "all") { wrap.innerHTML = ""; return; }
+      if (!wrap || !feat || searchQ || currentCat !== "all") { if (wrap) wrap.innerHTML = ""; return; }
       const ar = lang === "ar";
       const title = ar ? feat.title_ar : (feat.title_en || feat.title_ar);
       const sum = ar ? feat.summary_ar : (feat.summary_en || feat.summary_ar);
@@ -324,6 +334,7 @@
       const ar = lang === "ar";
       const labels = CAT_LABELS[lang] || CAT_LABELS.ar;
       renderSpotlight(cachedItems);
+      cachedItems.forEach(it => document.querySelectorAll(`[data-dl-tag="${it.id}"]`).forEach(el => { el.textContent = dlTagText(it); }));
 
       if (!cachedItems.length) {
         grid.innerHTML = `<div class="empty">${ar ? "لا توجد ملفات في هذا القسم حالياً." : "No releases found in this category yet."}</div>`;
@@ -511,5 +522,6 @@
     fetchCatalog();
   </script>
   <script src="./assets/arena.js?v=20261221d" defer></script>
+<script src="./assets/two-games.js?v=6" defer></script>
 </body>
 </html>

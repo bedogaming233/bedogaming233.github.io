@@ -79,6 +79,7 @@
     .ota-size b { font-size: clamp(34px, 4vw, 56px); line-height: 1; }
     @media (max-width: 639px) { #features .tile, #explore .tile { min-height: 0; } #features .tile--photo { min-height: 340px; } }
   </style>
+<link rel="stylesheet" href="./assets/two-games.css?v=6" />
 </head>
 <body>
   <!-- Bedo 3 / gaming: hero = full-bleed stadium photo + solid box; moments = giant-type-pass (#pitch), expanding frame (#thursday) -->
@@ -89,6 +90,8 @@
       <a class="b-brand" href="./index.html"><img id="secretLogo" src="./favicon-96x96.png" alt="" width="26" height="26" /><span dir="ltr">Bedo Gaming</span></a>
       <nav class="b-links" id="mainNav" aria-label="Main">
         <a href="./index.html" id="n-over" dir="ltr">Football 2027</a>
+        <a href="./football-2020.html" dir="ltr">Football 2020</a>
+        <a href="./compete.html" data-ar="المنافسة" data-en="Compete">المنافسة</a>
         <a href="./library.html" id="n-lib">المكتبة</a>
         <a href="./community.html" id="n-comm">الورشة والمجتمع</a>
         <a href="./vote.html" id="n-vote"><span data-ar="التصويت" data-en="Vote">التصويت</span><i aria-hidden="true" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8162d;margin-inline-start:6px;vertical-align:middle"></i></a>
@@ -110,6 +113,30 @@
   </header>
 
   <main id="main">
+    <!-- 0. The choice: two games, one site -->
+    <section class="gm-pick gm-pick--home" id="games">
+      <h2 class="sr-only" data-ar="اختار لعبتك" data-en="Pick your game">اختار لعبتك</h2>
+      <div class="gm-grid">
+      <article class="gm gm--27">
+        <div class="gm-film" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="./assets/f20/pick27-m.webp" /><img src="./assets/f20/film27-p.webp" alt="" width="760" height="940" /></picture><video muted loop playsinline preload="none" data-src="./assets/f20/film27-p.mp4"></video></div>
+        <div class="gm-body">
+          <h3 class="lat" dir="ltr">Football 2027</h3>
+          <p class="gm-line" data-ar="الدوري المصري وأبطال أفريقيا، أوفلاين." data-en="The Egyptian League and CAF Champions League, offline.">الدوري المصري وأبطال أفريقيا، أوفلاين.</p>
+          
+          <div class="gm-act"><button class="btn btn--primary" type="button" onclick="startDownloadFlow()" data-ar="تحميل 2027" data-en="Get 2027">تحميل 2027</button><a class="btn btn--ghost" href="#overview" data-ar="شوف اللعبة" data-en="See the game">شوف اللعبة</a></div>
+        </div>
+      </article>
+      <article class="gm gm--20">
+        <div class="gm-film" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="./assets/f20/pick20-m.webp" /><img src="./assets/f20/film20-p.webp" alt="" width="760" height="940" /></picture><video muted loop playsinline preload="none" data-src="./assets/f20/film20-p.mp4"></video></div>
+        <div class="gm-body">
+          <h3 class="lat" dir="ltr">Football 2020</h3>
+          <p class="gm-line" data-ar="ماتشات أونلاين ضد ناس حقيقية، وترتيب للاعيبة." data-en="Online matches against real people, with a player ranking.">ماتشات أونلاين ضد ناس حقيقية، وترتيب للاعيبة.</p>
+          
+          <div class="gm-act"><a class="btn btn--primary" href="./download.html?id=2" data-ar="تحميل 2020" data-en="Get 2020">تحميل 2020</a><a class="btn btn--ghost" href="./football-2020.html" data-ar="شوف اللعبة" data-en="See the game">شوف اللعبة</a></div>
+        </div>
+      </article>
+    </div>
+    </section>
     <!-- 1. Hero -->
     <div class="ar tour" id="overview" data-tour>
       <div class="ar-media"><div class="ar-stick"><picture class="ar-poster"><source media="(max-width: 1023px)" srcset="./assets/arena/home-p.webp" /><img src="./assets/arena/home.webp" alt="" width="1600" height="900" fetchpriority="high" /></picture><canvas data-arena="home"></canvas><nav class="dots" aria-label="Tour"><a href="#c0" aria-label="1"></a><a href="#c1" aria-label="2"></a><a href="#c2" aria-label="3"></a><a href="#c3" aria-label="4"></a><a href="#c4" aria-label="5"></a></nav></div></div>
@@ -430,6 +457,7 @@
       }
     };
     function applyLang() {
+      document.querySelectorAll("#games [data-en]").forEach(e => { e.textContent = e.getAttribute(document.documentElement.lang === "en" ? "data-en" : "data-ar"); });
       const ar = lang === "ar";
       const t = ar ? L.ar : L.en;
       document.documentElement.lang = lang;
@@ -488,5 +516,6 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,open=()=>{cons
 let s=4032;setInterval(()=>{s++;document.getElementById('clk').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)})();
   </script>
   <script src="./assets/arena.js?v=20261221d" defer></script>
+<script src="./assets/two-games.js?v=6" defer></script>
 </body>
 </html>
