@@ -19,7 +19,7 @@
   <meta property="og:title" content="المكتبة الرسمية — Bedo Gaming Official" />
   <meta property="og:description" content="المكتبة الرسمية لقناة Bedo Gaming — تحميل مباشر وسريع للألعاب، المودات، الباتشات، والتحديثات الحصرية بدون VPN." />
   <meta property="og:url" content="https://bedogaming.com/library.html" />
-  <meta property="og:image" content="https://bedogaming.com/hero-stage.jpg" />
+  <meta property="og:image" content="https://bedogaming.com/hero-stage.jpg?v=10" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="gaming" />
@@ -91,7 +91,7 @@
         <div class="gm-body">
           <h3 class="lat" dir="ltr">Football 2027</h3>
           <p class="gm-line" data-ar="الدوري المصري وأبطال أفريقيا، أوفلاين." data-en="The Egyptian League and CAF Champions League, offline.">الدوري المصري وأبطال أفريقيا، أوفلاين.</p>
-          <p class="gm-meta"><span class="num" dir="ltr">147.4 MB</span><span data-dl-tag="1"></span></p>
+          <p class="gm-meta"><span class="num" dir="ltr">147.5 MB</span><span data-dl-tag="1"></span></p>
           <div class="gm-act"><a class="btn btn--primary" href="./download.html?id=1" data-ar="تحميل 2027" data-en="Get 2027">تحميل 2027</a><a class="btn btn--ghost" href="./index.html#overview" data-ar="شوف اللعبة" data-en="See the game">شوف اللعبة</a></div>
         </div>
       </article>
@@ -407,7 +407,7 @@
       };
       try {
         if (!new URLSearchParams(location.search).has("live")) {
-          const fbRes = await fetch(`./fallback_data/catalog.json?v=4835`, { cache: "no-store" });
+          const fbRes = await fetch(`./fallback_data/catalog.json?v=1010`, { cache: "no-store" });
           if (fbRes.ok) {
             const fb = await fbRes.json();
             if (fb && fb.ok && Array.isArray(fb.items) && fb.items.length) {
