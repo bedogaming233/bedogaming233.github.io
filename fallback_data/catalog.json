@@ -4,31 +4,31 @@
     {
       "id": 1,
       "slug": "bedo-football-2027-slim",
-      "title_ar": "BEDO FOOTBALL 2027 — كأس أمم أفريقيا وصل للجميع! (الإصدار 10)",
-      "title_en": "BEDO FOOTBALL 2027 — The Africa Cup of Nations is here! (Update 10)",
+      "title_ar": "BEDO FOOTBALL 2027 — انتقالات الدوري المصري 26/27 وصلت! (الإصدار 11)",
+      "title_en": "BEDO FOOTBALL 2027 — The Egyptian League 26/27 transfers are here! (Update 11)",
       "category": "games",
-      "version": "v11.2.0 (Update 10)",
+      "version": "v11.2.0 (Update 11)",
       "file_size": "147.5 MB",
       "host_label": "Cloudflare R2 Direct",
-      "summary_ar": "الإصدار 10 من BEDO FOOTBALL 2027 (147.5 MB): كأس أمم أفريقيا كامل بـ24 منتخب والكأس الجديد، ودوري أبطال أفريقيا بتشكيلة فريقك الحقيقية، والسكوربورد بقى يكتب «نهاية المباراة» في وقتها!",
-      "summary_en": "BEDO FOOTBALL 2027 Update 10 (147.5 MB): the full Africa Cup of Nations with 24 teams and the new trophy, the CAF Champions League with the real squad of your club, and a scoreboard that shows Full Time correctly!",
+      "summary_ar": "الإصدار 11 من BEDO FOOTBALL 2027 (147.5 MB): انتقالات الدوري المصري 26/27 للـ20 نادي، وأكتر من 120 وجه 3D جديد، وسكوربورد جديد للدوري المصري والإنجليزي!",
+      "summary_en": "BEDO FOOTBALL 2027 Update 11 (147.5 MB): the Egyptian League 26/27 transfers for all 20 clubs, more than 120 new 3D faces, and new scoreboards for the Egyptian and English leagues!",
       "features_ar": "",
       "features_en": "",
       "install_ar": "",
       "install_en": "",
-      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Update10_Universal.apk",
+      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Update11_Universal.apk",
       "mirror_url": "",
-      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=1010",
+      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=1111",
       "has_cover_data": false,
       "featured": 1,
       "published": 1,
-      "downloads": 182778,
-      "works_count": 3531,
-      "broken_reports": 2721,
-      "comment_count": 1106,
+      "downloads": 202923,
+      "works_count": 3829,
+      "broken_reports": 2957,
+      "comment_count": 1199,
       "avg_rating": 4.7,
       "created_at": 1795550000000,
-      "updated_at": 1798459640000
+      "updated_at": 1798568472000
     },
     {
       "id": 2,
@@ -51,11 +51,11 @@
       "has_cover_data": false,
       "featured": 0,
       "published": 1,
-      "downloads": 5565,
-      "works_count": 125,
-      "broken_reports": 94,
-      "comment_count": 32,
-      "avg_rating": 4,
+      "downloads": 6746,
+      "works_count": 160,
+      "broken_reports": 116,
+      "comment_count": 41,
+      "avg_rating": 4.2,
       "created_at": 1795561663183,
       "updated_at": 1798277392637
     }
@@ -66,6 +66,6 @@
     "mods": 0,
     "apps": 0,
     "files": 0,
-    "total_downloads": 188343
+    "total_downloads": 209669
   }
 }
