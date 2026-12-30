@@ -232,6 +232,7 @@
       VERIFY_STEPS: 3,                 // Clean 3-step verification (no intrusive scroll hijacking!)
       STEP_DELAY_SEC: 4,               // Smooth 4s progress ring per verification step
       ADSTERRA_SMARTLINK: "https://abscloud.org/4/d84be4213c9a81c3b1dbe4abd7778a2b",
+      ADSTERRA_SMARTLINK_B: "https://asiafilm.org/4/0c638d27a6b3d1c9c3705b5f1038f1ae", // test from 30 Dec: half of the visitors ("" turns it off)
       MONETAG_INPAGE_PUSH_SRC: "",     // Optional: "https://.../act/files/tag.min.js?z=XXXX"
       MONETAG_VIGNETTE_SRC: "",        // Optional: "https://.../tag.min.js"
       MONETAG_VIGNETTE_ZONE: "",       // Optional: "XXXX"
@@ -557,8 +558,21 @@
       }
     }
 
+    // Each visitor gets one of the two links and keeps it, so the two prices can be compared.
+    let smartlinkSide = "";
+    function smartlinkForVisitor() {
+      const a = BEDO_MONETIZATION_CONFIG.ADSTERRA_SMARTLINK, b = BEDO_MONETIZATION_CONFIG.ADSTERRA_SMARTLINK_B;
+      if (!b) return a;
+      if (!smartlinkSide) {
+        try { smartlinkSide = localStorage.getItem("bedo_sl_side") || ""; } catch {}
+        if (smartlinkSide !== "a" && smartlinkSide !== "b") smartlinkSide = Math.random() < 0.5 ? "a" : "b";
+        try { localStorage.setItem("bedo_sl_side", smartlinkSide); } catch {}
+      }
+      return smartlinkSide === "b" ? b : a;
+    }
+
     function pickSmartlinkForStep(stepIdx) {
-      const links = [BEDO_MONETIZATION_CONFIG.ADSTERRA_SMARTLINK, BEDO_MONETIZATION_CONFIG.MONETAG_SMARTLINK].filter(Boolean);
+      const links = [smartlinkForVisitor(), BEDO_MONETIZATION_CONFIG.MONETAG_SMARTLINK].filter(Boolean);
       if (!links.length) return "";
       const base = links[(stepIdx - 1) % links.length];
       const sep = base.includes("?") ? "&" : "?";
