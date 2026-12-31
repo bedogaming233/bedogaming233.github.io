@@ -4,31 +4,31 @@
     {
       "id": 1,
       "slug": "bedo-football-2027-slim",
-      "title_ar": "BEDO FOOTBALL 2027 — انتقالات الدوري المصري 26/27 وصلت! (الإصدار 11)",
-      "title_en": "BEDO FOOTBALL 2027 — The Egyptian League 26/27 transfers are here! (Update 11)",
+      "title_ar": "BEDO FOOTBALL 2027 — بكدج رأس السنة 2027 (بيليه 58 والـ7 أساطير) + عودة استكمال الماتش! (الإصدار 12)",
+      "title_en": "BEDO FOOTBALL 2027 — New Year 2027 (Pele 58 & 7 Legends) + Match Resume Restored! (Update 12)",
       "category": "games",
-      "version": "v11.2.0 (Update 11)",
+      "version": "v11.2.0 (Update 12)",
       "file_size": "147.5 MB",
       "host_label": "Cloudflare R2 Direct",
-      "summary_ar": "الإصدار 11 من BEDO FOOTBALL 2027 (147.5 MB): انتقالات الدوري المصري 26/27 للـ20 نادي، وأكتر من 120 وجه 3D جديد، وسكوربورد جديد للدوري المصري والإنجليزي!",
-      "summary_en": "BEDO FOOTBALL 2027 Update 11 (147.5 MB): the Egyptian League 26/27 transfers for all 20 clubs, more than 120 new 3D faces, and new scoreboards for the Egyptian and English leagues!",
+      "summary_ar": "الإصدار 12 من BEDO FOOTBALL 2027 (147.5 MB): بكدج رأس السنة 2027 (بيليه 58 Big Time بوجه 3D جديد + الـ6 أساطير + 20 نجم منتخبات) وعودة ميزة استكمال الماتش بعد قفل اللعبة!",
+      "summary_en": "BEDO FOOTBALL 2027 Update 12 (147.5 MB): New Year 2027 Mega Legends Box (Big Time Pele 58 with new 3D face + 6 World Epics + 20 National Stars) and Match Resume restored!",
       "features_ar": "",
       "features_en": "",
       "install_ar": "",
       "install_en": "",
-      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Update11_Universal.apk",
+      "download_url": "https://pub-e9f3bbb7778a40088f47940a3ea9d0ec.r2.dev/v1120_staging/apk/Bedo_Gaming_eFootball_2027_v11.2.0_Update12_Universal.apk",
       "mirror_url": "",
-      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=1111",
+      "cover_url": "https://bedogaming.com/update-v1120.jpg?v=1212",
       "has_cover_data": false,
       "featured": 1,
       "published": 1,
-      "downloads": 202923,
-      "works_count": 3829,
-      "broken_reports": 2957,
-      "comment_count": 1199,
+      "downloads": 227929,
+      "works_count": 4213,
+      "broken_reports": 3270,
+      "comment_count": 1342,
       "avg_rating": 4.7,
       "created_at": 1795550000000,
-      "updated_at": 1798568472000
+      "updated_at": 1798746017000
     },
     {
       "id": 2,
@@ -51,11 +51,11 @@
       "has_cover_data": false,
       "featured": 0,
       "published": 1,
-      "downloads": 6746,
-      "works_count": 160,
-      "broken_reports": 116,
-      "comment_count": 41,
-      "avg_rating": 4.2,
+      "downloads": 7944,
+      "works_count": 196,
+      "broken_reports": 139,
+      "comment_count": 50,
+      "avg_rating": 4.4,
       "created_at": 1795561663183,
       "updated_at": 1798277392637
     }
@@ -66,6 +66,6 @@
     "mods": 0,
     "apps": 0,
     "files": 0,
-    "total_downloads": 209669
+    "total_downloads": 235873
   }
 }
